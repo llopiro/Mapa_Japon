@@ -19,15 +19,19 @@ async function osrm(prof,a,b){const u=`https://routing.openstreetmap.de/routed-$
  const r=await fetch(u);if(!r.ok)throw new Error('OSRM '+r.status);const j=await r.json();if(!j.routes||!j.routes.length)throw new Error('sin ruta');return j.routes[0].geometry.coordinates.map(c=>[c[1],c[0]])}
 async function overpass(q){for(let t=0;t<12;t++){const url=OVP[t%OVP.length];try{const r=await fetch(url,{method:'POST',body:new URLSearchParams({data:q})});if(r.ok&&(r.headers.get('content-type')||'').includes('json'))return await r.json();log('  Servidor ocupado ('+r.status+'), reintento en '+Math.min(30,5+5*t)+' s…')}catch(e){log('  Servidor sin respuesta, reintento…')}await sleep(1000*Math.min(30,5+5*t))}throw new Error('Overpass no responde')}
 function path(ways,a,b){const nodes=new Map(),adj=new Map();const add=(x,y,w)=>{(adj.get(x)||adj.set(x,[]).get(x)).push([y,w])};
- ways.forEach(w=>{if(!w.geometry)return;for(let i=0;i<w.nodes.length;i++){nodes.set(w.nodes[i],[w.geometry[i].lat,w.geometry[i].lon]);if(i){const d=hv(nodes.get(w.nodes[i-1]),nodes.get(w.nodes[i]));add(w.nodes[i-1],w.nodes[i],d);add(w.nodes[i],w.nodes[i-1],d)}}});
- if(!nodes.size)return null;let na=null,nb=null,da=1e18,db=1e18;for(const[id,p]of nodes){const x=hv(p,a),y=hv(p,b);if(x<da){da=x;na=id}if(y<db){db=y;nb=id}}
- if(da>1500||db>1500)return null;
- // Dijkstra con montículo simple
- const dist=new Map([[na,0]]),prev=new Map(),H=[[0,na]];const push=(d,n)=>{H.push([d,n]);let i=H.length-1;while(i){const p=(i-1)>>1;if(H[p][0]<=H[i][0])break;[H[p],H[i]]=[H[i],H[p]];i=p}};
+ ways.forEach(w=>{if(!w.geometry||!w.nodes)return;for(let i=0;i<w.nodes.length;i++){nodes.set(w.nodes[i],[w.geometry[i].lat,w.geometry[i].lon]);if(i){const d=hv(nodes.get(w.nodes[i-1]),nodes.get(w.nodes[i]));add(w.nodes[i-1],w.nodes[i],d);add(w.nodes[i],w.nodes[i-1],d)}}});
+ if(!nodes.size)return null;
+ // varios orígenes y destinos: todos los nodos de vía cerca de cada estación (penalizando la distancia al andén)
+ const near=(p)=>{const r=[];for(const[id,q]of nodes){const d=hv(q,p);if(d<700)r.push([id,d])}r.sort((x,y)=>x[1]-y[1]);return r.slice(0,400)};
+ const SA=near(a),SB=near(b);if(!SA.length||!SB.length)return null;const tgt=new Map(SB.map(([id,d])=>[id,d*2]));
+ const dist=new Map(),prev=new Map(),H=[];const push=(d,n)=>{H.push([d,n]);let i=H.length-1;while(i){const p=(i-1)>>1;if(H[p][0]<=H[i][0])break;[H[p],H[i]]=[H[i],H[p]];i=p}};
  const pop=()=>{const t=H[0],l=H.pop();if(H.length){H[0]=l;let i=0;for(;;){let a=2*i+1,b=a+1,m=i;if(a<H.length&&H[a][0]<H[m][0])m=a;if(b<H.length&&H[b][0]<H[m][0])m=b;if(m===i)break;[H[m],H[i]]=[H[i],H[m]];i=m}}return t};
- while(H.length){const[d,n]=pop();if(n===nb)break;if(d>(dist.get(n)??1e18))continue;for(const[y,w]of adj.get(n)||[]){const nd=d+w;if(nd<(dist.get(y)??1e18)){dist.set(y,nd);prev.set(y,n);push(nd,y)}}}
- if(!dist.has(nb))return null;const p=[];let c=nb;while(c!==undefined){p.push(nodes.get(c));c=prev.get(c)}p.reverse();
- const L=dist.get(nb),S=hv(a,b);if(L>S*3.5+2000)return null;return p}
+ SA.forEach(([id,d])=>{dist.set(id,d*2);push(d*2,id)});
+ let best=null,bestD=1e18;
+ while(H.length){const[d,n]=pop();if(d>bestD)break;if(d>(dist.get(n)??1e18))continue;if(tgt.has(n)&&d+tgt.get(n)<bestD){bestD=d+tgt.get(n);best=n}
+  for(const[y,w]of adj.get(n)||[]){const nd=d+w;if(nd<(dist.get(y)??1e18)){dist.set(y,nd);prev.set(y,n);push(nd,y)}}}
+ if(best===null)return null;const p=[];let c=best;while(c!==undefined){p.push(nodes.get(c));c=prev.get(c)}p.reverse();
+ const S=hv(a,b);if(bestD>S*3.5+3000)return null;return p}
 async function rail(s){const R=s.m==='shinkansen'?900:600;const sel=(p)=>`(node(around:${R},${p[0]},${p[1]})[railway~"^(station|halt|stop|tram_stop)$"];node(around:${R},${p[0]},${p[1]})[public_transport~"^(stop_position|station|platform)$"];)`;
  const rt='[type=route][route~"^(train|subway|light_rail|tram|monorail|railway)$"]';
  let q=`[out:json][timeout:180];${sel(s.a)}->.a;${sel(s.b)}->.b;rel(bn.a)${rt}->.ra;rel(bn.b)${rt}->.rb;rel.ra.rb->.r;way(r.r)[railway];out geom;`;
