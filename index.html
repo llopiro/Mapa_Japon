@@ -894,11 +894,20 @@ summary::-webkit-details-marker{display:none}
 .lnl{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:11px;font-weight:800;color:#fff;background:var(--c);padding:2px 7px;border-radius:6px;border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 @media (prefers-color-scheme:dark){.lnl{border-color:#0b0c0e}}
 .sc-l3{display:flex;align-items:center;gap:6px;min-width:0}
-.sc-l3 .chips{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-.sc-l3 .chips::-webkit-scrollbar{display:none}
-.sc-l3 .chips .schip{flex:none}
-.sc-l3 .scm{flex:none;margin:0;padding:2px 6px}
+.sc-l3 .chips{flex:1 1 auto;min-width:0;flex-wrap:wrap;row-gap:5px}
+.sc-l3 .chips .schip{flex:0 1 auto;max-width:100%;white-space:normal}
+.sc-l3 .scm{flex:none;margin:0 0 0 auto;padding:2px 6px}
 @media (max-width:899px){.sc-l2{font-size:14px;gap:4px}.sc-l2 .tt{font-size:13px}}
+
+/* v9 · Comer por zonas */
+.zone{border-top:1px solid var(--line)}
+.zone .zh{display:flex;align-items:center;gap:8px;width:100%;padding:12px 2px;background:none;border:0;color:var(--fg);font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.zone .zh span{flex:1 1 auto;min-width:0}
+.zone .zh .zc{flex:none;min-width:24px;padding:1px 7px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);font-size:12px;text-align:center}
+.zone .zh .ic{flex:none;transition:transform .15s}
+.zone.open .zh .ic{transform:rotate(180deg)}
+.zone .list{padding-bottom:10px}
+/* v9 · paradas agrupadas en el día completo */
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v3M8 12l2-4h4l2 4M12 8l-1 7"/></symbol>
@@ -937,7 +946,7 @@ summary::-webkit-details-marker{display:none}
 </defs></svg>
 <div id="app">
 <header id="top">
- <div class="brand"><b>Japón</b><span>v8 · 14-12 05:16</span></div>
+ <div class="brand"><b>Japón</b><span>v9 · 14-12 12:05</span></div>
  <div class="dnav"><button class="btn icon ghost" id="dprev" aria-label="Día anterior"><svg class="ic"><use href="#i-left"/></svg></button><button class="btn ghost" id="dsel" aria-haspopup="listbox"></button><button class="btn icon ghost" id="dnext" aria-label="Día siguiente"><svg class="ic"><use href="#i-right"/></svg></button></div>
  <nav id="days" aria-label="Días del viaje"></nav>
  <div class="tbtns"><button class="btn" id="bhoy"><svg class="ic"><use href="#i-today"/></svg> Hoy</button><button class="btn icon" id="bmore" aria-label="Más" aria-haspopup="menu"><svg class="ic"><use href="#i-more"/></svg></button></div>
@@ -956,7 +965,7 @@ summary::-webkit-details-marker{display:none}
   <div id="grab"><span class="handle"></span><div id="cbar"></div></div>
   <div class="tabs" role="tablist"><button role="tab" data-t="ruta">Ruta y guía</button><button role="tab" data-t="comer">Comer</button></div>
   <div id="pscroll"><div id="p-ruta" class="pane"><div class="loading" role="status"><span class="spin"></span>Cargando el viaje…</div></div><div id="p-comer" class="pane" hidden></div>
-  <footer id="pfoot" hidden>Trazados: 189 segmentos con trazado real de OpenStreetMap; el resto, en línea recta. Colores de línea según la señalética de cada compañía (aprox.). ✅ comprobado (fuente y fecha); ⚠️ estimación o sin comprobar. Las horas son estimaciones salvo las marcadas con ✅: comprobadlas en Google Maps el mismo día, y los andenes, en las pantallas de la estación. Restaurantes: Tabelog, Michelin, Japatonic y Welcome to el Mundo; cadenas: OpenStreetMap. Calles: Esri y OpenStreetMap. Previsión: Open-Meteo.</footer></div>
+  <footer id="pfoot" hidden>Trazados: 190 segmentos con trazado real de OpenStreetMap; el resto, en línea recta. Colores de línea según la señalética de cada compañía (aprox.). ✅ comprobado (fuente y fecha); ⚠️ estimación o sin comprobar. Las horas son estimaciones salvo las marcadas con ✅: comprobadlas en Google Maps el mismo día, y los andenes, en las pantallas de la estación. Restaurantes: Tabelog, Michelin, Japatonic y Welcome to el Mundo; cadenas: OpenStreetMap. Calles: Esri y OpenStreetMap. Previsión: Open-Meteo.</footer></div>
  </aside>
 </main>
 </div>
@@ -988,9 +997,10 @@ function legBetween(d,P,N,between){
   if(f.rev){ss=ss.reverse().map(s=>{const x=Object.assign({},s);if(x.frm||x.to){x.frm=s.to;x.to=s.frm}
     if(x.m!=='pie'){x.dir=x.dir?'el contrario al de la ida ⚠️ (mirad las pantallas)':null;x.plat=null}delete x.dep;delete x.arr;x.ok=x.m==='pie'?x.ok:'⚠️ Estimado: es el trayecto de ida al revés';return x})}
   segs.push(...ss.map((s,i)=>Object.assign(s,{_a:i===0?a:null,_b:i===ss.length-1?b:null})));
+  /* w:0 con segmentos que duran algo = sin dato (no 0 min) */
   const raw=l.s.reduce((n,s)=>n+(s.dur||0),0),sum=raw+l.s.filter(s=>s.m!=='pie').length*4;
-  const w=l.w!=null?(f.rev?Math.max(l.w-(l.wm||0),raw):l.w-(l.wm||0)):null;
-  dur+=w!=null?w:sum;if(l.w==null)hasW=false;parts.push({a,b,l,rev:f.rev})}
+  const w=l.w!=null&&!(l.w===0&&raw>0)?(f.rev?Math.max(l.w-(l.wm||0),raw):l.w-(l.wm||0)):null;
+  dur+=w!=null?w:sum;if(l.w==null||(l.w===0&&raw>0))hasW=false;parts.push({a,b,l,rev:f.rev})}
  return{segs,dur,est:!hasW,via:direct?[]:between,parts}}
 function isSkipped(d,V,s,ST){const k=d.date+'|'+V;const o=(ST.skip[k]||{})[s.id];if(o!=null)return o;return !!(s.skip&&s.skip.includes(V))}
 function crowdAt(g,t){if(!g||!g.gente||!g.gente.llena)return null;return g.gente.llena.some(([a,b])=>t>=toMin(a)&&t<toMin(b))}
@@ -1001,8 +1011,8 @@ function compute(d,V,ST,GUIA){
  const items=[],legs=[],skipped=[];let t=null,num=0,between=[],prev=null;
  // paradas activas
  const act=[];order.forEach(s=>{if(s.opt&&isSkipped(d,V,s,ST)){skipped.push(s);return}act.push(s)});
- // quitar repeticiones del mismo sitio seguidas (p. ej. Airbnb → Airbnb al saltar los opcionales de la noche)
- const act2=act.filter((s,i)=>!(i&&act[i-1].p===s.p&&s.t==='alojamiento'));
+ // quitar repeticiones del mismo sitio seguidas (p. ej. Airbnb → Airbnb al saltar los opcionales de la noche), salvo si la segunda tiene hora (v) o texto propio (p. ej. recoger maletas el 7 ene)
+ const act2=act.filter((s,i)=>!(i&&act[i-1].p===s.p&&s.t==='alojamiento'&&s.v==null&&!(s.d&&s.d!==act[i-1].d)));
  const usedSkip=new Set();
  act2.forEach((s,i)=>{
   const it={s,n:0,a:null,st:null,dp:null,wait:0,warn:[],info:[]};
@@ -1054,8 +1064,8 @@ const gm=(la,lo)=>`https://www.google.com/maps/search/?api=1&query=${la},${lo}`;
 const CITY=(la,lo)=>lo<133?'Hiroshima':la>35.4?(lo<139.2?'Fujikawaguchiko':lo>139.6?'Tokyo':'Kamakura'):la>35.3?'Kamakura':la>34.9?'Kyoto':la>34.62&&lo>135.75?'Nara':la<34.63?'Nara':'Osaka';
 const gq=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 const gmS=s=>s.q?gq(s.q):gm(s.la,s.lo);
-const gmF=f=>gq(`${f.n} ${CITY(f.la,f.lo)}`);
-const gmC=c=>`https://www.google.com/maps/search/${encodeURIComponent(c.b)}/@${c.la},${c.lo},18z`;
+const gmF=f=>f.q?`https://www.google.com/maps/search/${encodeURIComponent(f.q)}/@${f.la},${f.lo},17z`:gq(`${f.n} ${CITY(f.la,f.lo)}`);
+const gmC=c=>gm(c.la,c.lo);
 const ic=(n,c='')=>`<svg class="ic ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const MOB=matchMedia('(max-width: 899px)');
@@ -1078,7 +1088,7 @@ const SC=makeSched({toMin,fmt,dist});
 
 /* ================= estado ================= */
 const KEY='jpmapa6';
-const ST={day:0,tab:'ruta',var:{},skip:{},done:{},delay:{},rsv:{},rate:1,f:{open:true,cheap:false,rsv:false,sp:false,h:'all',hueco:true,chain:false}};
+const ST={day:0,tab:'ruta',var:{},skip:{},done:{},delay:{},rsv:{},rate:1,f:{open:true,cheap:false,rsv:false,sp:false,h:'all',noruta:false,chain:false}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){Object.assign(ST,s,{f:Object.assign(ST.f,s.f||{})})}
  else{const o=JSON.parse(localStorage.getItem('jpmapa5')||'null');if(o){['rsv','f'].forEach(k=>{if(o[k])ST[k]=Object.assign(ST[k],o[k])})}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
@@ -1158,7 +1168,12 @@ function arrows(pts,color){const P=pts.map(p=>map.latLngToLayerPoint(p));let acc
 /* ================= dibujo del mapa ================= */
 function clearMap(){Object.values(G).forEach(g=>g.clearLayers());drawn=[]}
 function stopGroups(items){const groups=[];items.forEach(it=>{const g=groups.find(g=>dist(g[0].s.la,g[0].s.lo,it.s.la,it.s.lo)<40);g?g.push(it):groups.push([it])});return groups}
-function pinHTML(g,cls){const lab=g.map(it=>it.n).join('·');const nm=g[0].s.c||g[0].s.n;return `<div class="pin ${cls}"><b>${lab}</b><span class="plab"><i class="sep">·</i>${esc(nm)}</span></div>`}
+function numLab(ns){ns=[...new Set(ns)].sort((a,b)=>a-b);return ns.length>2&&ns.every((x,i)=>!i||x===ns[i-1]+1)?`${ns[0]}–${ns.at(-1)}`:ns.join('·')}
+function pixGroups(groups){const P=groups.map(g=>map.latLngToContainerPoint([g[0].s.la,g[0].s.lo]));const par=groups.map((_,i)=>i);const f=i=>par[i]===i?i:(par[i]=f(par[i]));
+ for(let i=0;i<groups.length;i++)for(let j=i+1;j<groups.length;j++)if(P[i].distanceTo(P[j])<40)par[f(j)]=f(i);
+ const out={};groups.forEach((g,i)=>(out[f(i)]=out[f(i)]||[]).push(g));return Object.values(out)}
+function pinHTML(g,cls,multi){const its=[...g].sort((a,b)=>a.n-b.n);const lab=multi?numLab(its.map(it=>it.n)):g.map(it=>it.n).join('·');const nm=(multi?its[0]:g[0]).s.c||(multi?its[0]:g[0]).s.n;const more=multi?` +${new Set(its.map(it=>it.s.p||it.s.id)).size-1}`:'';
+ return `<div class="pin ${cls}${multi?' grp':''}"><b>${lab}</b><span class="plab"><i class="sep">·</i>${esc(nm)}${more}</span></div>`}
 function drawRoute(){clearMap();const d=D(),S=SCH;modeChip();if(ST.tab==='comer')return drawComer();
  const inStep=step!==null&&!full;const n=isToday()?nowFor(d):null;
  S.legs.forEach((lg,li)=>{if(inStep&&li!==step)return;const geo=legGeom(lg);
@@ -1169,16 +1184,25 @@ function drawRoute(){clearMap();const d=D(),S=SCH;modeChip();if(ST.tab==='comer'
    pl.on('click',()=>{setStep(li)});drawn.push({pts,layers,mode:sg.m});
    if(inStep)arrows(pts,sg.m==='pie'?CV('walk'):sg.col)})});
  layoutOffsets();
- // paradas
+ drawStops();
+ if(inStep)drawStations(S.legs[step]);
+ modeChip();requestAnimationFrame(labelCollide)}
+function drawStops(){const d=D(),S=SCH;const inStep=step!==null&&!full;const n=isToday()?nowFor(d):null;
  const show=inStep?[S.items[step],S.items[step+1]]:S.items;
- stopGroups(show).forEach(g=>{const s0=g[0].s;const done=g.every(it=>isDone(d,it.s.id));const opt=g.every(it=>it.s.opt);
+ const sg=stopGroups(show);const clus=inStep?sg.map(g=>[g]):pixGroups(sg);
+ clus.forEach(cl=>{if(cl.length>1)return drawCluster(cl,d,n);const g=cl[0];const s0=g[0].s;const done=g.every(it=>isDone(d,it.s.id));const opt=g.every(it=>it.s.opt);
   const isNow=n!=null&&g.some(it=>it.a!=null&&it.a<=n&&(it.dp??it.a+30)>=n);
   let cls=(opt?' opt':'')+(done?' done':'')+(isNow?' now':'');if(inStep)cls+=g.includes(S.items[step])?' from':' to';
   const m=inStep?L.marker([s0.la,s0.lo],{zIndexOffset:1500,icon:L.divIcon({className:'stopic',html:`<div class="spt${cls}"><i class="dot"></i>${pinHTML(g,cls+' lbl')}</div>`,iconSize:[14,14],iconAnchor:[7,7]})}).addTo(G.stops)
    :L.marker([s0.la,s0.lo],{zIndexOffset:1500,riseOnHover:true,icon:L.divIcon({className:'stopic',html:pinHTML(g,cls),iconSize:null,iconAnchor:[14,14]})}).addTo(G.stops);
-  m.on('click',()=>{const it=g[g.length-1];const li=S.legs.findIndex(l=>l.to===it.s);if(step!==null||full){setStep(li>=0?li:0)}else{scrollToStop(it.s.id,true)}})});
- if(inStep)drawStations(S.legs[step]);
- modeChip();requestAnimationFrame(labelCollide)}
+  m.on('click',()=>{const it=g[g.length-1];const li=S.legs.findIndex(l=>l.to===it.s);if(step!==null||full){setStep(li>=0?li:0)}else{scrollToStop(it.s.id,true)}})})}
+/* varias paradas cuyas etiquetas se tocan: una sola etiqueta «2–4»; al tocarla se acerca el mapa hasta separarlas */
+function drawCluster(cl,d,n){const its=cl.flat();const done=its.every(it=>isDone(d,it.s.id));const opt=its.every(it=>it.s.opt);
+ const isNow=n!=null&&its.some(it=>it.a!=null&&it.a<=n&&(it.dp??it.a+30)>=n);const cls=(opt?' opt':'')+(done?' done':'')+(isNow?' now':'');
+ const la=its.reduce((a,it)=>a+it.s.la,0)/its.length,lo=its.reduce((a,it)=>a+it.s.lo,0)/its.length;
+ const m=L.marker([la,lo],{zIndexOffset:1600,riseOnHover:true,icon:L.divIcon({className:'stopic',html:pinHTML(its,cls,true),iconSize:null,iconAnchor:[14,14]})}).addTo(G.stops);
+ m.on('click',()=>{const b=L.latLngBounds(its.map(it=>[it.s.la,it.s.lo]));const p=sheetPad();const z=Math.min(19,Math.max(map.getZoom()+1,map.getBoundsZoom(b,false,L.point(p.tl[0]+p.br[0]+140,p.tl[1]+p.br[1]+90))));
+  map.flyTo(b.getCenter(),z,{animate:!RM.matches,duration:.5})})}
 /* estaciones de subida y bajada + nombre de la línea (solo paso a paso) */
 function drawStations(lg){const geo=legGeom(lg),segs=lg.segs;const st=[];const near=(a,b)=>dist(a[0],a[1],b[0],b[1])<80;
  segs.forEach((sg,i)=>{if(sg.m==='pie'||sg.m==='taxi'||!geo[i]||geo[i].pts.length<2)return;const pts=geo[i].pts;
@@ -1215,15 +1239,15 @@ function labelCollide(){const els=$$('#map .pin');const mr=$('#map').getBounding
  els.forEach(e=>e.classList.add('short'));const boxes=els.map(e=>e.getBoundingClientRect());
  const hit=(r,i)=>out(r)||boxes.some((b,j)=>j!==i&&!(r.right<b.left||r.left>b.right||r.bottom<b.top||r.top>b.bottom));
  els.forEach((e,i)=>{e.classList.remove('short');let r=e.getBoundingClientRect();if(hit(r,i)){e.classList.add('left');r=e.getBoundingClientRect();if(hit(r,i)){e.classList.remove('left');e.classList.add('short');return}}boxes[i]=r})}
-map.on('zoomend',()=>{if(ST.tab==='comer'&&!overview){fan=null;renderFoodMarkers()}drawn.forEach(o=>{if(o.mode==='pie'){o.layers[0].setStyle(walkStyle(true));o.layers[1].setStyle(walkStyle(false))}});if(ST.tab==='ruta'&&!overview){layoutOffsets();if(step!==null&&!full){G.arrows.clearLayers();drawn.forEach((o,i)=>{})}}if(step!==null&&!full)drawRoute();requestAnimationFrame(labelCollide)});
-map.on('moveend',()=>{(window.__mv=window.__mv||[]).push(Math.round(map.getZoom()*4)/4);requestAnimationFrame(labelCollide)});
+map.on('zoomend',()=>{if(ST.tab==='comer'&&!overview){fan=null;renderFoodMarkers()}drawn.forEach(o=>{if(o.mode==='pie'){o.layers[0].setStyle(walkStyle(true));o.layers[1].setStyle(walkStyle(false))}});if(ST.tab==='ruta'&&!overview){layoutOffsets();if(step!==null&&!full){G.arrows.clearLayers();drawn.forEach((o,i)=>{})}}if(step!==null&&!full)drawRoute();else if(ST.tab==='ruta'&&!overview){G.stops.clearLayers();drawStops()}requestAnimationFrame(labelCollide)});
+map.on('moveend',()=>{requestAnimationFrame(labelCollide)});
 
 function sheetPad(){if(!MOB.matches)return{tl:[30,30],br:[30,30]};const h=sheetVisible();return{tl:[44,74],br:[62,h+16]}}
 function fit(noAnim){if(overview)return fitOverview();const d=D(),S=SCH;const pts=[];
  const legs=step!==null&&!full?[S.legs[step]]:S.legs;
  legs.forEach(lg=>{legGeom(lg).forEach(g=>g.pts.forEach(p=>pts.push(p)));pts.push([lg.from.la,lg.from.lo],[lg.to.la,lg.to.lo])});
  if(!legs.length)S.items.forEach(it=>pts.push([it.s.la,it.s.lo]));
- if(ST.tab==='comer'){visibleFood().forEach(({f})=>pts.push([f.la,f.lo]))}
+ if(ST.tab==='comer'){const vf=visibleFood();if(vf.length){pts.length=0;vf.forEach(({f})=>pts.push([f.la,f.lo]));zones().filter(z=>z.s&&openZones().has(z.key)).forEach(z=>pts.push([z.s.la,z.s.lo]))}}
  if(!pts.length)return;let b=L.latLngBounds(pts);
  // en días con tramos muy largos (avión, shinkansen) encuadra la zona principal salvo en el paso a paso
  if(step===null||full){const loc=cluster(S.items.map(it=>it.s));if(loc.length<S.items.length&&ST.tab==='ruta'){const lp=loc.map(s=>[s.la,s.lo]);b=L.latLngBounds(lp);showMini(true)}else showMini(false)}else showMini(false);
@@ -1299,7 +1323,7 @@ function stepCard(d,S){if(step===null)return'';const lg=S.legs[step];const nx=S.
  return `<div class="stepcard" id="stepcard"><div class="sc-top"><button class="btn icon" data-s="-1" ${step?'':'disabled'} aria-label="Paso anterior">${ic('left')}</button><span class="pill">Paso ${step+1} de ${S.legs.length}</span><button class="btn icon" data-s="1" ${step<S.legs.length-1?'':'disabled'} aria-label="Paso siguiente">${ic('right')}</button>
  <button class="btn ghost sm" data-full>${full?ic('steps')+' Volver al paso':ic('fit')+' Ver día completo'}</button><button class="btn icon ghost" data-stepx aria-label="Salir del paso a paso">${ic('close')}</button></div>
  <p class="sc-l2"><span class="num">${S.items[step].n}</span><span class="nm">${esc(lg.from.c||lg.from.n)}</span><span class="arr">→</span><span class="num to">${S.items[step+1].n}</span><span class="nm">${esc(lg.to.c||lg.to.n)}</span><b class="tt">${fmt(lg.t0)} → ${fmt(lg.t1)}</b></p>
- <div class="sc-l3"><div class="chips">${legSegs(lg).map(chip).join('')}</div><button class="btn ghost sm scm" data-scmore aria-expanded="${scMore}" aria-label="Más">Más ${ic('down')}</button></div>
+ <div class="sc-l3"><div class="chips">${legSegs(lg).map(chip).join('')}<button class="btn ghost sm scm" data-scmore aria-expanded="${scMore}" aria-label="Más">Más ${ic('down')}</button></div></div>
  ${scMore?`<div class="scmore"><p class="sub">${dur(lg.t1-lg.t0)}${lg.meal&&lg.meal.t1?` · incluye ${lg.meal.kind} ${fmt(lg.meal.t0)}–${fmt(lg.meal.t1)}`:''} · ${nx?`Siguiente: ${nx.n} · ${esc(nx.s.c||nx.s.n)} a las ${fmt(nx.a)}`:'Último tramo del día.'}</p>
  ${lg.to.g&&GUIA[lg.to.g]&&guideSecs(lg.to.g,lg.to).length?`<details class="gwrap"><summary>${ic('book')} Guía del sitio: ${esc(lg.to.n)}</summary>${guideHTML(lg.to,'sc')}</details>`:''}</div>`:''}</div>`}
 function hoyBox(d,S){if(!isToday())return'';const n=nowFor(d);
@@ -1370,15 +1394,28 @@ function stopStep(){SPEECH.stop();step=null;full=false;if(MOB.matches&&sheetStat
 function startStep(){const d=D(),S=SCH;let i=0;if(isToday()){const n=nowFor(d);const k=S.legs.findIndex(l=>l.t1>n);if(k>=0)i=k}setStep(i)}
 
 /* ================= panel: comer ================= */
-const FB=[['hueco','Solo los del hueco'],['open','Abiertos ese día'],['cheap','≤ 20 € (≈3.500 ¥)'],['rsv','Reserva online'],['sp','Especiales'],['h:all','Todas'],['h:comida','Comida'],['h:cena','Cena'],['chain','Cadenas']];
+const FB=[['noruta','Ocultar los de la ruta'],['open','Abiertos ese día'],['cheap','≤ 20 € (≈3.500 ¥)'],['rsv','Reserva online'],['sp','Especiales'],['h:all','Todas'],['h:comida','Comida'],['h:cena','Cena'],['chain','Cadenas']];
 const tbCol=t=>{const v=parseFloat(t);return isNaN(v)?'#9ca3af':v>=3.8?'#15803d':v>=3.6?'#4caf50':v>=3.5?'#a3b11f':v>=3.4?'#f59e0b':'#dc2626'};
 const num=t=>{const v=parseFloat(t);return isNaN(v)?null:v.toFixed(2)};
 const maxYen=p=>{const n=(String(p).match(/\d[\d.]*/g)||[]).map(x=>+x.replace(/\./g,''));return n.length?Math.max(...n):null};
 const cheap=f=>{const m=maxYen(f.pr);return m===null||m<=3500};
 const hmatch=f=>ST.f.h==='all'||(f.h||'').includes(ST.f.h)||(ST.f.h==='comida'&&/merienda|mañana|desayuno/.test(f.h||''))||(ST.f.h==='cena'&&/noche/.test(f.h||''));
-function anchors(){return SCH.meals.map(m=>({kind:m.kind,s:m.after,names:(m.m.o||[]).map(o=>o.n)}))}
-function inHueco(f){const an=anchors();if(!an.length)return true;return an.some(a=>{if(ST.f.h!=='all'&&a.kind!==ST.f.h)return false;if(a.names.includes(f.n))return true;if(a.kind==='comida'&&f.ruta)return true;const fk=f.h||'';if(fk&&!fk.includes(a.kind)&&!(a.kind==='comida'&&/merienda|mañana/.test(fk))&&!(a.kind==='cena'&&/noche/.test(fk)))return false;return dist(a.s.la,a.s.lo,f.la,f.lo)<=1000})}
-function visibleFood(){const d=D(),F=ST.f,food=(COMER[d.date]||{}).food||[];return food.map((f,i)=>({f,i})).filter(({f})=>(!F.open||!f.clash)&&(!F.cheap||cheap(f))&&(!F.rsv||(f.rs||'').startsWith('✅'))&&(!F.sp||!!f.sp)&&hmatch(f)&&(!F.hueco||inHueco(f))).sort((a,b)=>(b.f.star-a.f.star)||((!!b.f.sp)-(!!a.f.sp))||((parseFloat(b.f.tb)||0)-(parseFloat(a.f.tb)||0)))}
+/* «Comer» por zonas: una sección por hueco de comida/cena y otra «Por la ruta del día» */
+const fitsKind=(f,kind)=>{const fk=f.h||'';return !fk||fk.includes(kind)||(kind==='comida'&&/merienda|mañana|desayuno/.test(fk))||(kind==='cena'&&/noche/.test(fk))};
+const mealTime=m=>m.fix||(m.inA&&m.m.h?m.m.h:m.t0!=null?fmt(m.t0)+(m.t1?'–'+fmt(m.t1):''):(m.m.h||''));
+function zones(){const z=SCH.meals.filter(m=>m.after&&m.m.h!=='—').map((m,k)=>({key:m.kind+k,kind:m.kind,m,s:m.after,names:(m.m.o||[]).map(o=>o.n),t:m.t0??(m.fix?toMin(m.fix):null),
+  label:`${m.kind==='comida'?'Comida':'Cena'} · ${mealTime(m)} · junto a ${m.after.c||m.after.n}`}));
+ z.push({key:'ruta',kind:null,label:'Por la ruta del día'});return z}
+function zoneOf(f){const Z=zones().filter(z=>z.kind);const nm=Z.find(z=>z.names.includes(f.n));if(nm)return nm.key;let best=null,bd=1e9;
+ Z.forEach(z=>{if(!fitsKind(f,z.kind))return;const x=dist(z.s.la,z.s.lo,f.la,f.lo);if(x<=1000&&x<bd){bd=x;best=z}});return best?best.key:'ruta'}
+let zOpen=null,zDay=null;
+function openZones(){const d=D();if(zDay!==d.date||!zOpen){zDay=d.date;const Z=zones().filter(z=>z.kind);let z0=null;
+  if(isToday()){const n=nowFor(d);z0=Z.filter(z=>z.t!=null).sort((a,b)=>a.t-b.t).find(z=>z.t+60>=n)}
+  z0=z0||Z.find(z=>z.kind==='comida')||Z[0]||{key:'ruta'};zOpen=new Set([z0.key])}return zOpen}
+function filteredFood(){const d=D(),F=ST.f,food=(COMER[d.date]||{}).food||[];return food.map((f,i)=>({f,i,z:zoneOf(f)})).filter(({f,z})=>(!F.open||!f.clash)&&(!F.cheap||cheap(f))&&(!F.rsv||(f.rs||'').startsWith('✅'))&&(!F.sp||!!f.sp)&&hmatch(f)&&!(F.noruta&&z==='ruta')).sort((a,b)=>(b.f.star-a.f.star)||((!!b.f.sp)-(!!a.f.sp))||((parseFloat(b.f.tb)||0)-(parseFloat(a.f.tb)||0)))}
+function visibleFood(){const o=openZones();return filteredFood().filter(x=>o.has(x.z))}
+function fitZone(key){const z=zones().find(z=>z.key===key);const pts=filteredFood().filter(x=>x.z===key).map(({f})=>[f.la,f.lo]);if(z&&z.s)pts.push([z.s.la,z.s.lo]);if(!pts.length)return;const p=sheetPad();
+ map.fitBounds(L.latLngBounds(pts),{paddingTopLeft:p.tl,paddingBottomRight:p.br,maxZoom:17,animate:!RM.matches})}
 let fan=null;
 function foodPin(f,i,ll){const s=num(f.tb);return L.marker(ll||[f.la,f.lo],{zIndexOffset:f.star?1000:500,icon:L.divIcon({className:'',html:`<div class="fpin${sel===i?' big':''}${f.star?' star':''}" style="background:${tbCol(f.tb)}">${s?s:'·'}</div>`,iconSize:[34,34],iconAnchor:[17,17]})}).on('click',()=>{sel=i;renderComer();renderFoodMarkers();const c=$(`.card[data-i="${i}"]`);c&&c.scrollIntoView({block:'nearest',behavior:RM.matches?'auto':'smooth'});if(MOB.matches&&sheetState==='closed')setSheet('half')})}
 /* agrupado sencillo por distancia en píxeles: los elegidos (★) siempre sueltos */
@@ -1399,17 +1436,18 @@ function renderFoodMarkers(){const d=D();G.food.clearLayers();G.chain.clearLayer
    L.polyline([fan.c,ll],{color:CV('ghost'),weight:1.5,interactive:false}).addTo(G.food);foodPin(o.f,o.i,ll).addTo(G.food)})}
  P.filter(x=>x.o.f.star).forEach(x=>foodPin(x.o.f,x.o.i).addTo(G.food));
  if(ST.f.chain)((COMER[d.date]||{}).chains||[]).forEach(c=>L.marker([c.la,c.lo],{icon:L.divIcon({className:'',html:'<div class="chain"></div>',iconSize:[14,14],iconAnchor:[7,7]})}).bindPopup(`<b>${esc(c.b)}</b> (cadena)<br>${esc(c.ds)}<br>a ${c.dm} m de la ruta · OpenStreetMap ⚠️<br><a href="${gmC(c)}" target="_blank" rel="noopener">Google Maps</a>`).addTo(G.chain))}
-function renderComer(){const d=D(),F=ST.f,cm=COMER[d.date]||{food:[],chains:[]};const list=visibleFood();const an=anchors();
+function foodCard(f,i){const s=num(f.tb);return `<div class="card${sel===i?' sel':''}${f.clash?' off':''}" tabindex="0" data-i="${i}"><div class="sc" style="background:${tbCol(f.tb)}">${s?s:'—'}<small>Tabelog</small></div>
+  <h3>${f.star?'★ ':''}${esc(f.n)}</h3><div class="meta">${esc(f.c)} · ${esc(f.pr)} ¥ · ${f.dm} m de ${esc(f.near)}</div>
+  <div class="badges">${f.star?'<span class="badge">elegido en el plan</span>':''}${f.sp?`<span class="badge sp">${esc(f.sp)}</span>`:''}${f.h?`<span class="badge">${esc(f.h)}</span>`:''}${me?`<span class="badge">a ${fmtd(dist(me.la,me.lo,f.la,f.lo))}</span>`:''}${f.aw&&f.aw!==f.sp?`<span class="badge">${esc(f.aw)}</span>`:''}${f.cl?`<span class="badge${f.clash?' full':''}">${f.clash?'cierra ese día':'cierra '+esc(f.cl)}</span>`:''}${f.sh?`<span class="badge">${esc(f.sh)}</span>`:''}${f.rs?`<span class="badge">${esc(f.rs.split(' ')[0])} reserva</span>`:''}</div>
+  ${f.nota?`<p class="note">${esc(f.nota)}</p>`:''}<p class="sub">${f.rs?'Reserva: '+esc(f.rs)+' · ':''}Origen: ${esc(f.src)} · ${esc(f.ok)}</p>
+  <div class="links"><a href="${gmF(f)}" target="_blank" rel="noopener">Google Maps</a>${me?`<a href="https://www.google.com/maps/dir/?api=1&origin=${me.la},${me.lo}&destination=${f.la},${f.lo}&travelmode=walking" target="_blank" rel="noopener">Cómo llegar</a>`:''}${f.tu?`<a href="${esc(f.tu)}" target="_blank" rel="noopener">Tabelog</a>`:''}${f.mu?`<a href="${esc(f.mu)}" target="_blank" rel="noopener">Michelin</a>`:''}</div></div>`}
+function renderComer(){const d=D(),F=ST.f,cm=COMER[d.date]||{food:[],chains:[]};const all=filteredFood();const Z=zones();const o=openZones();
  const cc={};cm.chains.forEach(c=>cc[c.b]=(cc[c.b]||0)+1);
- $('#p-comer').innerHTML=`<div class="dayhead"><h2>${esc(d.id)} · Dónde comer</h2><p class="sub">${an.length?'Huecos del día: '+SCH.meals.map(m=>`${m.kind==='comida'?'comida':'cena'} ${m.fix||(m.inA&&m.m.h?m.m.h:fmt(m.t0))} junto a ${esc(m.after.c||m.after.n)}`).join(' · '):''}</p></div>
+ $('#p-comer').innerHTML=`<div class="dayhead"><h2>${esc(d.id)} · Dónde comer</h2><p class="sub">Cada restaurante sale una vez: en el hueco de comida o cena que tenga a ≤1 km, o si no en «Por la ruta del día». En el mapa solo se ven los de las secciones abiertas.</p></div>
  <div class="filters">${FB.map(([k,t])=>{const on=k.startsWith('h:')?F.h===k.slice(2):F[k];return `<button class="chip" data-k="${k}" aria-pressed="${!!on}">${t}</button>`}).join('')}</div>
  <div class="legend"><span>Nota Tabelog:</span><span><i style="background:#15803d"></i>≥3,80</span><span><i style="background:#4caf50"></i>3,60</span><span><i style="background:#a3b11f"></i>3,50</span><span><i style="background:#f59e0b"></i>3,40</span><span><i style="background:#dc2626"></i>&lt;3,40</span><span><i style="background:#9ca3af"></i>sin nota</span></div>
- <p class="sub">${F.hueco&&an.length?`Sitios a ≤1 km del hueco${cm.food.some(f=>f.ruta)?' (para comer, también los que quedan junto a la ruta del día)':''}. ${list.length} de ${cm.food.length}.`:`${list.length} de ${cm.food.length} sitios.`}${cm.chains.length?' Cadenas cerca: '+Object.entries(cc).sort((a,b)=>b[1]-a[1]).map(([b,n])=>n>1?`${b} ×${n}`:b).join(', '):''}</p>
- <div class="list">${list.length?list.map(({f,i})=>{const s=num(f.tb);return `<div class="card${sel===i?' sel':''}${f.clash?' off':''}" tabindex="0" data-i="${i}"><div class="sc" style="background:${tbCol(f.tb)}">${s?s:'—'}<small>Tabelog</small></div>
-  <h3>${f.star?'★ ':''}${esc(f.n)}</h3><div class="meta">${esc(f.c)} · ${esc(f.pr)} ¥ · ${f.dm} m de ${esc(f.near)}</div>
-  <div class="badges">${f.star?'<span class="badge">elegido en el plan</span>':''}${f.sp?`<span class="badge sp">${esc(f.sp)}</span>`:''}${f.h?`<span class="badge">${esc(f.h)}</span>`:''}${me?`<span class="badge">a ${fmtd(dist(me.la,me.lo,f.la,f.lo))}</span>`:''}${f.aw?`<span class="badge">${esc(f.aw)}</span>`:''}${f.cl?`<span class="badge${f.clash?' full':''}">${f.clash?'cierra ese día':'cierra '+esc(f.cl)}</span>`:''}${f.sh?`<span class="badge">${esc(f.sh)}</span>`:''}${f.rs?`<span class="badge">${esc(f.rs.split(' ')[0])} reserva</span>`:''}</div>
-  ${f.nota?`<p class="note">${esc(f.nota)}</p>`:''}<p class="sub">${f.rs?'Reserva: '+esc(f.rs)+' · ':''}Origen: ${esc(f.src)} · ${esc(f.ok)}</p>
-  <div class="links"><a href="${gmF(f)}" target="_blank" rel="noopener">Google Maps</a>${me?`<a href="https://www.google.com/maps/dir/?api=1&origin=${me.la},${me.lo}&destination=${f.la},${f.lo}&travelmode=walking" target="_blank" rel="noopener">Cómo llegar</a>`:''}${f.tu?`<a href="${esc(f.tu)}" target="_blank" rel="noopener">Tabelog</a>`:''}${f.mu?`<a href="${esc(f.mu)}" target="_blank" rel="noopener">Michelin</a>`:''}</div></div>`}).join(''):`<p class="empty">${cm.food.length?'Ningún sitio con estos filtros. Prueba a quitar «Solo los del hueco».':'Aún no hay sitios para este día.'}</p>`}</div>`}
+ <p class="sub">${all.length} de ${cm.food.length} sitios con estos filtros.${cm.chains.length?' Cadenas cerca: '+Object.entries(cc).sort((a,b)=>b[1]-a[1]).map(([b,n])=>n>1?`${b} ×${n}`:b).join(', '):''}</p>
+ ${Z.filter(z=>!(z.key==='ruta'&&F.noruta)).map(z=>{const L=all.filter(x=>x.z===z.key);const op=o.has(z.key);return `<section class="zone${op?' open':''}"><button class="zh" data-z="${z.key}" aria-expanded="${op}"><span>${esc(z.label)}</span><b class="zc">${L.length}</b>${ic('down')}</button>${op?`<div class="list">${L.length?L.map(({f,i})=>foodCard(f,i)).join(''):`<p class="empty">${cm.food.length?'Ningún sitio con estos filtros.':'Aún no hay sitios para este día.'}</p>`}</div>`:''}</section>`}).join('')}`}
 
 /* ================= vista general ================= */
 function fitOverview(){const all=[];DAYS.forEach(d=>d.stops.forEach(s=>all.push([s.la,s.lo])));const p=sheetPad();map.fitBounds(L.latLngBounds(all),{paddingTopLeft:p.tl,paddingBottomRight:p.br})}
@@ -1441,7 +1479,7 @@ function findStop(g){return D().stops.find(s=>s.g===g)}
 /* ================= panel inferior (móvil) ================= */
 let sheetState='half';
 function sheetVisible(){if(!MOB.matches)return 0;const p=$('#panel');return Math.max(0,p.offsetHeight-snapY(sheetState))}
-function stepHalf(){const c=$('#stepcard'),ps=$('#pscroll');if(!c||!ps)return Math.round(innerHeight*.45);const v=ps.offsetTop+c.offsetTop-ps.scrollTop*0+c.offsetHeight+12;return Math.max(Math.round(innerHeight*.28),Math.min(Math.round(innerHeight*(scMore?.6:.45)),v))}
+function stepHalf(){const c=$('#stepcard'),ps=$('#pscroll');if(!c||!ps)return Math.round(innerHeight*.45);const v=ps.offsetTop+c.offsetTop-ps.scrollTop*0+c.offsetHeight+12;return Math.max(Math.round(innerHeight*.28),Math.min(Math.round(innerHeight*(scMore?.62:.5)),v))}
 function snapY(s){const h=$('#panel').offsetHeight;const vh=innerHeight;return s==='closed'?h-84:s==='half'?h-(step!==null&&!full?stepHalf():Math.round(vh*.5)):Math.max(0,h-Math.round(vh*.92))}
 function setSheet(s,anim=true){sheetState=s;const p=$('#panel');if(!MOB.matches){p.style.transform='';return}p.classList.toggle('anim',anim&&!RM.matches);p.style.transform=`translateY(${snapY(s)}px)`;p.dataset.state=s;
  $('#mapw').style.setProperty('--sheet',(innerHeight-p.getBoundingClientRect().top)+'px');collapsedBar()}
@@ -1516,7 +1554,8 @@ document.addEventListener('click',e=>{const t=e.target;let b;
  if((b=t.closest('[data-listen]'))){SPEECH.toggle(b.dataset.listen);return}
  if(t.closest('[data-sstop]')){SPEECH.stop();return}
  if(t.closest('[data-rate]')){ST.rate=ST.rate<1?1:.8;save();$$('[data-rate]').forEach(x=>x.textContent=ST.rate<1?'Más lenta':'Velocidad normal');if(SPEECH.uid){const u=SPEECH.uid;SPEECH.start(u)}return}
- if((b=t.closest('[data-meal]'))){ST.f.h=b.dataset.meal;ST.f.hueco=true;setTab('comer');return}
+ if((b=t.closest('[data-meal]'))){const k=b.dataset.meal;const z=zones().find(z=>z.kind===k);openZones();zOpen=new Set([z?z.key:'ruta']);ST.f.h='all';setTab('comer');return}
+ if((b=t.closest('[data-z]'))){const k=b.dataset.z;openZones();if(zOpen.has(k))zOpen.delete(k);else{zOpen.add(k);sel=null}fan=null;renderComer();renderFoodMarkers();if(zOpen.has(k))fitZone(k);return}
  if((b=t.closest('.filters [data-k]'))){const k=b.dataset.k;if(k.startsWith('h:'))ST.f.h=k.slice(2);else ST.f[k]=!ST.f[k];sel=null;save();renderComer();renderFoodMarkers();return}
  if((b=t.closest('.card'))&&!t.closest('a')){sel=+b.dataset.i;const f=COMER[D().date].food[sel];renderComer();renderFoodMarkers();map.setView([f.la,f.lo],Math.max(map.getZoom(),16));return}
  if((b=t.closest('[data-fly]'))){const s=D().stops.find(x=>x.id===b.dataset.fly);const li=SCH.legs.findIndex(l=>l.to===s);if(step!==null){setStep(li>=0?li:0);return}map.setView([s.la,s.lo],Math.max(map.getZoom(),16));if(MOB.matches)setSheet('closed');return}
@@ -1541,7 +1580,7 @@ if(qs.get('tab'))ST.tab=qs.get('tab')==='comer'?'comer':'ruta';
 setSheet('half',false);DARK.addEventListener&&DARK.addEventListener('change',()=>render(false));
 if(qs.get('paso')!=null){render(false);setStep(+qs.get('paso'),{anim:false})}else render(true);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-window.__app={ST,sched:()=>SCH,setStep,setSheet,SPEECH};window.__map=map;
+if(/[?&]test\b/.test(location.search))window.__app={ST,sched:()=>SCH,setStep,setSheet,SPEECH};
 })();
 </script>
 </body></html>

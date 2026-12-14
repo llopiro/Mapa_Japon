@@ -3,7 +3,7 @@
   {
    "date": "2026-12-23",
    "id": "Mié 23 dic",
-   "title": "Narita → Tokio → Kioto (llegada 13:30)",
+   "title": "Narita → Tokio → Kioto (llegada 13:15)",
    "stops": [
     {
      "id": "aeropuerto-de-narita-t1",
@@ -13,7 +13,7 @@
      "la": 35.763604,
      "lo": 140.385935,
      "t": "aeropuerto",
-     "d": "Aterrizaje (vuelo retrasado 1 h 30). Con inmigración y maletas, salida hacia las 14:45–15:15 ⚠️ (estimación).",
+     "d": "Aterrizaje a las 13:15. Con inmigración, maletas y aduana, salida en el N'EX de las 14:45 ⚠️ (si no da tiempo, el de las 15:14 o el de las 15:44).",
      "e": 1,
      "g": "Aeropuerto de Narita T1",
      "v": 90,
@@ -27,10 +27,10 @@
      "la": 35.6813,
      "lo": 139.767066,
      "t": "estacion",
-     "d": "Nozomi a Kioto. Ya no da tiempo a comer en la estación: ekiben para el tren ⚠️ (tienda sin elegir). Narita → Kioto: 3 h 30–3 h 50 ✅ Goo",
+     "d": "Tiempo libre; algo ligero o un ekiben pequeño (la cena es en Kioto). Estar en el andén del Shinkansen a las 17:15.",
      "e": 1,
      "g": "Estación de Tokio",
-     "v": 30,
+     "v": 105,
      "q": "Tokyo Station"
     },
     {
@@ -41,10 +41,10 @@
      "la": 34.985849,
      "lo": 135.7587667,
      "t": "estacion",
-     "d": "Llegada en Nozomi entre las 18:25 y las 19:27 según el tren que cojáis (✅ Google Maps 8 dic). Cena en la estación antes de ir al Airbnb.",
+     "d": "Llegada ~19:45 en el Nozomi de las 17:30. Cena en la estación antes de ir al Airbnb.",
      "e": 1,
      "g": "Estación de Kioto",
-     "v": 65,
+     "v": 5,
      "q": "Kyoto Station"
     },
     {
@@ -55,7 +55,7 @@
      "la": 34.9782167,
      "lo": 135.7649365,
      "t": "alojamiento",
-     "d": "~20:15 · A casa. Bus 81 o metro hasta Kujo + 9 min a pie: 16 min, 230 ¥.",
+     "d": "~21:20 · A casa. Bus 81 o metro hasta Kujo + 9 min a pie: 16 min, 230 ¥.",
      "e": 1,
      "g": "Airbnb (Higashikujo)",
      "v": 15
@@ -68,7 +68,7 @@
      "la": 34.9856,
      "lo": 135.757,
      "t": "paseo",
-     "d": "Opcional, por si el jet lag no deja dormir: la escalinata y el Skyway, con la Torre de Kioto iluminada enfrente.",
+     "d": "Opcional, por si el jet lag no deja dormir: la escalinata y el Skyway, con la Torre de Kioto iluminada enfrente. Con la llegada a las 19:45 y la cena, solo da tiempo si cerráis la cena antes: el Skyway cierra a las 22:00 ⚠️.",
      "e": 1,
      "v": 30,
      "g": "Gran escalinata de la estación",
@@ -112,7 +112,7 @@
      "la": 34.9782167,
      "lo": 135.7649365,
      "t": "alojamiento",
-     "d": "~20:15 · A casa. Bus 81 o metro hasta Kujo + 9 min a pie: 16 min, 230 ¥.",
+     "d": "~21:20 · A casa. Bus 81 o metro hasta Kujo + 9 min a pie: 16 min, 230 ¥.",
      "e": 1,
      "g": "Airbnb (Higashikujo)"
     }
@@ -128,13 +128,13 @@
        "col": "#C8102E",
        "frm": "Aeropuerto de Narita T1",
        "to": "Tokio",
-       "dep": "15:00",
-       "arr": "16:00",
+       "dep": "14:45",
+       "arr": "15:45",
        "dur": 60,
        "dir": "hacia Tokio",
        "plat": "de JR en la planta B1 de la T1",
        "price": "3.070 ¥",
-       "note": "Alternativa: Skyliner a Ueno + JR. Narita → Kioto en total: 3 h 30–3 h 50 (✅ Google Maps 8 dic).",
+       "note": "Si no da tiempo: N'EX de las 15:14 (→ 16:14) o de las 15:44 (→ 16:45). Los dos llegan antes del Nozomi de las 17:30.",
        "p": [
         [
          35.764,
@@ -144,7 +144,8 @@
          35.6812,
          139.7671
         ]
-       ]
+       ],
+       "ok": "✅ JR East, horario de diciembre de 2026"
       }
      ],
      "w": 60
@@ -159,12 +160,12 @@
        "col": "#0072BC",
        "frm": "Tokio",
        "to": "Kioto",
-       "dep": "16:30",
-       "arr": "18:45",
+       "dep": "17:30",
+       "arr": "19:45",
        "dur": 135,
        "dir": "hacia Shin-Osaka / Hakata",
        "plat": "14–19",
-       "ok": "✅ Google Maps 8 dic (fecha y hora reales)",
+       "ok": "✅ reservado por Kevin; llegada ⚠️ comprobar en el billete",
        "price": "≈14.000 ¥ con asiento",
        "p": [
         [
@@ -190,8 +191,8 @@
        "col": "#00A650",
        "frm": "Kioto",
        "to": "Kujo",
-       "dep": "19:55",
-       "arr": "19:57",
+       "dep": "21:05",
+       "arr": "21:07",
        "dur": 2,
        "dir": "hacia Takeda",
        "ok": "✅ Google Maps 7 dic",
@@ -205,7 +206,8 @@
          34.9805,
          135.7598
         ]
-       ]
+       ],
+       "note": "Comprobar que la línea Karasuma sigue pasando hacia Kujo a esa hora ⚠️; si no, bus 81 o taxi (~10 min)."
       },
       {
        "m": "pie",
@@ -225,8 +227,8 @@
        ]
       }
      ],
-     "w": 25,
-     "wm": 14
+     "w": 90,
+     "wm": 70
     },
     {
      "f": "casa:airbnb",
@@ -306,16 +308,16 @@
       "torre",
       "casa2"
      ],
-     "dep": "15:00"
+     "dep": "14:45"
     }
    },
    "meals": {
     "A": {
      "cena": {
       "after": "estacion-de-kioto",
-      "h": "~19:00–20:00",
-      "txt": "Al llegar a la estación de Kioto, antes de ir al Airbnb. Elegido en el plan: Honke Daiichi Asahi (ramen).",
-      "dur": 60,
+      "h": "~19:50–21:00",
+      "txt": "Cena en la estación de Kioto nada más llegar. Elegido en el plan: Honke Daiichi Asahi (ramen). Daiichi Asahi abre hasta la 1:00 (Tabelog, 14 dic), así que hay margen; en «Comer» se marca qué sitios de la estación siguen abiertos a esa hora.",
+      "dur": 70,
       "e": 1,
       "o": [
        {
@@ -434,7 +436,7 @@
       "ok": "Calles abiertas siempre"
      },
      "dB": "Canal Shirakawa, Tatsumi-bashi y Hanamikoji, tranquilos por la mañana. En los callejones privados de Hanamikoji no se pueden hacer fotos.",
-     "q": "Shirakawa Gion Kyoto"
+     "q": "Tatsumi Bridge Gion"
     },
     {
      "id": "tofuku-ji",
@@ -491,7 +493,7 @@
       "ok": "Camino abierto las 24 h"
      },
      "dB": "Mirador sobre Kioto a primera hora. Aquí dais la vuelta, sin hacer el circuito de la cima.",
-     "q": "Yotsutsuji Intersection Fushimi Inari"
+     "q": "四ツ辻 伏見稲荷"
     },
     {
      "id": "fushimi-inari2",
@@ -746,13 +748,13 @@
        "frm": "Gion-Shijo",
        "to": "Tofukuji",
        "dep": "14:44",
-       "arr": "15:01",
-       "dur": 9,
+       "arr": "14:49",
+       "dur": 5,
        "dir": "hacia Yodoyabashi (Osaka)",
        "plat": "2 (hacia Osaka) ⚠️",
        "ok": "✅ Google Maps 8 dic (fecha y hora reales)",
        "price": "180 ¥",
-       "note": "Hay tren cada ~12 min.",
+       "note": "3 paradas. Hay tren cada ~12 min.",
        "p": [
         [
          35.0037,
@@ -761,6 +763,23 @@
         [
          34.9806,
          135.7697
+        ]
+       ]
+      },
+      {
+       "m": "pie",
+       "col": "#555555",
+       "dur": 11,
+       "note": "Estación Tofukuji → Tofuku-ji (≈820 m)",
+       "ok": "⚠️ trazado a pie de OpenStreetMap",
+       "p": [
+        [
+         34.9806,
+         135.7697
+        ],
+        [
+         34.9767,
+         135.7739
         ]
        ]
       }
@@ -1244,7 +1263,7 @@
       "ok": "⚠️ orientativo: las tiendas abren hacia las 9:00–10:00; la calle, siempre"
      },
      "dB": "Calles vacías a primera hora; las tiendas, aún cerradas.",
-     "q": "Sannenzaka Kyoto"
+     "q": "三年坂 京都"
     },
     {
      "id": "kiyomizu-dera",
@@ -1437,7 +1456,7 @@
        ]
       }
      ],
-     "w": 5
+     "w": 6
     },
     {
      "f": "camino-del-filosofo",
@@ -1485,7 +1504,7 @@
        ]
       }
      ],
-     "w": 5
+     "w": 6
     },
     {
      "f": "nanzen-ji",
@@ -1580,7 +1599,7 @@
        ]
       }
      ],
-     "w": 5
+     "w": 8
     },
     {
      "f": "kiyomizu-dera",
@@ -2536,7 +2555,7 @@
      "la": 34.6812,
      "lo": 135.8196,
      "t": "estacion",
-     "d": "Llegada ~9:15",
+     "d": "Llegada ~9:25",
      "e": 0,
      "g": "Estación JR Nara",
      "v": 0,
@@ -2688,7 +2707,7 @@
        "frm": "Kioto",
        "to": "Nara",
        "dep": "8:40",
-       "arr": "9:15",
+       "arr": "9:25",
        "dur": 45,
        "dir": "hacia Nara",
        "plat": "8–10",
@@ -2702,10 +2721,11 @@
          34.6812,
          135.8196
         ]
-       ]
+       ],
+       "ok": "⚠️ el rápido Miyakoji tarda ~45 min (la v8 ponía llegada 9:15)"
       }
      ],
-     "w": 35
+     "w": 45
     },
     {
      "f": "estacion-jr-nara",
@@ -2916,7 +2936,7 @@
     "A": {
      "comida": {
       "after": "todai-ji",
-      "h": "~11:45–12:45",
+      "h": "~11:55–12:55",
       "txt": "",
       "dur": 60,
       "e": 1,
@@ -2986,7 +3006,7 @@
      "la": 34.667,
      "lo": 135.437,
      "t": "estacion",
-     "d": "~9:30",
+     "d": "~9:40",
      "e": 1,
      "g": "Estación Universal City",
      "v": 5,
@@ -3000,13 +3020,14 @@
      "la": 34.6656768,
      "lo": 135.4323185,
      "t": "parque",
-     "d": "8:30-21:30",
+     "d": "Abre de 9:00 a 21:00 (horario oficial que aparece para ese día ⚠️ comprobar en la web de USJ la semana antes)",
      "e": 1,
      "g": "Universal Studios Japan",
-     "v": 670,
+     "v": 664,
      "op": {
-      "ue": "21:00",
-      "ok": "⚠️ sin comprobar"
+      "ab": "9:00",
+      "ci": "21:00",
+      "ok": "⚠️ 9:00–21:00 según la revisión de la v9; comprobar el calendario de USJ"
      },
      "q": "Universal Studios Japan"
     },
@@ -3105,8 +3126,8 @@
       {
        "m": "pie",
        "col": "#555555",
-       "dur": 5,
-       "note": "Por CityWalk",
+       "dur": 11,
+       "note": "Por CityWalk (≈850 m)",
        "p": [
         [
          34.667,
@@ -3116,11 +3137,10 @@
          34.6656768,
          135.4323185
         ]
-       ],
-       "aviso": "El trazado a pie mide 840 m (≈11 min a paso normal). más que los 5 min del plan ⚠️"
+       ]
       }
      ],
-     "w": 5
+     "w": 11
     },
     {
      "f": "universal-studios-japan",
@@ -3129,8 +3149,8 @@
       {
        "m": "pie",
        "col": "#555555",
-       "dur": 5,
-       "note": "A la estación Universal City",
+       "dur": 11,
+       "note": "A la estación Universal City (≈850 m)",
        "p": [
         [
          34.6656768,
@@ -3140,8 +3160,7 @@
          34.667,
          135.437
         ]
-       ],
-       "aviso": "El trazado a pie mide 840 m (≈11 min a paso normal). más que los 5 min del plan ⚠️"
+       ]
       },
       {
        "m": "tren",
@@ -3216,7 +3235,7 @@
        ]
       }
      ],
-     "w": 45,
+     "w": 51,
      "wm": 15
     }
    ],
@@ -3330,10 +3349,10 @@
      "la": 34.395483,
      "lo": 132.453592,
      "t": "memorial",
-     "d": "9:30",
+     "d": "9:15",
      "e": 0,
      "g": "Cúpula de la Bomba Atómica",
-     "v": 45,
+     "v": 40,
      "q": "Atomic Bomb Dome"
     },
     {
@@ -3366,7 +3385,7 @@
      "e": 1,
      "g": "Miyajimaguchi (ferry JR)",
      "v": 5,
-     "q": "JR Miyajima Ferry Miyajimaguchi"
+     "q": "JR West Miyajima Ferry Miyajimaguchi Pier"
     },
     {
      "id": "santuario-de-itsukushima",
@@ -3379,10 +3398,11 @@
      "d": "Pleamar 13:39",
      "e": 1,
      "g": "Santuario de Itsukushima",
-     "v": 35,
+     "v": 32,
      "op": {
-      "ue": "17:30",
-      "ok": "⚠️ sin comprobar"
+      "ab": "6:30",
+      "ci": "17:00",
+      "ok": "⚠️ diciembre 6:30–17:00 (revisión v9; la v8 decía 17:30)"
      },
      "q": "Itsukushima Shrine"
     },
@@ -3530,7 +3550,7 @@
        ]
       }
      ],
-     "w": 0
+     "w": 5
     },
     {
      "f": "museo-conmemorativo-de-l",
@@ -3645,7 +3665,7 @@
        ]
       }
      ],
-     "w": 0
+     "w": 3
     },
     {
      "f": "gran-torii-de-miyajima",
@@ -4114,7 +4134,7 @@
       {
        "m": "pie",
        "col": "#555555",
-       "dur": 5,
+       "dur": 11,
        "p": [
         [
          34.6458,
@@ -4124,8 +4144,7 @@
          34.6524992,
          135.5063058
         ]
-       ],
-       "aviso": "El trazado a pie mide 890 m (≈11 min a paso normal). más que los 5 min del plan ⚠️"
+       ]
       }
      ],
      "w": 30
@@ -4296,10 +4315,11 @@
      "d": "15:00–18:30 (entrada con hora: reservar). La visita normal dura 1 h 30–2 h, así que vais holgados. Salida del hotel a las 14:04. Horario: 31 dic: 8:00–20:30 (última entrada 19:30) (✅ web oficial teamLab, 10 dic). Trayecto: Metro Ginza o Hibiya desde Ueno (14:14) + bus 都05-2. 390 ¥. Salida 14:04 → 14:49. ✅ Google Maps 10 dic (fecha y hora reales)",
      "e": 0,
      "g": "teamLab Planets",
-     "v": 221,
+     "v": 210,
      "op": {
       "ue": "19:30",
-      "ok": "✅"
+      "ok": "✅",
+      "ab": "15:00"
      },
      "q": "teamLab Planets TOKYO"
     },
@@ -4601,7 +4621,7 @@
        ]
       }
      ],
-     "w": 43
+     "w": 49
     },
     {
      "f": "meiji-jingu",
@@ -4784,6 +4804,10 @@
      "e": 1,
      "g": "Museo Nacional de Tokio",
      "v": 90,
+     "op": {
+      "ab": "13:00",
+      "ok": "⚠️ el horario del 1 ene aún no está anunciado; el plan supone desde las 13:00"
+     },
      "q": "Tokyo National Museum"
     },
     {
@@ -5157,10 +5181,10 @@
      "la": 35.325986,
      "lo": 139.556346,
      "t": "santuario",
-     "d": "9:00–10:30. Conviene estar antes de las 10. Del 1 al 3 de enero, el pico es de 10 a 15 h, con 1–3 h de espera y la escalinata cerrada a ratos ⚠️ (banzokubiology). Horario: 2–3 ene: aprox. 0:00–20:00 (años anteriores) (⚠️ sin horario oficial 2027). Trayecto:  ⚠️ estimación por distancia, sin Google Maps",
+     "d": "9:08–10:30. Conviene estar antes de las 10. Del 1 al 3 de enero, el pico es de 10 a 15 h, con 1–3 h de espera y la escalinata cerrada a ratos ⚠️ (banzokubiology). Horario: 2–3 ene: aprox. 0:00–20:00 (años anteriores) (⚠️ sin horario oficial 2027). Trayecto:  ⚠️ estimación por distancia, sin Google Maps",
      "e": 1,
      "g": "Tsurugaoka Hachimangu",
-     "v": 90,
+     "v": 77,
      "q": "Tsurugaoka Hachimangu"
     },
     {
@@ -5302,8 +5326,8 @@
       {
        "m": "pie",
        "col": "#555555",
-       "dur": 10,
-       "note": "Por Wakamiya-oji (Dankazura)",
+       "dur": 18,
+       "note": "Por Wakamiya-oji (Dankazura), ≈1,4 km; con la gente de hatsumode puede ser más ⚠️",
        "p": [
         [
          35.319213,
@@ -5313,11 +5337,10 @@
          35.325986,
          139.556346
         ]
-       ],
-       "aviso": "El trazado a pie mide 1.450 m (≈18 min a paso normal). más que los 10 min del plan ⚠️"
+       ]
       }
      ],
-     "w": 10
+     "w": 18
     },
     {
      "f": "tsurugaoka-hachimangu",
@@ -5340,7 +5363,7 @@
        "aviso": "El trazado a pie mide 650 m (≈8 min a paso normal). más que los 5 min del plan ⚠️"
       }
      ],
-     "w": 0
+     "w": 5
     },
     {
      "f": "komachi-dori",
@@ -5569,10 +5592,10 @@
      "la": 35.676398,
      "lo": 139.699326,
      "t": "santuario",
-     "d": "9:25–10:45 (el plan decía 8:30–10:30: el viaje dura 52 min). Todavía es hatsumode: habrá colas ⚠️. Si fuisteis a medianoche del 31, es repetir. Horario: Del amanecer al atardecer (⚠️ horario de Año Nuevo sin comprobar). Trayecto: Yamanote desde Ueno (8:42) hasta Harajuku + 25 min a pie hasta el santuario. 210 ¥. ✅ Google Maps 10 dic (fecha y hora reales)",
+     "d": "9:24–10:30 (el plan decía 8:30–10:30: el viaje dura 52 min). Todavía es hatsumode: habrá colas ⚠️. Si fuisteis a medianoche del 31, es repetir. Horario: Del amanecer al atardecer (⚠️ horario de Año Nuevo sin comprobar). Trayecto: Yamanote desde Ueno (8:42) hasta Harajuku + 25 min a pie hasta el santuario. 210 ¥. ✅ Google Maps 10 dic (fecha y hora reales)",
      "e": 0,
      "g": "Meiji Jingu y parque Yoyogi",
-     "v": 81,
+     "v": 66,
      "q": "Meiji Jingu"
     },
     {
@@ -5628,7 +5651,7 @@
      "d": "14:40–15:30. Horario: Apertura en Año Nuevo (⚠️ sin comprobar). Trayecto:  ⚠️ estimación por distancia, sin Google Maps",
      "e": 1,
      "g": "Shibuya PARCO y Center-gai",
-     "v": 50,
+     "v": 45,
      "q": "Shibuya PARCO"
     },
     {
@@ -5758,7 +5781,7 @@
        ]
       }
      ],
-     "w": 0
+     "w": 15
     },
     {
      "f": "harajuku-y-takeshita-dor",
@@ -5850,7 +5873,7 @@
        ]
       }
      ],
-     "w": 0
+     "w": 5
     },
     {
      "f": "estatua-de-hachiko",
@@ -5935,7 +5958,7 @@
        "note": "Por la salida Iriya"
       }
      ],
-     "w": 46
+     "w": 47
     }
    ],
    "var": {
@@ -6056,7 +6079,7 @@
      "d": "Foto con el Fuji.",
      "e": 1,
      "g": "Calle Honcho de Fujiyoshida",
-     "q": "Honcho Street Fujiyoshida"
+     "q": "富士吉田本町通り商店街"
     },
     {
      "id": "estacion-de-kawaguchiko",
@@ -6182,8 +6205,8 @@
       {
        "m": "pie",
        "col": "#555555",
-       "dur": 15,
-       "note": "Bajada hacia la calle Honcho",
+       "dur": 25,
+       "note": "Bajada hacia la calle Honcho (≈2 km)",
        "p": [
         [
          35.501263,
@@ -6193,8 +6216,7 @@
          35.487987,
          138.807188
         ]
-       ],
-       "aviso": "El trazado a pie mide 2.010 m (≈25 min a paso normal). más que los 15 min del plan ⚠️"
+       ]
       }
      ]
     },
@@ -6205,8 +6227,8 @@
       {
        "m": "pie",
        "col": "#555555",
-       "dur": 10,
-       "note": "Hasta la estación de Shimoyoshida",
+       "dur": 17,
+       "note": "Hasta la estación de Shimoyoshida (≈1,3 km)",
        "p": [
         [
          35.487987,
@@ -6216,8 +6238,7 @@
          35.4977,
          138.8033
         ]
-       ],
-       "aviso": "El trazado a pie mide 1.390 m (≈17 min a paso normal). más que los 10 min del plan ⚠️"
+       ]
       },
       {
        "m": "tren",
@@ -6346,7 +6367,7 @@
      "la": 35.69289,
      "lo": 139.70252,
      "t": "paseo",
-     "d": "13:00–14:30. Paseo por Shinjuku este. Coordenada aproximada ⚠️. Trayecto:  ⚠️ estimación por distancia, sin Google Maps",
+     "d": "13:00–14:15. Paseo por Shinjuku este. Coordenada aproximada ⚠️. Trayecto:  ⚠️ estimación por distancia, sin Google Maps",
      "e": 1,
      "g": "Cross Shinjuku Vision (gato 3D)",
      "v": 75,
@@ -6360,10 +6381,10 @@
      "la": 35.68963,
      "lo": 139.69212,
      "t": "mirador",
-     "d": "14:30–16:00. El atardecer es ~16:45 ⚠️: si os quedáis hasta esa hora, se ve el Fuji al ocaso. Horario: 9:30–22:00. El 5 ene es el primer martes del mes: la sala Sur está cerrada y la Norte, abierta (✅ GO TOKYO, 10 dic). Trayecto:  ⚠️ estimación por distancia, sin Google Maps",
+     "d": "14:30–15:45. El atardecer es ~16:45 ⚠️: si os quedáis hasta esa hora, se ve el Fuji al ocaso. Horario: 9:30–22:00. El 5 ene es el primer martes del mes: la sala Sur está cerrada y la Norte, abierta (✅ GO TOKYO, 10 dic). Trayecto:  ⚠️ estimación por distancia, sin Google Maps",
      "e": 1,
      "g": "Mirador del Gobierno Metropolitano (Tocho)",
-     "v": 90,
+     "v": 75,
      "q": "Tokyo Metropolitan Government Building Observatory"
     },
     {
@@ -6377,7 +6398,7 @@
      "d": "16:00–17:30. Trayecto:  ⚠️ estimación por distancia, sin Google Maps",
      "e": 1,
      "g": "Calles comerciales de Shinjuku",
-     "v": 90,
+     "v": 85,
      "q": "Shinjuku Sanchome"
     },
     {
@@ -6388,7 +6409,7 @@
      "la": 35.692704,
      "lo": 139.699578,
      "t": "paseo",
-     "d": "17:30–19:00, cena y picoteo. Trayecto:  ⚠️ estimación por distancia, sin Google Maps",
+     "d": "17:30–18:45, cena y picoteo. Trayecto:  ⚠️ estimación por distancia, sin Google Maps",
      "e": 1,
      "g": "Omoide Yokocho",
      "v": 75,
@@ -6540,7 +6561,7 @@
        ]
       }
      ],
-     "w": 0
+     "w": 15
     },
     {
      "f": "calles-comerciales-de-sh",
@@ -6562,7 +6583,7 @@
        ]
       }
      ],
-     "w": 0
+     "w": 5
     },
     {
      "f": "omoide-yokocho",
@@ -6759,10 +6780,10 @@
      "la": 35.671938,
      "lo": 139.765,
      "t": "paseo",
-     "d": "10:00–12:00 en Ginza. Las tiendas abren entre las 10:00 y las 11:00 ⚠️. Trayecto: Línea Ginza desde Ueno (9:41). 180 ¥. ✅ Google Maps 10 dic (fecha y hora reales)",
+     "d": "En Ginza hasta las 12:00 (Wako, GINZA SIX e Itoya). Las tiendas abren entre las 10:00 y las 11:00 ⚠️. Trayecto: Línea Ginza desde Ueno (9:41). 180 ¥. ✅ Google Maps 10 dic (fecha y hora reales)",
      "e": 0,
      "g": "Ginza: Wako (torre del reloj)",
-     "v": 34,
+     "v": 29,
      "q": "Ginza Wako"
     },
     {
@@ -6776,7 +6797,7 @@
      "d": "Horario: Abre ~10:30 (⚠️ sin comprobar). Trayecto:  ⚠️ estimación por distancia, sin Google Maps",
      "e": 1,
      "g": "GINZA SIX",
-     "v": 45,
+     "v": 39,
      "q": "GINZA SIX"
     },
     {
@@ -6790,7 +6811,7 @@
      "d": "Horario: Abre ~10:00 (⚠️ sin comprobar). Trayecto:  ⚠️ estimación por distancia, sin Google Maps",
      "e": 1,
      "g": "Ginza Itoya",
-     "v": 104,
+     "v": 42,
      "q": "Ginza Itoya"
     },
     {
@@ -6801,10 +6822,10 @@
      "la": 35.71007,
      "lo": 139.7746,
      "t": "mercado",
-     "d": "13:20–15:00 (el plan decía de 13:30 a 15:00). Trayecto: Línea Ginza desde Ginza (13:03). 180 ¥. Salida 12:59. ✅ Google Maps 10 dic (fecha y hora reales)",
+     "d": "13:24–15:00. Trayecto: Línea Ginza desde Ginza (13:03). 180 ¥. Salida 12:59. ✅ Google Maps 10 dic (fecha y hora reales)",
      "e": 0,
      "g": "Mercado Ameyoko",
-     "v": 101,
+     "v": 96,
      "q": "Ameyoko Shopping Street"
     },
     {
@@ -6829,10 +6850,10 @@
      "la": 35.698383,
      "lo": 139.773072,
      "t": "paseo",
-     "d": "16:00–19:00. Trayecto: 900 m. ✅ Google Maps 10 dic (a pie)",
+     "d": "16:03–19:00. Trayecto: 900 m. ✅ Google Maps 10 dic (a pie)",
      "e": 0,
      "g": "Akihabara",
-     "v": 178,
+     "v": 177,
      "q": "Akihabara Electric Town"
     },
     {
@@ -6931,7 +6952,7 @@
        ]
       }
      ],
-     "w": 0
+     "w": 5
     },
     {
      "f": "ginza-six",
@@ -6953,7 +6974,7 @@
        ]
       }
      ],
-     "w": 0
+     "w": 6
     },
     {
      "f": "ginza-itoya",
@@ -7001,7 +7022,7 @@
       {
        "m": "pie",
        "col": "#555555",
-       "dur": 4,
+       "dur": 9,
        "p": [
         [
          35.7138,
@@ -7012,10 +7033,10 @@
          139.7746
         ]
        ],
-       "aviso": "El trazado a pie mide 690 m (≈9 min a paso normal). más que los 4 min del plan ⚠️"
+       "note": "Ueno → Ameyoko (≈700 m)"
       }
      ],
-     "w": 20
+     "w": 27
     },
     {
      "f": "mercado-ameyoko",
@@ -7085,7 +7106,7 @@
        ]
       }
      ],
-     "w": 12
+     "w": 13
     },
     {
      "f": "akihabara",
@@ -7206,7 +7227,7 @@
      "la": 35.715951,
      "lo": 139.780405,
      "t": "alojamiento",
-     "d": "Desayuno 8:30–9:30. De 9:30 a 11:30, últimas compras (zona sin decidir ⚠️).",
+     "d": "Desayuno 8:30–9:30. De 9:30 a 11:30, últimas compras (zona sin decidir ⚠️). Comida cerca del hotel de 11:45 a 12:45.",
      "e": 0,
      "g": "APA Hotel Ueno Ekikita",
      "q": "APA Hotel Ueno Ekikita"
@@ -7219,10 +7240,10 @@
      "la": 35.715951,
      "lo": 139.780405,
      "t": "alojamiento",
-     "d": "Salida 13:05. Trayecto:  ⚠️ estimación por distancia, sin Google Maps",
+     "d": "Recoger maletas y salir a las 12:50 hacia Keisei Ueno (≈900 m, 11–12 min a pie con maletas).",
      "e": 1,
      "g": "APA Hotel Ueno Ekikita",
-     "v": 95,
+     "v": 5,
      "q": "APA Hotel Ueno Ekikita"
     },
     {
@@ -7233,7 +7254,7 @@
      "la": 35.763604,
      "lo": 140.385935,
      "t": "aeropuerto",
-     "d": "Vuelo de Etihad a las 17:20: llegáis 3 h 12 min antes ✅. Se cena en el avión. Trayecto: A pie a Keisei Ueno + Skyliner (13:20) → T1. 2.580 ¥. ✅ Google Maps 10 dic (fecha y hora reales)",
+     "d": "Vuelo de Etihad a las 17:20: llegáis a las 14:01, 3 h 19 min antes ✅. Se cena en el avión. Trayecto: A pie a Keisei Ueno + Skyliner (13:20) → T1. 2.580 ¥. ✅ Google Maps 10 dic (fecha y hora reales)",
      "e": 0,
      "g": "Aeropuerto de Narita T1",
      "q": "Narita International Airport Terminal 1"
@@ -7248,7 +7269,7 @@
        "m": "pie",
        "col": "#555555",
        "dur": 0,
-       "note": "Últimas compras de 9:30 a 11:30 (zona sin decidir) y comida cerca de Ueno",
+       "note": "Comida cerca de Ueno (11:45–12:45) y vuelta al hotel",
        "p": [
         [
          35.715951,
@@ -7261,7 +7282,7 @@
        ]
       }
      ],
-     "w": 120,
+     "w": 60,
      "wm": 60
     },
     {
@@ -7271,8 +7292,8 @@
       {
        "m": "pie",
        "col": "#555555",
-       "dur": 5,
-       "note": "A Keisei Ueno",
+       "dur": 11,
+       "note": "A Keisei Ueno (≈900 m)",
        "p": [
         [
          35.715951,
@@ -7282,8 +7303,7 @@
          35.7114,
          139.7737
         ]
-       ],
-       "aviso": "El trazado a pie mide 900 m (≈11 min a paso normal). más que los 5 min del plan ⚠️"
+       ]
       },
       {
        "m": "tren",
@@ -7310,7 +7330,7 @@
        ]
       }
      ],
-     "w": 63
+     "w": 71
     }
    ],
    "var": {
@@ -7320,15 +7340,15 @@
       "casa2",
       "aeropuerto-de-narita-t1"
      ],
-     "dep": "9:30"
+     "dep": "11:45"
     }
    },
    "meals": {
     "A": {
      "comida": {
       "after": "casa",
-      "h": "12:00–13:00",
-      "txt": "",
+      "h": "11:45–12:45",
+      "txt": "Comida cerca del hotel antes de recoger las maletas.",
       "dur": 60,
       "e": 1,
       "o": [
@@ -7361,9 +7381,9 @@
   {
    "id": "nozomi23",
    "n": "Nozomi Tokio → Kioto",
-   "when": "Mié 23 dic, ~16:00–16:30",
-   "s": 0,
-   "note": "Asiento reservado recomendable en Navidad"
+   "when": "Mié 23 dic, 17:30",
+   "s": 2,
+   "note": "Llegada a Kioto ~19:45"
   },
   {
    "id": "nochebuena",
