@@ -947,6 +947,16 @@ li.st.off .num{background:var(--bg);border:2px solid var(--mute);color:transpare
 .scico{display:flex;align-items:center;gap:8px;margin:4px 0}.scico .sub{flex:1 1 auto;margin:0}
 details.gwrap summary .rb{width:28px;height:28px}
 ol.it>li>.bd{min-width:0}.abar .anow{flex:1 1 0}
+
+/* v11: saltar sección */
+.abar .rb.skb{width:28px;height:28px;border:0;background:none;color:var(--mute)}.abar .rb.skb::after{inset:-6px}.abar .rb.skb .ic{width:15px;height:15px}.abar .rb.skb.idle{color:var(--line)}@media (prefers-color-scheme:dark){.abar .rb.skb.idle{color:#5b616a}}
+/* v11: horas recalculadas */
+.plt{display:block;font-size:11px;color:var(--mute);text-decoration:line-through;font-weight:400}
+.lvline{margin:6px 0;padding:6px 10px;border-radius:8px;font-weight:600;font-size:14px}
+.lvline.ok{background:color-mix(in srgb,var(--ok) 16%,var(--bg));color:color-mix(in srgb,var(--ok) 70%,var(--fg))}
+.lvline.late{background:color-mix(in srgb,var(--warn) 20%,var(--bg));color:color-mix(in srgb,var(--warn) 55%,var(--fg))}
+.goNow{margin:6px 0 2px}
+.abar{flex-wrap:wrap}.abar .anow{flex:1 1 150px;min-width:150px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v3M8 12l2-4h4l2 4M12 8l-1 7"/></symbol>
@@ -976,7 +986,7 @@ ol.it>li>.bd{min-width:0}.abar .anow{flex:1 1 0}
 <symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 5l9 7-9 7zM18 5v14"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19V5"/></symbol>
-<symbol id="i-bookopen" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 4.5v13c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2v-13C17 4.5 14 5 12 6.5zM12 6.5v13"/></symbol>
+<symbol id="i-skipback" viewBox="0 0 24 24"><path d="M20 5v14L9 12z"/><path d="M5 5v14"/></symbol><symbol id="i-skipfwd" viewBox="0 0 24 24"><path d="M4 5v14l11-7z"/><path d="M19 5v14"/></symbol><symbol id="i-bookopen" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 4.5v13c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2v-13C17 4.5 14 5 12 6.5zM12 6.5v13"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11.2a6.5 6.5 0 0113 0C18.5 15 12 21 12 21z"/><circle cx="12" cy="9.7" r="2.4"/></symbol>
 <symbol id="i-route" viewBox="0 0 24 24"><path d="M4.5 19.5L12 3.5l7.5 16-7.5-4z"/></symbol>
 <symbol id="i-food" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M17 3c-2 1-3 4-3 7h3v11"/></symbol>
@@ -988,7 +998,7 @@ ol.it>li>.bd{min-width:0}.abar .anow{flex:1 1 0}
 </defs></svg>
 <div id="app">
 <header id="top">
- <div class="brand"><b>Japón</b><span>v10 · 14-12 12:36</span></div>
+ <div class="brand"><b>Japón</b><span>v11 · 14-12 13:00</span></div>
  <div class="dnav"><button class="btn icon ghost" id="dprev" aria-label="Día anterior"><svg class="ic"><use href="#i-left"/></svg></button><button class="btn ghost" id="dsel" aria-haspopup="listbox"></button><button class="btn icon ghost" id="dnext" aria-label="Día siguiente"><svg class="ic"><use href="#i-right"/></svg></button></div>
  <nav id="days" aria-label="Días del viaje"></nav>
  <div class="tbtns"><button class="btn" id="bhoy"><svg class="ic"><use href="#i-today"/></svg> Hoy</button><button class="btn icon" id="bmore" aria-label="Más" aria-haspopup="menu"><svg class="ic"><use href="#i-more"/></svg></button></div>
@@ -1046,37 +1056,60 @@ function legBetween(d,P,N,between){
  return{segs,dur,est:!hasW,via:direct?[]:between,parts}}
 function isSkipped(d,V,s,ST){const k=d.date+'|'+V;const o=(ST.skip[k]||{})[s.id];if(o!=null)return o;return !!(s.skip&&s.skip.includes(V))}
 function crowdAt(g,t){if(!g||!g.gente||!g.gente.llena)return null;return g.gente.llena.some(([a,b])=>t>=toMin(a)&&t<toMin(b))}
-function compute(d,V,ST,GUIA){
+/* v11: trenes y autobuses reservados (hora fija) */
+const FIXRE=/N'EX|Nozomi|Shinkansen|Skyliner|Fuji Excursion|Autobús Fujikyu/;
+const trainName=sg=>{const m=(sg.line||'').match(/N'EX|Nozomi|Skyliner|Fuji Excursion/);return m?m[0]:(sg.line||'tren').replace(/\s*\(.*?\)/,'')};
+function fixedSeg(lg){const j=lg.segs.findIndex(sg=>sg.dep&&!sg._rev&&FIXRE.test(sg.line||''));if(j<0)return null;return{j,sg:lg.segs[j],pre:lg.segs.slice(0,j).reduce((n,x)=>n+(x.dur||0),0),dep:toMin(lg.segs[j].dep)}}
+/* L (v11, solo el día real del viaje): {now, done:{id: minuto del ✓ | true}}. Sin L, el plan de siempre. */
+function compute(d,V,ST,GUIA,L){
+ const P0=L?compute(d,V,ST,GUIA,null):null;
  const v=d.var[V]||d.var.A;const order=v.order.map(id=>stopById(d,id));
  const meals=(d.meals&&(d.meals[V]||d.meals.A))||{};
- const delay=(ST.delay[d.date]||null);
+ const delay=null;  // v11: sin +10/+20/+30; el retraso sale de lo marcado y de la hora actual
  const items=[],legs=[],skipped=[];let t=null,num=0,between=[],prev=null;
  // paradas activas
  const act=[];order.forEach(s=>{if(s.opt&&isSkipped(d,V,s,ST)){skipped.push(s);return}act.push(s)});
  // quitar repeticiones del mismo sitio seguidas (p. ej. Airbnb → Airbnb al saltar los opcionales de la noche), salvo si la segunda tiene hora (v) o texto propio (p. ej. recoger maletas el 7 ene)
  const act2=act.filter((s,i)=>!(i&&act[i-1].p===s.p&&s.t==='alojamiento'&&s.v==null&&!(s.d&&s.d!==act[i-1].d)));
  const usedSkip=new Set();
+ let kIdx=-1;const dn=L?L.done||{}:{};if(L)act2.forEach((s,i)=>{if(dn[s.id]!=null&&dn[s.id]!==false)kIdx=i});
+ const now=L?L.now:null;
  act2.forEach((s,i)=>{
-  const it={s,n:0,a:null,st:null,dp:null,wait:0,warn:[],info:[]};
-  if(i===0){t=toMin(v.dep)??(s.dp??480);it.dp=t;it.st=t}
+  let it={s,n:0,a:null,st:null,dp:null,wait:0,warn:[],info:[]};
+  if(L&&i<=kIdx){ // ya hecho: horas del plan; la última marcada sale a la hora del ✓
+   const p0=P0.items[i];it=Object.assign({},p0,{warn:[],info:[]});if(i&&P0.legs[i-1])legs.push(P0.legs[i-1]);
+   if(i===kIdx){const v0=dn[s.id];if(typeof v0==='number'){it.dp=v0;if(it.st!=null&&it.st>v0)it.st=v0;if(it.a!=null&&it.a>v0)it.a=v0}else if(it.dp==null)it.dp=it.a;it.doneT=it.dp}
+   t=it.dp??it.a;items.push(it);return}
+  if(i===0){t=toMin(v.dep)??(s.dp??480);if(L)t=Math.max(t,now);it.dp=t;it.st=t}
   else{
    const P=act2[i-1];const oi=order.indexOf(P),ni=order.indexOf(s);const btw=order.slice(oi+1,ni).filter(x=>!act2.includes(x));
    const lg=legBetween(d,P,s,btw);
+   const fx=L&&V==='A'?fixedSeg(lg):null;const PI=items[i-1];
+   if(fx&&i-1>kIdx&&PI.dp!=null){PI.dp=Math.max(PI.st??PI.dp,fx.dep-fx.pre);if(L)PI.dp=Math.max(PI.dp,now);t=PI.dp}
    let t0=t,mealBlk=null;
    const meal=Object.entries(meals).find(([k,m])=>!m.fix&&(m.after===P.id||btw.some(b=>b.id===m.after)));
    if(meal){const wm=(lg.parts.find(p=>p.l&&p.l.wm&&!p.rev)||{l:{}}).l.wm;
     if(meal[0]==='cena'&&!wm)mealBlk={kind:meal[0],t0,t1:null,m:meal[1]};
     else{const md=wm||meal[1].dur||60;mealBlk={kind:meal[0],t0,t1:t0+md,m:meal[1],inA:!!wm};t0=mealBlk.t1}}
    let arr=t0+lg.dur;
+   if(fx){const reach=t0+fx.pre,pl=P0.legs[legs.length],nm=trainName(fx.sg);
+    if(reach<=fx.dep){arr=pl?pl.t1:arr;const w=fx.dep-reach;if(w>=5&&i-1<=kIdx+1&&dn[P.id]!=null)PI.info.push(`Esperáis ${w} min: el ${nm} sale a las ${fx.sg.dep}`);
+     if(dn[P.id]==null&&now>=fx.dep-15&&now<=fx.dep)PI.warn.push(['warn',`El ${nm} sale a las ${fx.sg.dep}: ${fx.dep-now?'quedan '+(fx.dep-now)+' min':'sale ya'}. Id al andén.`])}
+    else{arr=(pl?pl.t1:arr)+(reach-fx.dep);PI.warn.push(['bad',`Llegaríais a las ${fmt(reach)} y el ${nm} sale a las ${fx.sg.dep}`])}}
    if(delay&&delay.k===s.id)arr+=delay.m;
    it.a=arr;
    const op=s.op||{};let st=arr;
-   if(op.ab&&!op.soft&&arr<toMin(op.ab)){it.wait=toMin(op.ab)-arr;st=toMin(op.ab);it.warn.push(['wait',`Llegáis a las ${fmt(arr)} y abre a las ${op.ab}: ${it.wait} min de espera`])}
+   const timed=L&&op.ab&&/entrada con hora/i.test(s.d||'');
+   if(op.ab&&!op.soft&&arr<toMin(op.ab)){it.wait=toMin(op.ab)-arr;st=toMin(op.ab);it.warn.push(['wait',timed?`Esperáis ${it.wait} min: entrada a las ${op.ab}`:`Llegáis a las ${fmt(arr)} y abre a las ${op.ab}: ${it.wait} min de espera`])}
+   else if(timed&&arr>toMin(op.ab))it.warn.push(['bad',`Llegaríais a las ${fmt(arr)} y la entrada es a las ${op.ab}`]);
+   const sug=s.opt?' Podéis quitarla con su interruptor.':'';
    if(op.ab&&op.soft&&arr<toMin(op.ab))it.info.push(`Las tiendas abren hacia las ${op.ab}`);
-   if(op.ue&&st>toMin(op.ue))it.warn.push(['bad',`Llegáis a las ${fmt(st)}, después de la última entrada (${op.ue})`]);
+   if(op.ue&&st>toMin(op.ue))it.warn.push(['bad',L?`Llegaríais a las ${fmt(st)} y la taquilla cierra a las ${op.ue}.${sug}`:`Llegáis a las ${fmt(st)}, después de la última entrada (${op.ue})`]);
+   else if(L&&op.ci&&st>toMin(op.ci))it.warn.push(['bad',`Llegaríais a las ${fmt(st)} y cierra a las ${op.ci}.${sug}`]);
    it.st=st;it.dp=s.t==='alojamiento'&&i===act2.length-1?null:st+(s.v??(s.t==='alojamiento'?0:30));
+   if(L&&it.dp!=null)it.dp=Math.max(it.dp,now);  // nunca una salida en el pasado
    if(op.ci&&it.dp!=null&&it.dp>toMin(op.ci)&&!(op.ue&&st>toMin(op.ue)))it.warn.push(['warn',`La visita acaba a las ${fmt(it.dp)} y cierra a las ${op.ci}`]);
-   legs.push({from:P,to:s,segs:lg.segs,dur:lg.dur,est:lg.est,via:lg.via,t0,t1:arr,meal:mealBlk,idx:legs.length});
+   legs.push({from:P,to:s,segs:lg.segs,dur:lg.dur,est:lg.est,via:lg.via,t0,t1:arr,meal:mealBlk,idx:legs.length,fixed:fx?fx.j:null});
    t=it.dp??arr}
   items.push(it)});
  // numeración fija (v10)
@@ -1088,7 +1121,17 @@ function compute(d,V,ST,GUIA){
  Object.entries(meals).forEach(([k,m])=>{if(m.fix||(!mealList.some(x=>x.kind===k))){const s=stopById(d,m.after)||items[items.length-1].s;mealList.push({kind:k,after:s,m,fix:m.fix||null,t0:m.fix?toMin(m.fix):null,t1:null})}});
  mealList.forEach(x=>{if(x.kind==='comida'&&x.t0!=null&&!x.fix&&!x.inA&&(x.t0<11*60||x.t0>13*60))x.warn=`La comida empieza a las ${fmt(x.t0)}, fuera de la franja de 11:00 a 13:00`});
  const start=items[0]?.dp,end=items[items.length-1]?.a;
- return{V,items,legs,skipped,meals:mealList,start,end,var:v}}
+ let live=null;
+ if(L){ // comidas con hora fija, desfase respecto al plan y avisos para arriba del día
+  mealList.filter(m=>m.fix).forEach(m=>{const f=toMin(m.fix);let j=-1;P0.items.forEach((x,k)=>{if((x.dp??x.a)!=null&&(x.dp??x.a)<=f)j=k});if(j<0||j<=kIdx)return;const x=items[j];if(!x)return;const ar=x.a??x.dp;
+   if(ar!=null&&ar>f)x.warn.push(['bad',`Llegaríais a las ${fmt(ar)} y la ${m.kind} es a las ${m.fix}`])});
+  legs.forEach((lg,k)=>{const p=P0.legs[k];lg.moved=!p||p.t0!==lg.t0});
+  const cur=items.find((x,k)=>k>kIdx&&k<items.length-1)||null;
+  const ci=cur?items.indexOf(cur):items.length-1,pc=P0.items[ci],tc=x=>x?(x.dp??x.a):null;
+  const delta=cur&&pc&&tc(cur)!=null&&tc(pc)!=null?tc(cur)-tc(pc):(end!=null&&P0.end!=null?end-P0.end:0);
+  const alerts=[];items.forEach((x,k)=>{if(k<kIdx)return;x.warn.filter(w=>w[0]==='bad'||(w[0]==='warn'&&/ sale a las /.test(w[1]))).forEach(w=>alerts.push([w[0],`${x.n} · ${x.s.c||x.s.n}: ${w[1]}`]))});
+  live={delta,kIdx,cur:cur?cur.s.id:null,plan:P0,alerts}}
+ return{V,items,legs,skipped,meals:mealList,start,end,var:v,live}}
 return{compute,isSkipped,findLeg}}
 </script>
 <script>(async function(){
@@ -1131,7 +1174,7 @@ const SC=makeSched({toMin,fmt,dist});
 /* ================= estado ================= */
 const KEY='jpmapa6';
 const ST={day:0,tab:'ruta',var:{},skip:{},done:{},delay:{},rsv:{},rate:1,f:{open:true,cheap:false,rsv:false,sp:false,h:'all',noruta:false,chain:false}};
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){Object.assign(ST,s,{f:Object.assign(ST.f,s.f||{})})}
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){Object.assign(ST,s,{f:Object.assign(ST.f,s.f||{})});ST.delay={};Object.values(ST.done||{}).forEach(o=>Object.keys(o).forEach(k=>{if(o[k]===false)delete o[k]}))}
  else{const o=JSON.parse(localStorage.getItem('jpmapa5')||'null');if(o){['rsv','f'].forEach(k=>{if(o[k])ST[k]=Object.assign(ST[k],o[k])})}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
 let step=null,full=false,overview=false,me=null,watch=null,follow=false,sel=null,openGuide=null,SCH=null;
@@ -1151,8 +1194,10 @@ const isToday=()=>todayIdx()===ST.day&&!overview;
 /* ================= planificación ================= */
 const D=()=>DAYS[ST.day];
 const VAR=d=>(d.var.B&&ST.var[d.date]==='B')?'B':'A';
-function sched(d){return SC.compute(d,VAR(d),ST,GUIA)}
-const isDone=(d,id)=>!!(ST.done[d.date]||{})[id];
+let inLive=false;  // v11: recalcular solo el día real del viaje (o con ?ahora=)
+function liveFor(d){if(inLive)return null;inLive=true;try{return d===D()&&isToday()?{now:nowFor(d),done:ST.done[d.date]||{}}:null}finally{inLive=false}}
+function sched(d){return SC.compute(d,VAR(d),ST,GUIA,liveFor(d))}
+const isDone=(d,id)=>{const v=(ST.done[d.date]||{})[id];return v!=null&&v!==false};
 
 /* ================= atardecer (NOAA simplificado) ================= */
 function sunset(date,la,lo){const dt=new Date(date+'T12:00:00Z'),J=dt/864e5+2440587.5,n=Math.ceil(J-2451545+0.0008),Js=n-lo/360,M=(357.5291+0.98560028*Js)%360,r=Math.PI/180;
@@ -1223,7 +1268,7 @@ function drawRoute(){clearMap();const d=D(),S=SCH;modeChip();if(ST.tab==='comer'
    if(sg.m==='pie')layers.push(L.polyline(pts,walkStyle(true)).addTo(G.route));
    else if(!['bus','taxi','ferry'].includes(sg.m))layers.push(L.polyline(pts,{color:CV('casing'),weight:st.weight+4,opacity:.95,interactive:false}).addTo(G.route));
    const pl=L.polyline(pts,Object.assign({},st,{opacity:1})).addTo(G.route);layers.push(pl);
-   pl.on('click',()=>{setStep(li)});drawn.push({pts,layers,mode:sg.m});
+   pl.on('click',()=>{if(step!==null)setStep(li);else fitLeg(li)});drawn.push({pts,layers,mode:sg.m});
    if(inStep)arrows(pts,sg.m==='pie'?CV('walk'):sg.col)})});
  layoutOffsets();
  drawStops();
@@ -1329,7 +1374,7 @@ function segLine(sg){const[icn,mn]=MODE[sg.m]||['walk',sg.m];
  return `<span class="mode" style="--c:${sg.col}">${ic(icn)}</span><span class="segt"><b><span class="line" style="--c:${sg.col}">${esc(sg.line||mn)}</span>${sg.dur?' · '+dur(sg.dur):''}</b>`+
   `${sg.frm?`<span class="sub">${esc(sg.frm)} → ${esc(sg.to)}</span>`:''}${sg.dir?`<span class="sub">Sentido: ${esc(sg.dir)}</span>`:''}${plat?`<span class="sub">${plat}</span>`:''}${sg.price?`<span class="sub">${esc(sg.price)}</span>`:''}${sg.note?`<span class="sub">${esc(sg.note)}</span>`:''}<span class="sub ${OKS(sg.ok)}">${sg.ok?esc(sg.ok):'⚠️ Estimación, sin comprobar en Google Maps'}</span></span>`}
 function segTimes(lg){/* reparte horas: hacia delante desde la salida; si hay hora fija y no hay desplazamiento, se respeta */
- let t=lg.t0;return lg.segs.map(sg=>{let a=t,b=t+(sg.dur||0);if(sg.dep&&VAR(D())==='A'&&!ST.delay[D().date]&&!(ST.skip[D().date+'|A']&&Object.keys(ST.skip[D().date+'|A']).length)){a=toMin(sg.dep);b=sg.arr?toMin(sg.arr):a+(sg.dur||0)}t=b;return[a,b]})}
+ let t=lg.t0;return lg.segs.map(sg=>{let a=t,b=t+(sg.dur||0);if(sg.dep&&VAR(D())==='A'&&(lg.fixed!=null&&lg.segs[lg.fixed]===sg||(!lg.moved&&!(ST.skip[D().date+'|A']&&Object.keys(ST.skip[D().date+'|A']).length)))){a=toMin(sg.dep);b=sg.arr?toMin(sg.arr):a+(sg.dur||0)}t=b;return[a,b]})}
 
 /* ================= panel: ruta y guía ================= */
 function guideSecs(g,s){const x=GUIA[g];if(!x)return[];const op=s&&s.op||{};const S=[];
@@ -1344,7 +1389,7 @@ function guideSecs(g,s){const x=GUIA[g];if(!x)return[];const op=s&&s.op||{};cons
  if(x.gente)S.push(['Cuándo hay más gente',`<p>${esc(x.gente.txt)}</p>${x.gente.llena&&x.gente.llena.length?`<p class="sub">Horas llenas: ${x.gente.llena.map(w=>w.join('–')).join(', ')} · estimación ⚠️</p>`:''}`,x.gente.txt]);
  return S}
 function guideHTML(s,uid){const S=guideSecs(s.g,s);if(!S.length)return'';
- return `<div class="guide" data-guide="${esc(s.g)}" data-uid="${uid}">${SPEECH.ok?`<div class="abar"><button class="rb play" data-listen="${uid}" aria-label="Escuchar la guía" title="Escuchar la guía">${ic('play')}</button><button class="rb stopb idle" data-sstop aria-label="Parar" title="Parar">${ic('stop')}</button><button class="ratec" data-rate aria-label="Velocidad de lectura" title="Velocidad de lectura">${ST.rate<1?'0,8×':'1×'}</button><span class="anow"></span></div>${SPEECH.ios?'<p class="sub ios">En iPhone la lectura suele pararse al bloquear la pantalla.</p>':''}`:`<div class="ghead"><span class="sub">${SPEECH.msg}</span></div>`}
+ return `<div class="guide" data-guide="${esc(s.g)}" data-uid="${uid}">${SPEECH.ok?`<div class="abar"><button class="rb skb idle" data-sprev aria-label="Sección anterior" title="Sección anterior">${ic('skipback')}</button><button class="rb play" data-listen="${uid}" aria-label="Escuchar la guía" title="Escuchar la guía">${ic('play')}</button><button class="rb skb idle" data-snext aria-label="Sección siguiente" title="Sección siguiente">${ic('skipfwd')}</button><button class="rb stopb idle" data-sstop aria-label="Parar" title="Parar">${ic('stop')}</button><button class="ratec" data-rate aria-label="Velocidad de lectura" title="Velocidad de lectura">${ST.rate<1?'0,8×':'1×'}</button><span class="anow"></span></div>${SPEECH.ios?'<p class="sub ios">En iPhone la lectura suele pararse al bloquear la pantalla.</p>':''}`:`<div class="ghead"><span class="sub">${SPEECH.msg}</span></div>`}
  ${S.map((x,i)=>`<details class="gsec" data-sec="${i}"><summary>${x[0]}</summary><div>${x[1]}</div></details>`).join('')}</div>`}
 function varSummary(d,S){if(!d.var.B)return'';const V=S.V;const warns=[];S.items.forEach(it=>it.warn.forEach(w=>warns.push([w[0],`${it.n} · ${esc(it.s.c||it.s.n)}: ${w[1]}`])));
  S.meals.forEach(m=>{if(m.warn)warns.push(['warn',m.warn])});
@@ -1370,9 +1415,11 @@ function stepCard(d,S){if(step===null)return'';const lg=S.legs[step];const nx=S.
  ${scMore?`<div class="scmore"><p class="sub">${dur(lg.t1-lg.t0)}${lg.meal&&lg.meal.t1?` · incluye ${lg.meal.kind} ${fmt(lg.meal.t0)}–${fmt(lg.meal.t1)}`:''} · ${nx?`Siguiente: ${nx.n} · ${esc(nx.s.c||nx.s.n)} a las ${fmt(nx.a)}`:'Último tramo del día.'}</p>
  <div class="scico"><span class="sub">${esc(lg.to.n)}</span>${rbA(gmS(lg.to),'pin','Abrir en Google Maps')}</div>${lg.to.g&&GUIA[lg.to.g]&&guideSecs(lg.to.g,lg.to).length?`<details class="gwrap"><summary><span class="rb" aria-hidden="true">${ic('bookopen')}</span> Guía del sitio: ${esc(lg.to.n)}</summary>${guideHTML(lg.to,'sc')}</details>`:''}</div>`:''}</div>`}
 function hoyBox(d,S){if(!isToday())return'';const n=nowFor(d);
- const cur=[...S.items].reverse().find(it=>it.a!=null&&it.a<=n&&(it.dp==null||it.dp>=n));
+ const cur=[...S.items].reverse().find(it=>it.a!=null&&it.a<=n&&(it.dp==null||it.dp>=n)&&!(S.live&&isDone(d,it.s.id)));
  const nx=S.items.find(it=>!isDone(d,it.s.id)&&(it.a??it.dp)!=null&&(it.a??it.dp)>n);
  let h=`<div class="hoy"><div class="hoy-h">${ic('today')} Hoy · ${fmt(n)}</div>`;
+ if(S.live){const dl=S.live.delta;h+=`<p class="lvline ${dl>0?'late':'ok'}">${dl>0?`Vais ${dur(dl)} tarde respecto al plan`:dl<0?`Vais ${dur(-dl)} adelantados respecto al plan`:'Vais en hora'} · fin previsto ${fmt(S.end)}</p>`;
+  h+=S.live.alerts.map(([c,t])=>`<p class="alert ${c}">${ic('warn')}<span>${esc(t)}</span></p>`).join('')}
  if(cur&&cur.dp!=null&&cur!==S.items.at(-1)){h+=`<div>Estáis en <b>${esc(cur.s.n)}</b></div><div class="cd">${cur.dp-n>0?'Salida en '+dur(cur.dp-n):'Hora de salir'}</div><div class="sub">a las ${fmt(cur.dp)}</div>`}
  else if(nx){const a=nx.a??nx.dp;h+=`<div>Siguiente: <b>${nx.n} · ${esc(nx.s.n)}</b></div><div class="cd">${a-n>0?'en '+dur(a-n):'ya'}</div><div class="sub">llegada prevista ${fmt(a)}</div>`}
  else h+='<div class="cd">Día completado</div>';
@@ -1381,14 +1428,13 @@ function hoyBox(d,S){if(!isToday())return'';const n=nowFor(d);
  if(ss>n&&ss-n<120)al.push(['info',`Atardecer en ${dur(ss-n)} (~${fmt(ss)}, calculado)`]);
  if(S.var.first&&S.legs[0]&&n<S.legs[0].t1)al.push(['info',S.var.first]);
  S.items.forEach(it=>{if(isDone(d,it.s.id)||it.a==null||(it.dp??it.a)<n)return;const op=it.s.op||{};
-  if(op.ue&&it.st>toMin(op.ue))al.push(['bad',`${esc(it.s.n)}: llegaréis a las ${fmt(it.st)}, después de la última entrada (${op.ue})`]);
+  if(op.ue&&it.st>toMin(op.ue))S.live||al.push(['bad',`${esc(it.s.n)}: llegaréis a las ${fmt(it.st)}, después de la última entrada (${op.ue})`]);
   else if(op.ue&&toMin(op.ue)-n<=90&&toMin(op.ue)>n)al.push(['warn',`${esc(it.s.n)}: la taquilla cierra en ${dur(toMin(op.ue)-n)} (${op.ue})`]);
   if(op.ab&&!op.soft&&n<toMin(op.ab)&&it===nx)al.push(['info',`${esc(it.s.n)} abre a las ${op.ab}`])});
  if(nx&&nx.crowd==='llena'){const g=GUIA[nx.s.g];al.push(['warn',`${esc(nx.s.n)}: llegaréis en hora de mucha gente${g&&g.gente?' ('+g.gente.llena.map(w=>w.join('–')).join(', ')+')':''}`])}
  if(d.ult)al.push(['info',esc(d.ult)]);
  h+=al.map(([c,t])=>`<p class="alert ${c}">${ic(c==='info'?'clock':'warn')}<span>${t}</span></p>`).join('');
- const dl=ST.delay[d.date];
- h+=`<div class="delay"><span>¿Vais con retraso?</span><button class="btn" data-delay="10">+10</button><button class="btn" data-delay="20">+20</button><button class="btn" data-delay="30">+30 min</button>${dl?`<button class="btn ghost" data-delay="0">Quitar (${dl.m} min)</button>`:''}</div>`;
+
  h+=`<div class="tl" id="tl"></div></div>`;return h}
 function timeline(d,S){const el=$('#tl');if(!el)return;const W=el.clientWidth||300;const n=nowFor(d);
  const ts=S.items.flatMap(it=>[it.a,it.dp]).filter(x=>x!=null);if(ts.length<2){el.innerHTML='';return}
@@ -1417,19 +1463,22 @@ function scheduleHTML(d,S){let h='';const n=isToday()?nowFor(d):null;const V=S.V
  S.var.order.forEach(id=>{const it=S.items.find(x=>x.s.id===id);
   if(!it){const s=S.skipped.find(x=>x.id===id);if(s)h+=`<li class="st off optl" id="st-${s.id}" data-stop="${s.id}"><div class="tm"></div><div class="rail"><span class="num"></span></div><div class="bd"><div class="strow"><div class="stmain"><div class="nmrow"><span class="nm">${esc(s.n)}</span><span class="badge opt">Opcional · no incluida</span></div>${optImpact(d,S,s,false)}</div><div class="stside">${tglBtn(s,false)}</div></div></div></li>`;return}
   h+=pend;pend='';const i=S.items.indexOf(it);const s=it.s,done=isDone(d,s.id);const isNow=n!=null&&it.a!=null&&it.a<=n&&(it.dp??it.a+30)>=n;
-  const tm=it.a!=null||it.dp!=null?`<b>${fmt(it.a??it.dp)}</b>${it.dp!=null&&it.a!=null&&it.dp!==it.a?`<small>hasta ${fmt(it.dp)}</small>`:''}`:esc(s.h||'—');
+  const pi=S.live?S.live.plan.items[i]:null,pa=pi?pi.a??pi.dp:null,la=it.a??it.dp;const strike=pa!=null&&la!=null&&Math.abs(la-pa)>5?`<s class="plt" title="Hora del plan">${fmt(pa)}</s>`:'';
+  const pd=pi?pi.dp:null,sd=pd!=null&&it.dp!=null&&Math.abs(it.dp-pd)>5&&it.a!=null?` <s class="plt">${fmt(pd)}</s>`:'';
+  const tm=it.a!=null||it.dp!=null?`<b>${fmt(la)}</b>${strike}${it.dp!=null&&it.a!=null&&it.dp!==it.a?`<small>hasta ${fmt(it.dp)}${sd}</small>`:''}`:esc(s.h||'—');
   const op=s.op||{};const badge=[op.ue?`<span class="badge">taquilla hasta ${op.ue}${OKS(op.ok)==='ok'?'':' ⚠️'}</span>`:'',it.crowd?`<span class="badge ${it.crowd==='llena'?'full':'calm'}">${it.crowd==='llena'?'hora llena':'hora tranquila'}</span>`:'',''].join('');
   h+=`<li class="st${done?' done':''}${isNow?' now':''}${s.opt?' optl':''}" id="st-${s.id}" data-stop="${s.id}" data-i="${i}"><div class="tm">${tm}${s.e?'<small class="warn">estimada</small>':''}</div><div class="rail"><span class="num">${it.n}</span></div><div class="bd"><div class="strow"><div class="stmain">
    <div class="nmrow"><span class="nm">${esc(s.n)}</span>${s.opt?'<span class="badge opt">Opcional</span>':''}${stopIcons(s)}</div>${badge?`<div class="badges">${badge}</div>`:''}${s.opt?optImpact(d,S,s,true):''}
    ${it.warn.map(w=>`<p class="alert ${w[0]==='bad'?'bad':'warn'}">${ic('warn')}<span>${esc(w[1])}</span></p>`).join('')}${it.info.map(t=>`<p class="sub">${esc(t)}</p>`).join('')}
+   ${S.live&&S.live.cur===s.id&&!done?`<button class="btn sm primary goNow" data-gonow="${s.id}">${ic('walk')} Salimos ahora</button>`:''}
    ${(V==='B'&&s.dB)?`<div class="ds">${esc(s.dB)}</div>`:s.d&&!(s.t==='alojamiento'&&V==='B')?`<div class="ds">${esc(s.d.replace(/\s*Trayecto:.*$/,'').replace(/^(\d{1,2}:\d{2}(–\d{1,2}:\d{2})?\s*[·,.]\s*)+/,''))}</div>`:''}
    </div><div class="stside">${doneBtn(s,done)}${s.opt?tglBtn(s,true):''}</div></div>
    ${openGuide===s.id?guideHTML(s,'st-'+s.id):''}</div></li>`;
   // comidas
-  S.meals.filter(m=>(m.fix?(S.items.filter(x=>(x.dp??x.a)!=null&&(x.dp??x.a)<=toMin(m.fix)).at(-1)||S.items.at(-1)).s:m.after)===s).forEach(m=>{const t=m.fix?m.fix:(m.inA&&m.m.h&&!ST.delay[d.date]?m.m.h:fmt(m.t0)+(m.t1?'–'+fmt(m.t1):''));
+  S.meals.filter(m=>(m.fix?(S.items.filter(x=>(x.dp??x.a)!=null&&(x.dp??x.a)<=toMin(m.fix)).at(-1)||S.items.at(-1)).s:m.after)===s).forEach(m=>{const t=m.fix?m.fix:(m.inA&&m.m.h&&!(S.live&&S.legs.some(l=>l.from===m.after&&l.moved))?m.m.h:fmt(m.t0)+(m.t1?'–'+fmt(m.t1):''));
    h+=`<li class="meal"><div class="tm"><b>${esc(t)}</b></div><div class="rail"><span class="dot"></span></div><div class="bd"><b>${m.kind==='comida'?'Comida':'Cena'} ${esc(t)}</b>${m.m.txt?`<p class="sub">${esc(m.m.txt)}</p>`:''}${m.warn?`<p class="alert warn">${ic('warn')}<span>${esc(m.warn)}</span></p>`:''}<button class="btn ghost sm" data-meal="${m.kind}">${ic('food')} Ver sitios en «Comer»</button></div></li>`});
   const lg=S.legs[i];if(lg){const tms=segTimes(lg);const col=(lg.segs.find(x=>x.m!=='pie')||{}).col||'var(--walk)';
-   pend=`<li class="leg${step===i?' hl':''}" id="lg-${i}" data-leg="${i}"><div class="tm"><small>${fmt(lg.t0)}</small></div><div class="rail"><i style="background:${col}"></i></div><div class="bd"><div class="segs">${legSegs(lg).map((sg,k)=>`<div class="seg">${segLine(sg)}</div>`).join('')}</div>${lg.via.length?`<p class="sub">Pasando por ${lg.via.map(v=>esc(v.c||v.n)).join(', ')} sin parar.</p>`:''}<button class="btn ghost sm" data-leg="${i}">${ic('steps')} Paso a paso desde aquí</button></div></li>`}});
+   const pl=S.live?S.live.plan.legs[i]:null;pend=`<li class="leg${step===i?' hl':''}" id="lg-${i}" data-leg="${i}"><div class="tm"><small>${fmt(lg.t0)}</small>${pl&&Math.abs(pl.t0-lg.t0)>5?`<s class="plt">${fmt(pl.t0)}</s>`:''}</div><div class="rail"><i style="background:${col}"></i></div><div class="bd"><div class="segs">${legSegs(lg).map((sg,k)=>`<div class="seg">${segLine(sg)}</div>`).join('')}</div>${lg.via.length?`<p class="sub">Pasando por ${lg.via.map(v=>esc(v.c||v.n)).join(', ')} sin parar.</p>`:''}<button class="btn ghost sm" data-leg="${i}">${ic('steps')} Paso a paso desde aquí</button></div></li>`}});
  return `<ol class="it">${h}${pend}</ol>`}
 function renderRuta(){const d=D(),S=SCH;
  const ss=sunset(d.date,S.items[0].s.la,S.items[0].s.lo);
@@ -1451,6 +1500,9 @@ function flyToStop(id){const d=D(),S=SCH;const it=S.items.find(x=>x.s.id===id);c
  if(Math.abs(map.getZoom()-z)<.01&&map.latLngToContainerPoint(ll).distanceTo(tp)<16){pulse(id);return}
  const c=map.unproject(map.project(ll,z).subtract(tp.subtract(W.divideBy(2))),z);
  map.once('moveend',()=>setTimeout(()=>pulse(id),80));map.setView(c,z,{animate:!RM.matches})}
+function fitLeg(i){const lg=SCH.legs[i];if(!lg)return;if(MOB.matches&&sheetState!=='half')setSheet('half');
+ const pts=[[lg.from.la,lg.from.lo],[lg.to.la,lg.to.lo]];legGeom(lg).forEach(g=>g.pts.forEach(p=>pts.push(p)));const p=sheetPad();
+ map.fitBounds(L.latLngBounds(pts),{paddingTopLeft:p.tl,paddingBottomRight:p.br,maxZoom:17,animate:!RM.matches})}
 function pulse(id){const e=document.querySelector(`#map .pin[data-ids~="${id}"]`);if(!e)return;e.classList.remove('pulse');void e.offsetWidth;e.classList.add('pulse');setTimeout(()=>e.classList.remove('pulse'),1800)}
 
 /* ================= paso a paso ================= */
@@ -1530,16 +1582,22 @@ const SPEECH=(()=>{const o={ok:false,ios:/iPad|iPhone|iPod/.test(navigator.userA
  pick();if(synth&&synth.addEventListener)synth.addEventListener('voiceschanged',()=>{const was=o.ok;pick();if(was!==o.ok)renderPanel()});
  const pron=s=>{(R.pron||[]).forEach(([a,b])=>{s=s.replace(new RegExp(a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g'),b)});return s.replace(/⚠️|✅|¥/g,m=>m==='¥'?' yenes':'')};
  const chunks=t=>{const out=[];(t.match(/[^.!?;:]+[.!?;:]*/g)||[t]).forEach(x=>{x=x.trim();if(!x)return;while(x.length>200){const k=x.lastIndexOf(',',200);const c=k>60?k+1:200;out.push(x.slice(0,c));x=x.slice(c).trim()}out.push(x)});return out};
- o.start=(uid)=>{o.stop();o.N=0;const box=document.querySelector(`.guide[data-uid="${uid}"]`);if(!box)return;const s=findStop(box.dataset.guide);const secs=guideSecs(box.dataset.guide,s);
-  o.q=[];o.q.push({sec:-1,t:pron(box.dataset.guide)});o.names=secs.map(x=>x[0]);o.N=secs.length;secs.forEach((x,i)=>{o.q.push({sec:i,t:x[0]+'.'});chunks(pron(x[2])).forEach(c=>o.q.push({sec:i,t:c}))});
-  o.uid=uid;o.paused=false;ui();next()};
- function next(){if(!o.q.length){o.stop();return}const it=o.q.shift();hl(it.sec);const u=new SpeechSynthesisUtterance(it.t);u.voice=o.voice;u.lang=o.voice.lang;u.rate=ST.rate;u.onend=()=>{if(o.uid)next()};u.onerror=()=>{if(o.uid)next()};synth.speak(u)}
- function hl(i){$$('.gsec.reading').forEach(e=>e.classList.remove('reading'));o.sec=i;now();if(i<0)return;const e=document.querySelector(`.guide[data-uid="${o.uid}"] .gsec[data-sec="${i}"]`);if(e){e.classList.add('reading');e.open=true;e.scrollIntoView({block:'nearest',behavior:RM.matches?'auto':'smooth'})}}
+ /* v11: start(uid, desde) lee desde la sección «desde»; sin «desde», desde la primera sección abierta o, si no hay ninguna, desde el título */
+ function queue(uid,from){const box=document.querySelector(`.guide[data-uid="${uid}"]`);if(!box)return false;const s=findStop(box.dataset.guide);const secs=guideSecs(box.dataset.guide,s);
+  if(from==null){const op=[...box.querySelectorAll('.gsec[open]')].map(e=>+e.dataset.sec);from=op.length?Math.min(...op):-1}
+  o.q=[];if(from<0)o.q.push({sec:-1,t:pron(box.dataset.guide)});o.names=secs.map(x=>x[0]);o.N=secs.length;secs.forEach((x,i)=>{if(i<Math.max(0,from))return;o.q.push({sec:i,t:x[0]+'.'});chunks(pron(x[2])).forEach(c=>o.q.push({sec:i,t:c}))});return true}
+ o.start=(uid,from)=>{o.stop();o.N=0;if(!queue(uid,from))return;o.uid=uid;o.paused=false;ui();next()};
+ o.jump=i=>{if(!o.uid)return;i=Math.max(0,Math.min(o.N-1,i));o.gen++;try{if(o.paused)synth.resume();synth.cancel()}catch(e){}o.paused=false;o.sec=null;queue(o.uid,i);next()};
+ o.prev=()=>{if(!o.uid)return;if(o.sec>=0&&Date.now()-o.t0>3000)return o.jump(o.sec);o.jump(o.sec>0?o.sec-1:0)};
+ o.next=()=>{if(!o.uid)return;if(o.sec<o.N-1)o.jump(o.sec+1)};
+ o.gen=0;o.t0=0;
+ function next(){if(!o.q.length){o.stop();return}const it=o.q.shift();if(it.sec!==o.sec){o.t0=Date.now();hl(it.sec)}const u=new SpeechSynthesisUtterance(it.t);u.voice=o.voice;u.lang=o.voice.lang;u.rate=ST.rate;const g=o.gen;u.onend=()=>{if(o.uid&&g===o.gen)next()};u.onerror=()=>{if(o.uid&&g===o.gen)next()};synth.speak(u)}
+ function hl(i){$$('.gsec.reading').forEach(e=>e.classList.remove('reading'));o.sec=i;ui();if(i<0)return;const e=document.querySelector(`.guide[data-uid="${o.uid}"] .gsec[data-sec="${i}"]`);if(e){e.classList.add('reading');e.open=true;e.scrollIntoView({block:'nearest',behavior:RM.matches?'auto':'smooth'})}}
  function now(){$$('.abar').forEach(b=>{const on=o.uid&&b.querySelector('[data-listen]').dataset.listen===o.uid;const a=b.querySelector('.anow');a.textContent=on&&o.sec>=0&&o.N?`Sección ${o.sec+1} de ${o.N} · ${o.names[o.sec]}`:''})}
  function ui(){$$('[data-listen]').forEach(b=>{const on=o.uid&&b.dataset.listen===o.uid;const playing=on&&!o.paused;b.innerHTML=ic(playing?'pause':'play');const lab=playing?'Pausa':'Escuchar la guía';b.setAttribute('aria-label',lab);b.title=lab;b.classList.toggle('on',!!on);
-  const st=b.parentNode.querySelector('[data-sstop]');if(st)st.classList.toggle('idle',!on)});now()}
+  const st=b.parentNode.querySelector('[data-sstop]');if(st)st.classList.toggle('idle',!on);const pv=b.parentNode.querySelector('[data-sprev]'),nx=b.parentNode.querySelector('[data-snext]');if(pv)pv.classList.toggle('idle',!on||!(o.sec>0));if(nx)nx.classList.toggle('idle',!on||!(o.sec<o.N-1))});now()}
  o.toggle=uid=>{if(o.uid!==uid)return o.start(uid);if(o.paused){synth.resume();o.paused=false}else{synth.pause();o.paused=true}ui()};
- o.stop=()=>{if(!o.uid&&!(synth&&synth.speaking))return;o.uid=null;o.q=[];o.paused=false;try{synth.cancel()}catch(e){}hl(-1);ui()};
+ o.stop=()=>{if(!o.uid&&!(synth&&synth.speaking))return;o.gen++;o.uid=null;o.q=[];o.paused=false;try{synth.cancel()}catch(e){}hl(-1);ui()};
  return o})();
 function findStop(g){return D().stops.find(s=>s.g===g)}
 
@@ -1609,7 +1667,7 @@ document.addEventListener('click',e=>{const t=e.target;let b;
  if((b=t.closest('[data-rsv]'))){const k=b.dataset.rsv;ST.rsv[k]=((ST.rsv[k]??R.reservas.find(r=>r.id===k).s)+1)%4;save();openRsv();return}
  if((b=t.closest('[data-var]'))){ST.var[D().date]=b.dataset.var;step=null;full=false;save();SCH=sched(D());lower();render(true);toast(`Ruta ${b.dataset.var}: salir a las ${fmt(SCH.start)} y terminar a las ${fmt(SCH.end)}.`,4000);return}
  if((b=t.closest('[data-incl]'))){const d=D(),V=VAR(d),k=d.date+'|'+V;ST.skip[k]=ST.skip[k]||{};const id=b.dataset.incl;const off=b.getAttribute('aria-checked')==='true';ST.skip[k][id]=off;save();step=null;SCH=sched(d);const sc=$('#pscroll').scrollTop;render(false);$('#pscroll').scrollTop=sc;toast(`${off?'Parada quitada':'Parada incluida'}: salir a las ${fmt(SCH.start)} y terminar a las ${fmt(SCH.end)}.`,3500);return}
- if((b=t.closest('[data-done]'))){const d=D();const v=!isDone(d,b.dataset.done);(ST.done[d.date]=ST.done[d.date]||{})[b.dataset.done]=v;save();const sc=$('#pscroll').scrollTop;renderPanel();$('#pscroll').scrollTop=sc;G.stops.clearLayers();drawStops();if(step!==null&&!full)drawStations(SCH.legs[step]);requestAnimationFrame(labelCollide);return}
+ if((b=t.closest('[data-done],[data-gonow]'))){const d=D(),id=b.dataset.done||b.dataset.gonow;const o=(ST.done[d.date]=ST.done[d.date]||{});if(b.dataset.done&&isDone(d,id))delete o[id];else o[id]=isToday()?nowFor(d):true;save();const sc=$('#pscroll').scrollTop;renderPanel();$('#pscroll').scrollTop=sc;collapsedBar();G.stops.clearLayers();drawStops();if(step!==null&&!full)drawStations(SCH.legs[step]);requestAnimationFrame(labelCollide);return}
  if((b=t.closest('[data-delay]'))){const d=D(),v=+b.dataset.delay;if(!v)delete ST.delay[d.date];else{const n=nowFor(d);const nx=SCH.items.find(it=>(it.a??0)>n)||SCH.items.at(-1);const cur=ST.delay[d.date];ST.delay[d.date]={k:cur?cur.k:nx.s.id,m:(cur?cur.m:0)+v}}save();SCH=sched(d);render(false);return}
  if(t.closest('[data-stepgo]')){startStep();return}
  if(t.closest('[data-stepx]')){stopStep();return}
@@ -1617,16 +1675,19 @@ document.addEventListener('click',e=>{const t=e.target;let b;
  if(t.closest('[data-full]')){full=!full;SPEECH.stop();if(full)lower();else if(MOB.matches)setSheet('half');renderPanel();drawRoute();fit();return}
  if((b=t.closest('[data-s]'))){setStep(step+ +b.dataset.s);return}
  if((b=t.closest('button[data-leg]'))){setStep(+b.dataset.leg);return}
- if((b=t.closest('li.leg'))&&!t.closest('a,button')){setStep(+b.dataset.leg);return}
+ if((b=t.closest('li.leg'))&&!t.closest('a,button')){const i=+b.dataset.leg;if(step!==null&&!full){setStep(i);return}b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash');setTimeout(()=>b.classList.remove('flash'),1600);fitLeg(i);return}  // v11: tocar un tramo encuadra el tramo, sin entrar en el paso a paso
  if((b=t.closest('[data-gtoggle]'))){SPEECH.stop();openGuide=openGuide===b.dataset.gtoggle?null:b.dataset.gtoggle;const sc=$('#pscroll').scrollTop;renderPanel();$('#pscroll').scrollTop=sc;if(openGuide)requestAnimationFrame(()=>scrollToStop(openGuide));return}
  if((b=t.closest('[data-listen]'))){SPEECH.toggle(b.dataset.listen);return}
  if(t.closest('[data-sstop]')){SPEECH.stop();return}
+ if(t.closest('[data-sprev]')){SPEECH.prev();return}
+ if(t.closest('[data-snext]')){SPEECH.next();return}
+ if((b=t.closest('.guide .gsec>summary'))){const g=b.closest('.guide');if(SPEECH.uid&&g.dataset.uid===SPEECH.uid){e.preventDefault();b.parentNode.open=true;SPEECH.jump(+b.parentNode.dataset.sec);return}}
  if(t.closest('[data-rate]')){ST.rate=ST.rate<1?1:.8;save();$$('[data-rate]').forEach(x=>x.textContent=ST.rate<1?'0,8×':'1×');return}  // la frase siguiente ya sale a la nueva velocidad, sin cortar la sección
  if((b=t.closest('[data-meal]'))){const k=b.dataset.meal;const z=zones().find(z=>z.kind===k);openZones();zOpen=new Set([z?z.key:'ruta']);ST.f.h='all';setTab('comer');return}
  if((b=t.closest('[data-z]'))){const k=b.dataset.z;openZones();if(zOpen.has(k))zOpen.delete(k);else{zOpen.add(k);sel=null}fan=null;renderComer();renderFoodMarkers();if(zOpen.has(k))fitZone(k);return}
  if((b=t.closest('.filters [data-k]'))){const k=b.dataset.k;if(k.startsWith('h:'))ST.f.h=k.slice(2);else ST.f[k]=!ST.f[k];sel=null;save();renderComer();renderFoodMarkers();return}
  if((b=t.closest('.card'))&&!t.closest('a')){sel=+b.dataset.i;const f=COMER[D().date].food[sel];renderComer();renderFoodMarkers();map.setView([f.la,f.lo],Math.max(map.getZoom(),16));return}
- if((b=t.closest('li.st'))&&!t.closest('a,button,input,label,details,.guide')){const id=b.dataset.stop;if(step!==null){if(b.classList.contains('off'))return;const s=D().stops.find(x=>x.id===id);const li=SCH.legs.findIndex(l=>l.to===s);setStep(li>=0?li:0);return}
+ if((b=t.closest('li.st'))&&!t.closest('a,button,input,label,details,.guide')){const id=b.dataset.stop;if(step!==null&&!full){if(b.classList.contains('off'))return;const s=D().stops.find(x=>x.id===id);const li=SCH.legs.findIndex(l=>l.to===s);setStep(li>=0?li:0);return}
   b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash');setTimeout(()=>b.classList.remove('flash'),1600);flyToStop(id);return}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#sheet').classList.remove('on');$('#more').hidden=true;$('#daypop').hidden=true;return}
@@ -1647,7 +1708,7 @@ if(qs.get('tab'))ST.tab=qs.get('tab')==='comer'?'comer':'ruta';
 setSheet('half',false);DARK.addEventListener&&DARK.addEventListener('change',()=>render(false));
 if(qs.get('paso')!=null){render(false);setStep(+qs.get('paso'),{anim:false})}else render(true);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-if(/[?&]test\b/.test(location.search))window.__app={ST,sched:()=>SCH,setStep,setSheet,SPEECH,mapZ:()=>map.getZoom(),mapC:()=>{const c=map.getCenter();return [+c.lat.toFixed(6),+c.lng.toFixed(6)]}};
+if(/[?&]test\b/.test(location.search))window.__app={ST,rerender:()=>{renderPanel();drawRoute()},sched:()=>SCH,setStep,setSheet,SPEECH,mapZ:()=>map.getZoom(),mapC:()=>{const c=map.getCenter();return [+c.lat.toFixed(6),+c.lng.toFixed(6)]}};
 })();
 </script>
 </body></html>
