@@ -937,7 +937,7 @@ summary::-webkit-details-marker{display:none}
 </defs></svg>
 <div id="app">
 <header id="top">
- <div class="brand"><b>Japón</b><span>v8 · 14-12 02:01</span></div>
+ <div class="brand"><b>Japón</b><span>v8 · 14-12 02:03</span></div>
  <div class="dnav"><button class="btn icon ghost" id="dprev" aria-label="Día anterior"><svg class="ic"><use href="#i-left"/></svg></button><button class="btn ghost" id="dsel" aria-haspopup="listbox"></button><button class="btn icon ghost" id="dnext" aria-label="Día siguiente"><svg class="ic"><use href="#i-right"/></svg></button></div>
  <nav id="days" aria-label="Días del viaje"></nav>
  <div class="tbtns"><button class="btn" id="bhoy"><svg class="ic"><use href="#i-today"/></svg> Hoy</button><button class="btn icon" id="bmore" aria-label="Más" aria-haspopup="menu"><svg class="ic"><use href="#i-more"/></svg></button></div>
@@ -1053,7 +1053,7 @@ const gm=(la,lo)=>`https://www.google.com/maps/search/?api=1&query=${la},${lo}`;
 /* enlace a la ficha del sitio (búsqueda por nombre); el Airbnb sigue con coordenadas */
 const CITY=(la,lo)=>lo<133?'Hiroshima':la>35.4?(lo<139.2?'Fujikawaguchiko':lo>139.6?'Tokyo':'Kamakura'):la>35.3?'Kamakura':la>34.9?'Kyoto':la>34.62&&lo>135.75?'Nara':la<34.63?'Nara':'Osaka';
 const gq=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
-const gmS=s=>s.q?gq(s.q):gmS(s);
+const gmS=s=>s.q?gq(s.q):gm(s.la,s.lo);
 const gmF=f=>gq(`${f.n} ${CITY(f.la,f.lo)}`);
 const gmC=c=>`https://www.google.com/maps/search/${encodeURIComponent(c.b)}/@${c.la},${c.lo},18z`;
 const ic=(n,c='')=>`<svg class="ic ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
