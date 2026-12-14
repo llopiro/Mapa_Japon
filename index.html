@@ -672,7 +672,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <style>:root{--bg:#ffffff;--bg2:#f4f5f7;--bg3:#e9ebef;--fg:#15171a;--mute:#5d6470;--line:#dfe2e7;--acc:#c8102e;--acc2:#0b57d0;--ok:#137333;--warn:#a15c00;--bad:#b3261e;--walk:#1a73e8;--hl:#fff4cc;--hlb:#e8b400;--shadow:0 6px 24px rgba(0,0,0,.14);--r:12px;
  --f:system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root{--bg:#16181b;--bg2:#1e2125;--bg3:#2a2e33;--fg:#eceef1;--mute:#a4abb6;--line:#30353b;--acc:#ff6b6b;--acc2:#8ab4f8;--ok:#7bd88f;--warn:#f2b84b;--bad:#ff8a80;--walk:#8ab4f8;--hl:#3a3216;--hlb:#e8b400;--shadow:0 6px 24px rgba(0,0,0,.5)}
- .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) saturate(.3) brightness(.85) contrast(.9)}
  #map,#mini{background:var(--mapbg)}}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:15px/1.45 var(--f);-webkit-text-size-adjust:100%}
 a{color:var(--acc2)}button{font:inherit;color:inherit}
@@ -839,14 +838,13 @@ summary::-webkit-details-marker{display:none}
 @media (max-width:899px){#modechip{top:66px}}
 .segt .warnt{color:var(--warn)}
 
-/* v7: fondo del mapa apagado */
+/* v7/v8: colores originales por defecto (Kevin, 14 dic); «Colores apagados» opcional */
 :root{--mapbg:#f1f1ef}
 @media (prefers-color-scheme:dark){:root{--mapbg:#1d1f22}}
-.leaflet-tile-pane{filter:saturate(.25) brightness(1.05) contrast(.92)}
+.leaflet-tile-pane{filter:none}
+#map.muted .leaflet-tile-pane{filter:saturate(.25) brightness(1.05) contrast(.92)}
 #map,#mini{background:var(--mapbg)}
-#map.origcol .leaflet-tile-pane{filter:none}
-@media (prefers-color-scheme:dark){.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) saturate(.3) brightness(.85) contrast(.9)}}
-@media (prefers-color-scheme:dark){#map.origcol .leaflet-tile-pane{filter:brightness(.78) contrast(1.08) saturate(.85)}}
+@media (prefers-color-scheme:dark){.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) saturate(.6) brightness(.85) contrast(.9)}#map.muted .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) saturate(.3) brightness(.85) contrast(.9)}}
 .arrow{display:block;filter:none;margin:0;border:0;width:22px;height:22px}
 /* v7: etiquetas de parada a la izquierda / encima / debajo */
 .pin .sep{font-style:normal;margin:0 .35em}
@@ -864,6 +862,43 @@ summary::-webkit-details-marker{display:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
 @media (max-width:899px){#panel:not([style*="transform"]){transform:translateY(44dvh)}}
+/* v8: tarjeta compacta */
+.sc-l2{display:flex;align-items:center;gap:5px;margin:6px 0 6px;font-size:15px;font-weight:700;white-space:nowrap;min-width:0}
+.sc-l2 .nm{overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+.sc-l2 .num{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:10px;background:var(--fg);color:var(--bg);font-size:11px}
+.sc-l2 .num.to{background:#c5221f;color:#fff}
+.sc-l2 .arr{color:var(--mute);flex:none}
+.sc-l2 .tt{margin-left:auto;padding-left:6px;flex:none;font-weight:700}
+.chips .scm{margin-left:auto;padding:2px 8px}
+.chips .scm[aria-expanded=true] svg{transform:rotate(180deg)}
+.scmore{margin-top:4px}.scmore .sub{margin:4px 0}
+/* v8: paradas del paso a paso como puntos con etiqueta aparte */
+.spt{position:relative;width:14px;height:14px}
+.spt .dot{position:absolute;inset:0;border-radius:50%;background:#fff;border:3px solid #15171a;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.spt.to .dot{background:#c5221f;border-color:#fff}
+.spt .pin.lbl{position:absolute;left:24px;top:-7px;transform:none;flex-direction:row;height:28px}
+.spt .pin.lbl.left{left:auto;right:24px}
+.spt .pin.lbl.up{left:50%;top:auto;bottom:24px;transform:translateX(-50%);padding:0 8px}
+.spt .pin.lbl.down{left:50%;top:24px;transform:translateX(-50%);padding:0 8px}
+.spt .pin.lbl .plab{position:static!important;transform:none!important;padding:0!important;box-shadow:none!important;border:0!important;background:none!important;display:inline!important}
+.spt .pin.lbl .sep{display:inline!important}
+.spt .pin.lbl.left .plab{flex-direction:row}
+.spt .pin.lbl::before{content:"";position:absolute;background:currentColor;opacity:.0}
+@media (prefers-color-scheme:dark){.spt .dot{border-color:#0b0c0e;background:#eceef1}.spt.to .dot{background:#e2483d;border-color:#0b0c0e}}
+/* v8: estaciones y nombre de línea */
+.stn{position:relative;width:14px;height:14px}
+.stn i{position:absolute;inset:0;border-radius:4px;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.45)}
+.stn .stl{position:absolute;white-space:nowrap;font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--bg);color:var(--fg);border:1px solid var(--line);box-shadow:0 1px 3px rgba(0,0,0,.25);left:20px;top:-2px}
+.stn.l .stl{left:auto;right:20px}.stn.u .stl{left:50%;top:auto;bottom:18px;transform:translateX(-50%)}.stn.d .stl{left:50%;top:18px;transform:translateX(-50%)}
+@media (prefers-color-scheme:dark){.stn i{border-color:#0b0c0e}}
+.lnl{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:11px;font-weight:800;color:#fff;background:var(--c);padding:2px 7px;border-radius:6px;border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+@media (prefers-color-scheme:dark){.lnl{border-color:#0b0c0e}}
+.sc-l3{display:flex;align-items:center;gap:6px;min-width:0}
+.sc-l3 .chips{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.sc-l3 .chips::-webkit-scrollbar{display:none}
+.sc-l3 .chips .schip{flex:none}
+.sc-l3 .scm{flex:none;margin:0;padding:2px 6px}
+@media (max-width:899px){.sc-l2{font-size:14px;gap:4px}.sc-l2 .tt{font-size:13px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v3M8 12l2-4h4l2 4M12 8l-1 7"/></symbol>
@@ -902,7 +937,7 @@ summary::-webkit-details-marker{display:none}
 </defs></svg>
 <div id="app">
 <header id="top">
- <div class="brand"><b>Japón</b><span>v7 · 14-12 01:23</span></div>
+ <div class="brand"><b>Japón</b><span>v8 · 14-12 02:01</span></div>
  <div class="dnav"><button class="btn icon ghost" id="dprev" aria-label="Día anterior"><svg class="ic"><use href="#i-left"/></svg></button><button class="btn ghost" id="dsel" aria-haspopup="listbox"></button><button class="btn icon ghost" id="dnext" aria-label="Día siguiente"><svg class="ic"><use href="#i-right"/></svg></button></div>
  <nav id="days" aria-label="Días del viaje"></nav>
  <div class="tbtns"><button class="btn" id="bhoy"><svg class="ic"><use href="#i-today"/></svg> Hoy</button><button class="btn icon" id="bmore" aria-label="Más" aria-haspopup="menu"><svg class="ic"><use href="#i-more"/></svg></button></div>
@@ -1015,6 +1050,12 @@ const dur=m=>{m=Math.round(m);return m>=60?`${Math.floor(m/60)} h${m%60?' '+(m%6
 const dist=(a,b,c,d)=>{const R=6371000,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
 const fmtd=m=>m<1000?`${Math.round(m/10)*10} m`:`${(m/1000).toFixed(1).replace('.',',')} km`;
 const gm=(la,lo)=>`https://www.google.com/maps/search/?api=1&query=${la},${lo}`;
+/* enlace a la ficha del sitio (búsqueda por nombre); el Airbnb sigue con coordenadas */
+const CITY=(la,lo)=>lo<133?'Hiroshima':la>35.4?(lo<139.2?'Fujikawaguchiko':lo>139.6?'Tokyo':'Kamakura'):la>35.3?'Kamakura':la>34.9?'Kyoto':la>34.62&&lo>135.75?'Nara':la<34.63?'Nara':'Osaka';
+const gq=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+const gmS=s=>s.q?gq(s.q):gmS(s);
+const gmF=f=>gq(`${f.n} ${CITY(f.la,f.lo)}`);
+const gmC=c=>`https://www.google.com/maps/search/${encodeURIComponent(c.b)}/@${c.la},${c.lo},18z`;
 const ic=(n,c='')=>`<svg class="ic ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const MOB=matchMedia('(max-width: 899px)');
@@ -1073,8 +1114,8 @@ const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Ma
 const esri=L.tileLayer(ESRI,{maxZoom:19,attribution:'Calles © Esri'}).addTo(map);
 const esriO=L.tileLayer(ESRI,{maxZoom:19,attribution:'Calles © Esri'});
 const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
-L.control.layers({'Calles (japonés + transcripción)':esri,'Colores originales':esriO,'OpenStreetMap':osm},null,{position:'topright'}).addTo(map);
-map.on('baselayerchange',e=>{$('#map').classList.toggle('origcol',e.layer===esriO)});
+L.control.layers({'Calles (japonés + transcripción)':esri,'Colores apagados':esriO,'OpenStreetMap':osm},null,{position:'topright'}).addTo(map);
+map.on('baselayerchange',e=>{$('#map').classList.toggle('muted',e.layer===esriO)});
 L.control.attribution({prefix:false,position:'bottomleft'}).addTo(map);
 if(!MOB.matches)L.control.zoom({position:'topleft'}).addTo(map);
 const G={base:L.layerGroup(),route:L.layerGroup(),arrows:L.layerGroup(),stops:L.layerGroup(),food:L.layerGroup(),chain:L.layerGroup()};
@@ -1133,37 +1174,52 @@ function drawRoute(){clearMap();const d=D(),S=SCH;modeChip();if(ST.tab==='comer'
  stopGroups(show).forEach(g=>{const s0=g[0].s;const done=g.every(it=>isDone(d,it.s.id));const opt=g.every(it=>it.s.opt);
   const isNow=n!=null&&g.some(it=>it.a!=null&&it.a<=n&&(it.dp??it.a+30)>=n);
   let cls=(opt?' opt':'')+(done?' done':'')+(isNow?' now':'');if(inStep)cls+=g.includes(S.items[step])?' from':' to';
-  const m=L.marker([s0.la,s0.lo],{zIndexOffset:1500,riseOnHover:true,icon:L.divIcon({className:'stopic',html:pinHTML(g,cls),iconSize:null,iconAnchor:[14,14]})}).addTo(G.stops);
+  const m=inStep?L.marker([s0.la,s0.lo],{zIndexOffset:1500,icon:L.divIcon({className:'stopic',html:`<div class="spt${cls}"><i class="dot"></i>${pinHTML(g,cls+' lbl')}</div>`,iconSize:[14,14],iconAnchor:[7,7]})}).addTo(G.stops)
+   :L.marker([s0.la,s0.lo],{zIndexOffset:1500,riseOnHover:true,icon:L.divIcon({className:'stopic',html:pinHTML(g,cls),iconSize:null,iconAnchor:[14,14]})}).addTo(G.stops);
   m.on('click',()=>{const it=g[g.length-1];const li=S.legs.findIndex(l=>l.to===it.s);if(step!==null||full){setStep(li>=0?li:0)}else{scrollToStop(it.s.id,true)}})});
+ if(inStep)drawStations(S.legs[step]);
  modeChip();requestAnimationFrame(labelCollide)}
+/* estaciones de subida y bajada + nombre de la línea (solo paso a paso) */
+function drawStations(lg){const geo=legGeom(lg),segs=lg.segs;const st=[];const near=(a,b)=>dist(a[0],a[1],b[0],b[1])<80;
+ segs.forEach((sg,i)=>{if(sg.m==='pie'||sg.m==='taxi'||!geo[i]||geo[i].pts.length<2)return;const pts=geo[i].pts;
+  [[pts[0],sg.frm],[pts.at(-1),sg.to]].forEach(([p,name],k)=>{const ex=st.find(x=>near(x.p,p));if(ex){if(!ex.cols.includes(sg.col))ex.cols.push(sg.col);if(!ex.name&&name)ex.name=name}else st.push({p,name:name||'',cols:[sg.col]})});
+  const nm=(sg.line||'').replace(/\s*\(.*?\)/,'').replace(/^Tokaido Shinkansen /,'');if(nm){L.marker(alongLine(pts,.5),{interactive:false,keyboard:false,zIndexOffset:1200,icon:L.divIcon({className:'',html:`<div class="lnl" data-f="${geo[i].pts.length}" style="--c:${sg.col}">${esc(nm)}</div>`,iconSize:[0,0],iconAnchor:[0,0]})}).addTo(G.stops)._pts=pts}});
+ st.forEach(x=>{const bg=x.cols.length>1?`linear-gradient(135deg,${x.cols[0]} 50%,${x.cols[1]} 50%)`:x.cols[0];
+  L.marker(x.p,{interactive:false,keyboard:false,zIndexOffset:1300,icon:L.divIcon({className:'',html:`<div class="stn"><i style="background:${bg}"></i>${x.name?`<span class="stl">${esc(x.name)}</span>`:''}</div>`,iconSize:[14,14],iconAnchor:[7,7]})}).addTo(G.stops)})}
+function alongLine(pts,f){let tot=0;const d=[];for(let i=1;i<pts.length;i++){const x=dist(pts[i-1][0],pts[i-1][1],pts[i][0],pts[i][1]);d.push(x);tot+=x}let t=tot*f;for(let i=0;i<d.length;i++){if(t<=d[i]){const k=d[i]?t/d[i]:0;return[pts[i][0]+(pts[i+1][0]-pts[i][0])*k,pts[i][1]+(pts[i+1][1]-pts[i][1])*k]}t-=d[i]}return pts.at(-1)}
 function modeChip(){const c=$('#modechip');if(step===null||overview||ST.tab!=='ruta'){c.hidden=true;return}c.hidden=false;c.className=full?'full':'step';c.innerHTML=full?`${ic('fit')} Día completo · <button data-full>Volver al paso ${step+1}</button>`:`${ic('steps')} Paso ${step+1} de ${SCH.legs.length} · <button data-full>Ver día completo</button>`}
 function drawComer(){const d=D(),S=SCH;
  S.legs.forEach(lg=>{const geo=legGeom(lg);geo.forEach(g=>L.polyline(g.pts,{color:CV('ghost'),weight:3,opacity:.9,interactive:false}).addTo(G.base))});
  renderFoodMarkers()}
+function placeStations(boxes,out){const ov=(r,b)=>!(r.right<b.left-2||r.left>b.right+2||r.bottom<b.top-2||r.top>b.bottom+2);
+ const free=r=>!out(r)&&!boxes.some(b=>ov(r,b));
+ $$('#map .stn').forEach(e=>{const ic=e.querySelector('i').getBoundingClientRect();boxes.push(ic);const l=e.querySelector('.stl');if(!l)return;
+  for(const c of ['r','l','u','d','']){e.className='stn '+c;if(!c){l.hidden=true;break}l.hidden=false;const r=l.getBoundingClientRect();if(free(r)){boxes.push(r);break}}});
+ $$('#map .lnl').forEach(e=>{const mk=e.closest('.leaflet-marker-icon');let ok=false;e.hidden=false;
+  for(const f of [.5,.35,.65,.25,.75]){const m=G.stops.getLayers().find(x=>x._icon===mk);if(m&&m._pts)m.setLatLng(alongLine(m._pts,f));const r=e.getBoundingClientRect();if(free(r)){boxes.push(r);ok=true;break}}
+  if(!ok)e.hidden=true})}
 function labelCollide(){const els=$$('#map .pin');const mr=$('#map').getBoundingClientRect();const z=map.getZoom();
  const inStep=step!==null&&!full;
  els.forEach(e=>e.classList.remove('short','left','up','down'));
- const tb=MOB.matches?62:2,bb=sheetVisible()+2;const out=r=>r.right>mr.right-(MOB.matches?66:4)||r.left<mr.left+2||r.top<mr.top+tb||r.bottom>mr.bottom-bb;
- if(inStep&&els.length===2){/* paso a paso: las dos paradas siempre con nombre, a lados contrarios */
-  const c=els.map(e=>{const r=e.getBoundingClientRect();return{x:r.left+14,y:r.top+14}});const dx=c[1].x-c[0].x,dy=c[1].y-c[0].y;
-  if(Math.abs(dx)>=Math.abs(dy)*.6)els[dx<0?1:0].classList.add('left');
-  else{els[dy<0?1:0].classList.add('up');els[dy<0?0:1].classList.add('down')}
-  const fits=e=>{const lab=e.querySelector('.plab');return !out((lab||e).getBoundingClientRect())&&!out(e.getBoundingClientRect())};
-  const other=e=>els[0]===e?els[1]:els[0];
-  els.forEach(e=>{if(fits(e))return;const cur=['left','up','down'].find(c=>e.classList.contains(c))||'right';const o=other(e);
-   const opts=['right','left','up','down'].filter(c=>c!==cur);/* primero el lado que no usa la otra parada */
-   opts.sort((x,y)=>(o.classList.contains(x)?1:0)-(o.classList.contains(y)?1:0));
+ const tb=MOB.matches?($('#modechip')&&!$('#modechip').hidden?112:62):($('#modechip')&&!$('#modechip').hidden?56:2),bb=sheetVisible()+2;const out=r=>r.right>mr.right-(MOB.matches&&r.top<mr.top+232?68:8)||r.left<mr.left+8||r.top<mr.top+tb||r.bottom>mr.bottom-bb;
+ if(inStep){const pins=els.filter(e=>e.classList.contains('lbl'));if(pins.length===2){
+  const dots=pins.map(e=>e.closest('.spt').querySelector('.dot').getBoundingClientRect());const c=dots.map(r=>({x:r.left+7,y:r.top+7}));const dx=c[1].x-c[0].x,dy=c[1].y-c[0].y;
+  if(Math.abs(dx)>=Math.abs(dy)*.6)pins[dx<0?1:0].classList.add('left');else{pins[dy<0?1:0].classList.add('up');pins[dy<0?0:1].classList.add('down')}
+  const fits=e=>!out(e.getBoundingClientRect());const other=e=>pins[0]===e?pins[1]:pins[0];
+  pins.forEach((e,k)=>{if(fits(e))return;const cur=['left','up','down'].find(c=>e.classList.contains(c))||'right';const o=other(e);const oy=c[1-k].y-c[k].y;
+   const vert=oy>0?['up','down']:['down','up'];const opts=[...vert,...['right','left'].filter(x=>x!==cur)].filter(x=>x!==cur&&!o.classList.contains(x));
    for(const c of opts){e.classList.remove('left','up','down');if(c!=='right')e.classList.add(c);if(fits(e))return}
-   e.classList.remove('left','up','down');if(cur!=='right')e.classList.add(cur)});return}
+   e.classList.remove('left','up','down');if(cur!=='right')e.classList.add(cur)});
+  const boxes=[...pins.map(e=>e.getBoundingClientRect()),...dots];placeStations(boxes,out)}return}
  if(z<11.5&&step===null){els.forEach(e=>e.classList.add('short'));return}
  els.forEach(e=>e.classList.add('short'));const boxes=els.map(e=>e.getBoundingClientRect());
  const hit=(r,i)=>out(r)||boxes.some((b,j)=>j!==i&&!(r.right<b.left||r.left>b.right||r.bottom<b.top||r.top>b.bottom));
  els.forEach((e,i)=>{e.classList.remove('short');let r=e.getBoundingClientRect();if(hit(r,i)){e.classList.add('left');r=e.getBoundingClientRect();if(hit(r,i)){e.classList.remove('left');e.classList.add('short');return}}boxes[i]=r})}
 map.on('zoomend',()=>{if(ST.tab==='comer'&&!overview){fan=null;renderFoodMarkers()}drawn.forEach(o=>{if(o.mode==='pie'){o.layers[0].setStyle(walkStyle(true));o.layers[1].setStyle(walkStyle(false))}});if(ST.tab==='ruta'&&!overview){layoutOffsets();if(step!==null&&!full){G.arrows.clearLayers();drawn.forEach((o,i)=>{})}}if(step!==null&&!full)drawRoute();requestAnimationFrame(labelCollide)});
-map.on('moveend',()=>requestAnimationFrame(labelCollide));
+map.on('moveend',()=>{(window.__mv=window.__mv||[]).push(Math.round(map.getZoom()*4)/4);requestAnimationFrame(labelCollide)});
 
 function sheetPad(){if(!MOB.matches)return{tl:[30,30],br:[30,30]};const h=sheetVisible();return{tl:[44,74],br:[62,h+16]}}
-function fit(){if(overview)return fitOverview();const d=D(),S=SCH;const pts=[];
+function fit(noAnim){if(overview)return fitOverview();const d=D(),S=SCH;const pts=[];
  const legs=step!==null&&!full?[S.legs[step]]:S.legs;
  legs.forEach(lg=>{legGeom(lg).forEach(g=>g.pts.forEach(p=>pts.push(p)));pts.push([lg.from.la,lg.from.lo],[lg.to.la,lg.to.lo])});
  if(!legs.length)S.items.forEach(it=>pts.push([it.s.la,it.s.lo]));
@@ -1172,9 +1228,10 @@ function fit(){if(overview)return fitOverview();const d=D(),S=SCH;const pts=[];
  // en días con tramos muy largos (avión, shinkansen) encuadra la zona principal salvo en el paso a paso
  if(step===null||full){const loc=cluster(S.items.map(it=>it.s));if(loc.length<S.items.length&&ST.tab==='ruta'){const lp=loc.map(s=>[s.la,s.lo]);b=L.latLngBounds(lp);showMini(true)}else showMini(false)}else showMini(false);
  const p=sheetPad();const inStep=step!==null&&!full;
- if(inStep){const c=b.getCenter();const half=300;const dla=half/111320,dlo=half/(111320*Math.cos(c.lat*Math.PI/180));
-  b=b.extend([c.lat-dla,c.lng-dlo]).extend([c.lat+dla,c.lng+dlo]);p.tl=[MOB.matches?110:p.tl[0]+60,p.tl[1]+50];p.br=[MOB.matches?120:p.br[0]+60,p.br[1]+50]}
- map.fitBounds(b,{paddingTopLeft:p.tl,paddingBottomRight:p.br,maxZoom:16,animate:!RM.matches})}
+ let mz=16;if(inStep){const lgL=legLen(S.legs[step]);if(lgL<500)mz=17;const c=b.getCenter();const half=lgL<500?175:300;const dla=half/111320,dlo=half/(111320*Math.cos(c.lat*Math.PI/180));
+  b=b.extend([c.lat-dla,c.lng-dlo]).extend([c.lat+dla,c.lng+dlo]);const sh=lgL<500;p.tl=[MOB.matches?(sh?96:110):p.tl[0]+60,p.tl[1]+(MOB.matches?(sh?40:70):50)];p.br=[MOB.matches?(sh?104:120):p.br[0]+60,p.br[1]+(sh?16:40)]}
+ map.fitBounds(b,{paddingTopLeft:p.tl,paddingBottomRight:p.br,maxZoom:mz,animate:!RM.matches&&!noAnim})}
+function legLen(lg){let m=0;legGeom(lg).forEach(g=>{for(let i=1;i<g.pts.length;i++)m+=dist(g.pts[i-1][0],g.pts[i-1][1],g.pts[i][0],g.pts[i][1])});return m}
 function cluster(P){let best=null,bc=-1;P.forEach(s=>{const c=P.filter(t=>dist(s.la,s.lo,t.la,t.lo)<25000).length;if(c>bc){bc=c;best=s}});return P.filter(t=>dist(best.la,best.lo,t.la,t.lo)<25000)}
 let mini=null;
 function showMini(on){const mw=$('#mini');if(!on||overview){mw.classList.remove('on');return}mw.classList.add('on');
@@ -1237,14 +1294,14 @@ function legSegs(lg){const tot=lg.t1-lg.t0-(lg.meal&&lg.meal.t1?lg.meal.t1-lg.me
  if(diff){const j=out.indexOf(Math.max(...out));out[j]=Math.max(1,out[j]+diff)}return lg.segs.map((x,i)=>x.dur?Object.assign({},x,{dur:out[i]}):x)}
 function chip(sg){const[icn,mn]=MODE[sg.m]||['walk',sg.m];if(sg.m==='pie')return `<span class="schip walk">${ic('walk')} ${sg.dur?dur(sg.dur):'a pie'}</span>`;
  return `<span class="schip" style="--c:${sg.col}">${ic(icn)} <b>${esc((sg.line||mn).replace(/\s*\(.*?\)/,''))}</b>${sg.dur?' · '+dur(sg.dur):''}${sg.plat?' · andén '+esc(sg.plat.replace(/\s*\(.*$/,'').replace(/\s*⚠️/,''))+(/⚠️/.test(sg.plat)?' ⚠️':''):''}</span>`}
+let scMore=false;
 function stepCard(d,S){if(step===null)return'';const lg=S.legs[step];const nx=S.items[step+2];
  return `<div class="stepcard" id="stepcard"><div class="sc-top"><button class="btn icon" data-s="-1" ${step?'':'disabled'} aria-label="Paso anterior">${ic('left')}</button><span class="pill">Paso ${step+1} de ${S.legs.length}</span><button class="btn icon" data-s="1" ${step<S.legs.length-1?'':'disabled'} aria-label="Paso siguiente">${ic('right')}</button>
  <button class="btn ghost sm" data-full>${full?ic('steps')+' Volver al paso':ic('fit')+' Ver día completo'}</button><button class="btn icon ghost" data-stepx aria-label="Salir del paso a paso">${ic('close')}</button></div>
- <h3><span class="num">${S.items[step].n}</span> ${esc(lg.from.c||lg.from.n)} <span class="arr">→</span> <span class="num">${S.items[step+1].n}</span> ${esc(lg.to.c||lg.to.n)}</h3>
- <p class="sc-t"><b>${fmt(lg.t0)} → ${fmt(lg.t1)}</b> · ${dur(lg.t1-lg.t0)}${lg.meal&&lg.meal.t1?` <span class="sub">(incluye ${lg.meal.kind} ${fmt(lg.meal.t0)}–${fmt(lg.meal.t1)})</span>`:''}</p>
- <div class="chips">${legSegs(lg).map(chip).join('')}</div>
- <p class="sub">${nx?`Siguiente: ${nx.n} · ${esc(nx.s.c||nx.s.n)} a las ${fmt(nx.a)}`:'Último tramo del día.'} · Detalles del trayecto, abajo.</p>
- ${lg.to.g&&GUIA[lg.to.g]&&guideSecs(lg.to.g,lg.to).length?`<details class="gwrap"><summary>${ic('book')} Guía del sitio: ${esc(lg.to.n)}</summary>${guideHTML(lg.to,'sc')}</details>`:''}</div>`}
+ <p class="sc-l2"><span class="num">${S.items[step].n}</span><span class="nm">${esc(lg.from.c||lg.from.n)}</span><span class="arr">→</span><span class="num to">${S.items[step+1].n}</span><span class="nm">${esc(lg.to.c||lg.to.n)}</span><b class="tt">${fmt(lg.t0)} → ${fmt(lg.t1)}</b></p>
+ <div class="sc-l3"><div class="chips">${legSegs(lg).map(chip).join('')}</div><button class="btn ghost sm scm" data-scmore aria-expanded="${scMore}" aria-label="Más">Más ${ic('down')}</button></div>
+ ${scMore?`<div class="scmore"><p class="sub">${dur(lg.t1-lg.t0)}${lg.meal&&lg.meal.t1?` · incluye ${lg.meal.kind} ${fmt(lg.meal.t0)}–${fmt(lg.meal.t1)}`:''} · ${nx?`Siguiente: ${nx.n} · ${esc(nx.s.c||nx.s.n)} a las ${fmt(nx.a)}`:'Último tramo del día.'}</p>
+ ${lg.to.g&&GUIA[lg.to.g]&&guideSecs(lg.to.g,lg.to).length?`<details class="gwrap"><summary>${ic('book')} Guía del sitio: ${esc(lg.to.n)}</summary>${guideHTML(lg.to,'sc')}</details>`:''}</div>`:''}</div>`}
 function hoyBox(d,S){if(!isToday())return'';const n=nowFor(d);
  const cur=[...S.items].reverse().find(it=>it.a!=null&&it.a<=n&&(it.dp==null||it.dp>=n));
  const nx=S.items.find(it=>!isDone(d,it.s.id)&&(it.a??it.dp)!=null&&(it.a??it.dp)>n);
@@ -1286,7 +1343,7 @@ function scheduleHTML(d,S){let h='';const n=isToday()?nowFor(d):null;const V=S.V
    <div class="nm" data-fly="${s.id}">${esc(s.n)}</div>${badge?`<div class="badges">${badge}</div>`:''}
    ${it.warn.map(w=>`<p class="alert ${w[0]==='bad'?'bad':'warn'}">${ic('warn')}<span>${esc(w[1])}</span></p>`).join('')}${it.info.map(t=>`<p class="sub">${esc(t)}</p>`).join('')}
    ${(V==='B'&&s.dB)?`<div class="ds">${esc(s.dB)}</div>`:s.d&&!(s.t==='alojamiento'&&V==='B')?`<div class="ds">${esc(s.d.replace(/\s*Trayecto:.*$/,'').replace(/^(\d{1,2}:\d{2}(–\d{1,2}:\d{2})?\s*[·,.]\s*)+/,''))}</div>`:''}
-   <div class="acts"><label class="chk"><input type="checkbox" data-done="${s.id}" ${done?'checked':''}> Visto</label>${s.opt?`<button class="btn ghost sm" data-skip="${s.id}">${ic('skip')} Saltar</button>`:''}<a href="${gm(s.la,s.lo)}" target="_blank" rel="noopener">Google Maps</a>${me?`<a href="https://www.google.com/maps/dir/?api=1&origin=${me.la},${me.lo}&destination=${s.la},${s.lo}&travelmode=transit" target="_blank" rel="noopener">Cómo llegar</a>`:''}${s.g&&GUIA[s.g]&&guideSecs(s.g,s).length?`<button class="btn ghost sm" data-gtoggle="${s.id}" aria-expanded="${openGuide===s.id}">${ic('book')} Guía</button>`:''}</div>
+   <div class="acts"><label class="chk"><input type="checkbox" data-done="${s.id}" ${done?'checked':''}> Visto</label>${s.opt?`<button class="btn ghost sm" data-skip="${s.id}">${ic('skip')} Saltar</button>`:''}<a href="${gmS(s)}" target="_blank" rel="noopener">Google Maps</a>${me?`<a href="https://www.google.com/maps/dir/?api=1&origin=${me.la},${me.lo}&destination=${s.la},${s.lo}&travelmode=transit" target="_blank" rel="noopener">Cómo llegar</a>`:''}${s.g&&GUIA[s.g]&&guideSecs(s.g,s).length?`<button class="btn ghost sm" data-gtoggle="${s.id}" aria-expanded="${openGuide===s.id}">${ic('book')} Guía</button>`:''}</div>
    ${openGuide===s.id?guideHTML(s,'st-'+s.id):''}</div></li>`;
   // comidas
   S.meals.filter(m=>(m.fix?(S.items.filter(x=>(x.dp??x.a)!=null&&(x.dp??x.a)<=toMin(m.fix)).at(-1)||S.items.at(-1)).s:m.after)===s).forEach(m=>{const t=m.fix?m.fix:(m.inA&&m.m.h&&!ST.delay[d.date]?m.m.h:fmt(m.t0)+(m.t1?'–'+fmt(m.t1):''));
@@ -1307,7 +1364,8 @@ function markStep(scroll){$$('#p-ruta .hl,#p-ruta .ends').forEach(e=>e.classList
 function scrollToStop(id,hl){const e=$('#st-'+id);if(!e)return;if(MOB.matches&&sheetState==='closed')setSheet('half');const sc=$('#pscroll');const cr=sc.getBoundingClientRect();sc.scrollTo({top:e.getBoundingClientRect().top-cr.top+sc.scrollTop-8,behavior:RM.matches?'auto':'smooth'});if(hl){e.classList.add('flash');setTimeout(()=>e.classList.remove('flash'),1600)}}
 
 /* ================= paso a paso ================= */
-function setStep(i,opts={}){const S=SCH;if(!S.legs.length)return;SPEECH.stop();step=Math.max(0,Math.min(S.legs.length-1,i));full=false;renderPanel();drawRoute();fit();if(MOB.matches&&sheetState!=='full')setSheet('half');requestAnimationFrame(()=>{fit();markStep(true)});collapsedBar()}
+function setStep(i,opts={}){const S=SCH;if(!S.legs.length)return;SPEECH.stop();step=Math.max(0,Math.min(S.legs.length-1,i));full=false;renderPanel();
+ if(MOB.matches&&sheetState!=='full')setSheet('half',opts.anim!==false);drawRoute();fit(opts.anim===false);requestAnimationFrame(()=>markStep(true));collapsedBar()}
 function stopStep(){SPEECH.stop();step=null;full=false;if(MOB.matches&&sheetState==='half')setSheet('half');renderPanel();drawRoute();fit();collapsedBar()}
 function startStep(){const d=D(),S=SCH;let i=0;if(isToday()){const n=nowFor(d);const k=S.legs.findIndex(l=>l.t1>n);if(k>=0)i=k}setStep(i)}
 
@@ -1340,7 +1398,7 @@ function renderFoodMarkers(){const d=D();G.food.clearLayers();G.chain.clearLayer
   ms.forEach((o,k)=>{const a=-Math.PI/2+k*2*Math.PI/ms.length;const ll=map.layerPointToLatLng(L.point(c.x+r*Math.cos(a),c.y+r*Math.sin(a)));
    L.polyline([fan.c,ll],{color:CV('ghost'),weight:1.5,interactive:false}).addTo(G.food);foodPin(o.f,o.i,ll).addTo(G.food)})}
  P.filter(x=>x.o.f.star).forEach(x=>foodPin(x.o.f,x.o.i).addTo(G.food));
- if(ST.f.chain)((COMER[d.date]||{}).chains||[]).forEach(c=>L.marker([c.la,c.lo],{icon:L.divIcon({className:'',html:'<div class="chain"></div>',iconSize:[14,14],iconAnchor:[7,7]})}).bindPopup(`<b>${esc(c.b)}</b> (cadena)<br>${esc(c.ds)}<br>a ${c.dm} m de la ruta · OpenStreetMap ⚠️<br><a href="${gm(c.la,c.lo)}" target="_blank" rel="noopener">Google Maps</a>`).addTo(G.chain))}
+ if(ST.f.chain)((COMER[d.date]||{}).chains||[]).forEach(c=>L.marker([c.la,c.lo],{icon:L.divIcon({className:'',html:'<div class="chain"></div>',iconSize:[14,14],iconAnchor:[7,7]})}).bindPopup(`<b>${esc(c.b)}</b> (cadena)<br>${esc(c.ds)}<br>a ${c.dm} m de la ruta · OpenStreetMap ⚠️<br><a href="${gmC(c)}" target="_blank" rel="noopener">Google Maps</a>`).addTo(G.chain))}
 function renderComer(){const d=D(),F=ST.f,cm=COMER[d.date]||{food:[],chains:[]};const list=visibleFood();const an=anchors();
  const cc={};cm.chains.forEach(c=>cc[c.b]=(cc[c.b]||0)+1);
  $('#p-comer').innerHTML=`<div class="dayhead"><h2>${esc(d.id)} · Dónde comer</h2><p class="sub">${an.length?'Huecos del día: '+SCH.meals.map(m=>`${m.kind==='comida'?'comida':'cena'} ${m.fix||(m.inA&&m.m.h?m.m.h:fmt(m.t0))} junto a ${esc(m.after.c||m.after.n)}`).join(' · '):''}</p></div>
@@ -1351,7 +1409,7 @@ function renderComer(){const d=D(),F=ST.f,cm=COMER[d.date]||{food:[],chains:[]};
   <h3>${f.star?'★ ':''}${esc(f.n)}</h3><div class="meta">${esc(f.c)} · ${esc(f.pr)} ¥ · ${f.dm} m de ${esc(f.near)}</div>
   <div class="badges">${f.star?'<span class="badge">elegido en el plan</span>':''}${f.sp?`<span class="badge sp">${esc(f.sp)}</span>`:''}${f.h?`<span class="badge">${esc(f.h)}</span>`:''}${me?`<span class="badge">a ${fmtd(dist(me.la,me.lo,f.la,f.lo))}</span>`:''}${f.aw?`<span class="badge">${esc(f.aw)}</span>`:''}${f.cl?`<span class="badge${f.clash?' full':''}">${f.clash?'cierra ese día':'cierra '+esc(f.cl)}</span>`:''}${f.sh?`<span class="badge">${esc(f.sh)}</span>`:''}${f.rs?`<span class="badge">${esc(f.rs.split(' ')[0])} reserva</span>`:''}</div>
   ${f.nota?`<p class="note">${esc(f.nota)}</p>`:''}<p class="sub">${f.rs?'Reserva: '+esc(f.rs)+' · ':''}Origen: ${esc(f.src)} · ${esc(f.ok)}</p>
-  <div class="links"><a href="${gm(f.la,f.lo)}" target="_blank" rel="noopener">Google Maps</a>${me?`<a href="https://www.google.com/maps/dir/?api=1&origin=${me.la},${me.lo}&destination=${f.la},${f.lo}&travelmode=walking" target="_blank" rel="noopener">Cómo llegar</a>`:''}${f.tu?`<a href="${esc(f.tu)}" target="_blank" rel="noopener">Tabelog</a>`:''}${f.mu?`<a href="${esc(f.mu)}" target="_blank" rel="noopener">Michelin</a>`:''}</div></div>`}).join(''):`<p class="empty">${cm.food.length?'Ningún sitio con estos filtros. Prueba a quitar «Solo los del hueco».':'Aún no hay sitios para este día.'}</p>`}</div>`}
+  <div class="links"><a href="${gmF(f)}" target="_blank" rel="noopener">Google Maps</a>${me?`<a href="https://www.google.com/maps/dir/?api=1&origin=${me.la},${me.lo}&destination=${f.la},${f.lo}&travelmode=walking" target="_blank" rel="noopener">Cómo llegar</a>`:''}${f.tu?`<a href="${esc(f.tu)}" target="_blank" rel="noopener">Tabelog</a>`:''}${f.mu?`<a href="${esc(f.mu)}" target="_blank" rel="noopener">Michelin</a>`:''}</div></div>`}).join(''):`<p class="empty">${cm.food.length?'Ningún sitio con estos filtros. Prueba a quitar «Solo los del hueco».':'Aún no hay sitios para este día.'}</p>`}</div>`}
 
 /* ================= vista general ================= */
 function fitOverview(){const all=[];DAYS.forEach(d=>d.stops.forEach(s=>all.push([s.la,s.lo])));const p=sheetPad();map.fitBounds(L.latLngBounds(all),{paddingTopLeft:p.tl,paddingBottomRight:p.br})}
@@ -1383,7 +1441,8 @@ function findStop(g){return D().stops.find(s=>s.g===g)}
 /* ================= panel inferior (móvil) ================= */
 let sheetState='half';
 function sheetVisible(){if(!MOB.matches)return 0;const p=$('#panel');return Math.max(0,p.offsetHeight-snapY(sheetState))}
-function snapY(s){const h=$('#panel').offsetHeight;const vh=innerHeight;return s==='closed'?h-84:s==='half'?h-Math.round(vh*(step!==null?.58:.5)):Math.max(0,h-Math.round(vh*.92))}
+function stepHalf(){const c=$('#stepcard'),ps=$('#pscroll');if(!c||!ps)return Math.round(innerHeight*.45);const v=ps.offsetTop+c.offsetTop-ps.scrollTop*0+c.offsetHeight+12;return Math.max(Math.round(innerHeight*.28),Math.min(Math.round(innerHeight*(scMore?.6:.45)),v))}
+function snapY(s){const h=$('#panel').offsetHeight;const vh=innerHeight;return s==='closed'?h-84:s==='half'?h-(step!==null&&!full?stepHalf():Math.round(vh*.5)):Math.max(0,h-Math.round(vh*.92))}
 function setSheet(s,anim=true){sheetState=s;const p=$('#panel');if(!MOB.matches){p.style.transform='';return}p.classList.toggle('anim',anim&&!RM.matches);p.style.transform=`translateY(${snapY(s)}px)`;p.dataset.state=s;
  $('#mapw').style.setProperty('--sheet',(innerHeight-p.getBoundingClientRect().top)+'px');collapsedBar()}
 (function drag(){const p=$('#panel'),h=$('#grab');let y0=null,t0=0,startT=0;
@@ -1448,6 +1507,7 @@ document.addEventListener('click',e=>{const t=e.target;let b;
  if((b=t.closest('[data-delay]'))){const d=D(),v=+b.dataset.delay;if(!v)delete ST.delay[d.date];else{const n=nowFor(d);const nx=SCH.items.find(it=>(it.a??0)>n)||SCH.items.at(-1);const cur=ST.delay[d.date];ST.delay[d.date]={k:cur?cur.k:nx.s.id,m:(cur?cur.m:0)+v}}save();SCH=sched(d);render(false);return}
  if(t.closest('[data-stepgo]')){startStep();return}
  if(t.closest('[data-stepx]')){stopStep();return}
+ if(t.closest('[data-scmore]')){scMore=!scMore;const sc=$('#pscroll').scrollTop;renderPanel();$('#pscroll').scrollTop=sc;if(MOB.matches&&sheetState==='half')setSheet('half');return}
  if(t.closest('[data-full]')){full=!full;SPEECH.stop();if(full)lower();else if(MOB.matches)setSheet('half');renderPanel();drawRoute();fit();return}
  if((b=t.closest('[data-s]'))){setStep(step+ +b.dataset.s);return}
  if((b=t.closest('button[data-leg]'))){setStep(+b.dataset.leg);return}
@@ -1478,10 +1538,10 @@ if(ST.day>=DAYS.length)ST.day=0;const ti=todayIdx();if(ti>=0)ST.day=ti;
 if(qs.get('dia')){const i=DAYS.findIndex(d=>d.date===qs.get('dia'));if(i>=0)ST.day=i}
 if(qs.get('ruta')&&D().var.B)ST.var[D().date]=qs.get('ruta');
 if(qs.get('tab'))ST.tab=qs.get('tab')==='comer'?'comer':'ruta';
-setSheet('half',false);DARK.addEventListener&&DARK.addEventListener('change',()=>render(false));render(true);
-if(qs.get('paso')!=null)setStep(+qs.get('paso'));
+setSheet('half',false);DARK.addEventListener&&DARK.addEventListener('change',()=>render(false));
+if(qs.get('paso')!=null){render(false);setStep(+qs.get('paso'),{anim:false})}else render(true);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-window.__app={ST,sched:()=>SCH,setStep,setSheet,SPEECH};
+window.__app={ST,sched:()=>SCH,setStep,setSheet,SPEECH};window.__map=map;
 })();
 </script>
 </body></html>
