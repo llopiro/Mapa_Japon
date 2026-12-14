@@ -908,6 +908,45 @@ summary::-webkit-details-marker{display:none}
 .zone.open .zh .ic{transform:rotate(180deg)}
 .zone .list{padding-bottom:10px}
 /* v9 · paradas agrupadas en el día completo */
+
+/* v10 · botones redondos de icono */
+.rb{width:32px;height:32px;flex:none;display:inline-grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer;padding:0;position:relative;text-decoration:none}
+.rb::after{content:"";position:absolute;inset:-5px}
+.rb:hover{background:var(--bg2)}.rb .ic{width:17px;height:17px}.rb.on{background:color-mix(in srgb,var(--acc2) 16%,var(--bg));color:var(--acc2);border-color:color-mix(in srgb,var(--acc2) 45%,transparent)}
+.rb .rbt{font:700 14px/1 Georgia,serif;color:var(--mute)}
+.ibtns{display:inline-flex;gap:8px;align-items:center;margin-left:auto}
+.nmrow{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap}.nmrow .nm{min-width:0}
+.strow{display:flex;gap:8px;align-items:center}.stmain{flex:1 1 auto;min-width:0}.stside{flex:none;display:flex;gap:8px;align-items:center}
+.chkb .ic{color:var(--line);stroke-width:2.6}.chkb.on{background:color-mix(in srgb,var(--ok) 16%,var(--bg));border-color:color-mix(in srgb,var(--ok) 50%,transparent)}.chkb.on .ic{color:var(--ok)}
+@media (prefers-color-scheme:dark){.chkb .ic{color:#5b616a}}
+li.st{cursor:pointer}
+li.st .imp{margin:2px 0}
+/* interruptor de opcionales */
+.tgl{width:44px;height:26px;flex:none;border-radius:13px;border:1px solid var(--line);background:var(--bg3);padding:0;position:relative;cursor:pointer}
+.tgl::after{content:"";position:absolute;inset:-7px -2px}
+.tgl i{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .15s}
+.tgl[aria-checked=true]{background:var(--ok);border-color:var(--ok)}.tgl[aria-checked=true] i{left:20px}
+li.st.off{opacity:.62;padding:3px 0}li.st.off .nm{font-weight:600;font-size:15px}
+li.st.off .rail::before{content:"";position:absolute;top:-6px;bottom:-6px;border-left:3px dashed var(--line)}
+li.st.off .num{background:var(--bg);border:2px solid var(--mute);color:transparent;width:20px;height:20px;margin-top:3px}
+/* barra de audio de la guía */
+.abar{display:flex;align-items:center;gap:8px;padding:6px 0}
+.abar .rb.play{width:36px;height:36px;color:var(--fg)}.abar .rb.play.on{background:color-mix(in srgb,var(--acc2) 16%,var(--bg));color:var(--acc2)}
+.abar .rb.stopb{color:var(--fg)}.abar .rb.stopb.idle{color:var(--line)}@media (prefers-color-scheme:dark){.abar .rb.stopb.idle{color:#5b616a}}
+.ratec{border:1px solid var(--line);background:var(--bg2);color:var(--fg);border-radius:999px;font-size:12px;font-weight:600;padding:3px 9px;cursor:pointer;min-width:44px}
+.anow{margin-left:auto;font-size:12px;color:var(--mute);text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.guide .ios{margin:0 0 4px;font-size:12px}
+/* chapa que parpadea al tocar la fila */
+.pin.pulse{animation:pinpulse .55s ease-in-out 3}
+@keyframes pinpulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent)}50%{transform:scale(1.25);box-shadow:0 0 0 8px color-mix(in srgb,var(--acc) 0%,transparent)}}
+/* opcional quitada en el mapa */
+.pin.skp{min-width:22px;height:22px;padding:0 6px;background:var(--bg);color:var(--mute);border:2px dashed var(--mute);opacity:.9}.pin.skp b{display:none}.pin.skp.short{padding:0}
+.pin.skp .plab{font-weight:600}
+/* tarjetas de Comer y del paso */
+.fhead{display:flex;align-items:flex-start;gap:8px}.fhead h3{flex:1 1 auto;min-width:0}
+.scico{display:flex;align-items:center;gap:8px;margin:4px 0}.scico .sub{flex:1 1 auto;margin:0}
+details.gwrap summary .rb{width:28px;height:28px}
+ol.it>li>.bd{min-width:0}.abar .anow{flex:1 1 0}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v3M8 12l2-4h4l2 4M12 8l-1 7"/></symbol>
@@ -937,6 +976,9 @@ summary::-webkit-details-marker{display:none}
 <symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 5l9 7-9 7zM18 5v14"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19V5"/></symbol>
+<symbol id="i-bookopen" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 4.5v13c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2v-13C17 4.5 14 5 12 6.5zM12 6.5v13"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11.2a6.5 6.5 0 0113 0C18.5 15 12 21 12 21z"/><circle cx="12" cy="9.7" r="2.4"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><path d="M4.5 19.5L12 3.5l7.5 16-7.5-4z"/></symbol>
 <symbol id="i-food" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M17 3c-2 1-3 4-3 7h3v11"/></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
 <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 8a2 2 0 002-2h14a2 2 0 002 2v2a2 2 0 000 4v2a2 2 0 00-2 2H5a2 2 0 00-2-2v-2a2 2 0 000-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></symbol>
@@ -946,7 +988,7 @@ summary::-webkit-details-marker{display:none}
 </defs></svg>
 <div id="app">
 <header id="top">
- <div class="brand"><b>Japón</b><span>v9 · 14-12 12:05</span></div>
+ <div class="brand"><b>Japón</b><span>v10 · 14-12 12:36</span></div>
  <div class="dnav"><button class="btn icon ghost" id="dprev" aria-label="Día anterior"><svg class="ic"><use href="#i-left"/></svg></button><button class="btn ghost" id="dsel" aria-haspopup="listbox"></button><button class="btn icon ghost" id="dnext" aria-label="Día siguiente"><svg class="ic"><use href="#i-right"/></svg></button></div>
  <nav id="days" aria-label="Días del viaje"></nav>
  <div class="tbtns"><button class="btn" id="bhoy"><svg class="ic"><use href="#i-today"/></svg> Hoy</button><button class="btn icon" id="bmore" aria-label="Más" aria-haspopup="menu"><svg class="ic"><use href="#i-more"/></svg></button></div>
@@ -1037,8 +1079,8 @@ function compute(d,V,ST,GUIA){
    legs.push({from:P,to:s,segs:lg.segs,dur:lg.dur,est:lg.est,via:lg.via,t0,t1:arr,meal:mealBlk,idx:legs.length});
    t=it.dp??arr}
   items.push(it)});
- // numeración: 1..N en el orden de la ruta activa
- items.forEach((it,i)=>it.n=i+1);
+ // numeración fija (v10)
+ items.forEach(it=>it.n=v.order.indexOf(it.s.id)+1);  // v10: cada parada conserva su número en el orden de la ruta, contando las opcionales
  // gente
  items.forEach(it=>{const g=GUIA[it.s.g];if(!g||!g.gente||it.st==null)return;const c=crowdAt(g,it.st);it.crowd=c===true?'llena':(g.gente.llena&&g.gente.llena.length?'tranquila':null)});
  // comidas
@@ -1173,7 +1215,7 @@ function pixGroups(groups){const P=groups.map(g=>map.latLngToContainerPoint([g[0
  for(let i=0;i<groups.length;i++)for(let j=i+1;j<groups.length;j++)if(P[i].distanceTo(P[j])<40)par[f(j)]=f(i);
  const out={};groups.forEach((g,i)=>(out[f(i)]=out[f(i)]||[]).push(g));return Object.values(out)}
 function pinHTML(g,cls,multi){const its=[...g].sort((a,b)=>a.n-b.n);const lab=multi?numLab(its.map(it=>it.n)):g.map(it=>it.n).join('·');const nm=(multi?its[0]:g[0]).s.c||(multi?its[0]:g[0]).s.n;const more=multi?` +${new Set(its.map(it=>it.s.p||it.s.id)).size-1}`:'';
- return `<div class="pin ${cls}${multi?' grp':''}"><b>${lab}</b><span class="plab"><i class="sep">·</i>${esc(nm)}${more}</span></div>`}
+ return `<div class="pin ${cls}${multi?' grp':''}" data-ids="${g.map(it=>it.s.id).join(' ')}"><b>${lab}</b><span class="plab"><i class="sep">·</i>${esc(nm)}${more}</span></div>`}
 function drawRoute(){clearMap();const d=D(),S=SCH;modeChip();if(ST.tab==='comer')return drawComer();
  const inStep=step!==null&&!full;const n=isToday()?nowFor(d):null;
  S.legs.forEach((lg,li)=>{if(inStep&&li!==step)return;const geo=legGeom(lg);
@@ -1190,6 +1232,7 @@ function drawRoute(){clearMap();const d=D(),S=SCH;modeChip();if(ST.tab==='comer'
 function drawStops(){const d=D(),S=SCH;const inStep=step!==null&&!full;const n=isToday()?nowFor(d):null;
  const show=inStep?[S.items[step],S.items[step+1]]:S.items;
  const sg=stopGroups(show);const clus=inStep?sg.map(g=>[g]):pixGroups(sg);
+ if(!inStep)S.skipped.forEach(s=>{L.marker([s.la,s.lo],{zIndexOffset:1400,icon:L.divIcon({className:'stopic',html:`<div class="pin skp${map.getZoom()>=15?'':' short'}" data-ids="${s.id}"><b></b><span class="plab">${esc(s.c||s.n)}</span></div>`,iconSize:null,iconAnchor:[11,11]})}).on('click',()=>{if(ST.tab!=='ruta')setTab('ruta');scrollToStop(s.id,true)}).addTo(G.stops)});
  clus.forEach(cl=>{if(cl.length>1)return drawCluster(cl,d,n);const g=cl[0];const s0=g[0].s;const done=g.every(it=>isDone(d,it.s.id));const opt=g.every(it=>it.s.opt);
   const isNow=n!=null&&g.some(it=>it.a!=null&&it.a<=n&&(it.dp??it.a+30)>=n);
   let cls=(opt?' opt':'')+(done?' done':'')+(isNow?' now':'');if(inStep)cls+=g.includes(S.items[step])?' from':' to';
@@ -1222,7 +1265,7 @@ function placeStations(boxes,out){const ov=(r,b)=>!(r.right<b.left-2||r.left>b.r
  $$('#map .lnl').forEach(e=>{const mk=e.closest('.leaflet-marker-icon');let ok=false;e.hidden=false;
   for(const f of [.5,.35,.65,.25,.75]){const m=G.stops.getLayers().find(x=>x._icon===mk);if(m&&m._pts)m.setLatLng(alongLine(m._pts,f));const r=e.getBoundingClientRect();if(free(r)){boxes.push(r);ok=true;break}}
   if(!ok)e.hidden=true})}
-function labelCollide(){const els=$$('#map .pin');const mr=$('#map').getBoundingClientRect();const z=map.getZoom();
+function labelCollide(){const els=$$('#map .pin:not(.skp)');const mr=$('#map').getBoundingClientRect();const z=map.getZoom();
  const inStep=step!==null&&!full;
  els.forEach(e=>e.classList.remove('short','left','up','down'));
  const tb=MOB.matches?($('#modechip')&&!$('#modechip').hidden?112:62):($('#modechip')&&!$('#modechip').hidden?56:2),bb=sheetVisible()+2;const out=r=>r.right>mr.right-(MOB.matches&&r.top<mr.top+232?68:8)||r.left<mr.left+8||r.top<mr.top+tb||r.bottom>mr.bottom-bb;
@@ -1301,7 +1344,7 @@ function guideSecs(g,s){const x=GUIA[g];if(!x)return[];const op=s&&s.op||{};cons
  if(x.gente)S.push(['Cuándo hay más gente',`<p>${esc(x.gente.txt)}</p>${x.gente.llena&&x.gente.llena.length?`<p class="sub">Horas llenas: ${x.gente.llena.map(w=>w.join('–')).join(', ')} · estimación ⚠️</p>`:''}`,x.gente.txt]);
  return S}
 function guideHTML(s,uid){const S=guideSecs(s.g,s);if(!S.length)return'';
- return `<div class="guide" data-guide="${esc(s.g)}" data-uid="${uid}"><div class="ghead">${SPEECH.ok?`<button class="btn listen" data-listen="${uid}">${ic('play')} Escuchar</button><button class="btn ghost rate" data-rate>${ST.rate<1?'Más lenta':'Velocidad normal'}</button>`:`<span class="sub">${SPEECH.msg}</span>`}</div>${SPEECH.ok&&SPEECH.ios?'<p class="sub">En iPhone la lectura suele pararse al bloquear la pantalla.</p>':''}
+ return `<div class="guide" data-guide="${esc(s.g)}" data-uid="${uid}">${SPEECH.ok?`<div class="abar"><button class="rb play" data-listen="${uid}" aria-label="Escuchar la guía" title="Escuchar la guía">${ic('play')}</button><button class="rb stopb idle" data-sstop aria-label="Parar" title="Parar">${ic('stop')}</button><button class="ratec" data-rate aria-label="Velocidad de lectura" title="Velocidad de lectura">${ST.rate<1?'0,8×':'1×'}</button><span class="anow"></span></div>${SPEECH.ios?'<p class="sub ios">En iPhone la lectura suele pararse al bloquear la pantalla.</p>':''}`:`<div class="ghead"><span class="sub">${SPEECH.msg}</span></div>`}
  ${S.map((x,i)=>`<details class="gsec" data-sec="${i}"><summary>${x[0]}</summary><div>${x[1]}</div></details>`).join('')}</div>`}
 function varSummary(d,S){if(!d.var.B)return'';const V=S.V;const warns=[];S.items.forEach(it=>it.warn.forEach(w=>warns.push([w[0],`${it.n} · ${esc(it.s.c||it.s.n)}: ${w[1]}`])));
  S.meals.forEach(m=>{if(m.warn)warns.push(['warn',m.warn])});
@@ -1325,7 +1368,7 @@ function stepCard(d,S){if(step===null)return'';const lg=S.legs[step];const nx=S.
  <p class="sc-l2"><span class="num">${S.items[step].n}</span><span class="nm">${esc(lg.from.c||lg.from.n)}</span><span class="arr">→</span><span class="num to">${S.items[step+1].n}</span><span class="nm">${esc(lg.to.c||lg.to.n)}</span><b class="tt">${fmt(lg.t0)} → ${fmt(lg.t1)}</b></p>
  <div class="sc-l3"><div class="chips">${legSegs(lg).map(chip).join('')}<button class="btn ghost sm scm" data-scmore aria-expanded="${scMore}" aria-label="Más">Más ${ic('down')}</button></div></div>
  ${scMore?`<div class="scmore"><p class="sub">${dur(lg.t1-lg.t0)}${lg.meal&&lg.meal.t1?` · incluye ${lg.meal.kind} ${fmt(lg.meal.t0)}–${fmt(lg.meal.t1)}`:''} · ${nx?`Siguiente: ${nx.n} · ${esc(nx.s.c||nx.s.n)} a las ${fmt(nx.a)}`:'Último tramo del día.'}</p>
- ${lg.to.g&&GUIA[lg.to.g]&&guideSecs(lg.to.g,lg.to).length?`<details class="gwrap"><summary>${ic('book')} Guía del sitio: ${esc(lg.to.n)}</summary>${guideHTML(lg.to,'sc')}</details>`:''}</div>`:''}</div>`}
+ <div class="scico"><span class="sub">${esc(lg.to.n)}</span>${rbA(gmS(lg.to),'pin','Abrir en Google Maps')}</div>${lg.to.g&&GUIA[lg.to.g]&&guideSecs(lg.to.g,lg.to).length?`<details class="gwrap"><summary><span class="rb" aria-hidden="true">${ic('bookopen')}</span> Guía del sitio: ${esc(lg.to.n)}</summary>${guideHTML(lg.to,'sc')}</details>`:''}</div>`:''}</div>`}
 function hoyBox(d,S){if(!isToday())return'';const n=nowFor(d);
  const cur=[...S.items].reverse().find(it=>it.a!=null&&it.a<=n&&(it.dp==null||it.dp>=n));
  const nx=S.items.find(it=>!isDone(d,it.s.id)&&(it.a??it.dp)!=null&&(it.a??it.dp)>n);
@@ -1358,25 +1401,36 @@ function timeline(d,S){const el=$('#tl');if(!el)return;const W=el.clientWidth||3
   h+=`<div class="tb v${isDone(d,it.s.id)?' done':''}" style="left:${x0}px;width:${Math.max(3,w)}px" title="${it.n} · ${esc(it.s.n)}">${lab}</div>`});
  if(n>=t0&&n<=t1)h+=`<div class="nowl" style="left:${X(n)}px"><span>ahora</span></div>`;
  el.innerHTML=h}
+const rbA=(href,icn,lab,extra='')=>`<a class="rb" href="${href}" target="_blank" rel="noopener" aria-label="${lab}" title="${lab}"${extra}>${icn.length===1?`<b class="rbt">${icn}</b>`:ic(icn)}</a>`;
+function stopIcons(s){const g=s.g&&GUIA[s.g]&&guideSecs(s.g,s).length;return `<span class="ibtns">${g?`<button class="rb${openGuide===s.id?' on':''}" data-gtoggle="${s.id}" aria-expanded="${openGuide===s.id}" aria-label="Guía" title="Guía">${ic('bookopen')}</button>`:''}${rbA(gmS(s),'pin','Abrir en Google Maps')}${me?rbA(`https://www.google.com/maps/dir/?api=1&origin=${me.la},${me.lo}&destination=${s.la},${s.lo}&travelmode=transit`,'route','Cómo llegar'):''}</span>`}
+const doneBtn=(s,done)=>`<button class="rb chkb${done?' on':''}" data-done="${s.id}" aria-pressed="${done}" aria-label="Marcar como visto" title="Marcar como visto">${ic('check')}</button>`;
+const tglBtn=(s,on)=>`<button class="tgl" role="switch" aria-checked="${on}" data-incl="${s.id}" aria-label="Incluir ${esc(s.c||s.n)}" title="Incluir"><i></i></button>`;
+/* impacto de encender o apagar una opcional: una pasada del planificador con la opcional cambiada */
+function optImpact(d,S,s,on){const V=S.V,k=d.date+'|'+V;const st2=Object.assign({},ST,{skip:Object.assign({},ST.skip,{[k]:Object.assign({},ST.skip[k]||{},{[s.id]:on})})});const S2=SC.compute(d,V,st2,GUIA);
+ const dm=Math.round((S2.end??0)-(S.end??0));
+ if(on)return `<p class="sub imp">${dm<0?`−${-dm} min si la quitáis`:'Quitarla no cambia la hora de fin'}</p>`;
+ const was=new Set(S.items.flatMap(it=>it.warn.filter(w=>w[0]==='bad').map(()=>it.s.id)));
+ const nw=S2.items.filter(it=>!was.has(it.s.id)&&it.warn.some(w=>w[0]==='bad')).map(it=>`<p class="alert bad">${ic('warn')}<span>${esc(it.s.c||it.s.n)}: llegaríais a las ${fmt(it.st)} y la taquilla cierra a las ${esc(it.s.op.ue)}</span></p>`).join('');
+ return `<p class="sub imp">${dm>0?`+${dm} min · terminaríais a las ${fmt(S2.end)}`:`Terminaríais a las ${fmt(S2.end)}`}</p>${nw}`}
 function scheduleHTML(d,S){let h='';const n=isToday()?nowFor(d):null;const V=S.V;
- const optSkipped=S.skipped;
- S.items.forEach((it,i)=>{const s=it.s,done=isDone(d,s.id);const isNow=n!=null&&it.a!=null&&it.a<=n&&(it.dp??it.a+30)>=n;
+ let pend='';
+ S.var.order.forEach(id=>{const it=S.items.find(x=>x.s.id===id);
+  if(!it){const s=S.skipped.find(x=>x.id===id);if(s)h+=`<li class="st off optl" id="st-${s.id}" data-stop="${s.id}"><div class="tm"></div><div class="rail"><span class="num"></span></div><div class="bd"><div class="strow"><div class="stmain"><div class="nmrow"><span class="nm">${esc(s.n)}</span><span class="badge opt">Opcional · no incluida</span></div>${optImpact(d,S,s,false)}</div><div class="stside">${tglBtn(s,false)}</div></div></div></li>`;return}
+  h+=pend;pend='';const i=S.items.indexOf(it);const s=it.s,done=isDone(d,s.id);const isNow=n!=null&&it.a!=null&&it.a<=n&&(it.dp??it.a+30)>=n;
   const tm=it.a!=null||it.dp!=null?`<b>${fmt(it.a??it.dp)}</b>${it.dp!=null&&it.a!=null&&it.dp!==it.a?`<small>hasta ${fmt(it.dp)}</small>`:''}`:esc(s.h||'—');
-  const op=s.op||{};const badge=[op.ue?`<span class="badge">taquilla hasta ${op.ue}${OKS(op.ok)==='ok'?'':' ⚠️'}</span>`:'',it.crowd?`<span class="badge ${it.crowd==='llena'?'full':'calm'}">${it.crowd==='llena'?'hora llena':'hora tranquila'}</span>`:'',s.opt?'<span class="badge opt">opcional</span>':''].join('');
-  h+=`<li class="st${done?' done':''}${isNow?' now':''}" id="st-${s.id}" data-stop="${s.id}" data-i="${i}"><div class="tm">${tm}${s.e?'<small class="warn">estimada</small>':''}</div><div class="rail"><span class="num">${it.n}</span></div><div class="bd">
-   <div class="nm" data-fly="${s.id}">${esc(s.n)}</div>${badge?`<div class="badges">${badge}</div>`:''}
+  const op=s.op||{};const badge=[op.ue?`<span class="badge">taquilla hasta ${op.ue}${OKS(op.ok)==='ok'?'':' ⚠️'}</span>`:'',it.crowd?`<span class="badge ${it.crowd==='llena'?'full':'calm'}">${it.crowd==='llena'?'hora llena':'hora tranquila'}</span>`:'',''].join('');
+  h+=`<li class="st${done?' done':''}${isNow?' now':''}${s.opt?' optl':''}" id="st-${s.id}" data-stop="${s.id}" data-i="${i}"><div class="tm">${tm}${s.e?'<small class="warn">estimada</small>':''}</div><div class="rail"><span class="num">${it.n}</span></div><div class="bd"><div class="strow"><div class="stmain">
+   <div class="nmrow"><span class="nm">${esc(s.n)}</span>${s.opt?'<span class="badge opt">Opcional</span>':''}${stopIcons(s)}</div>${badge?`<div class="badges">${badge}</div>`:''}${s.opt?optImpact(d,S,s,true):''}
    ${it.warn.map(w=>`<p class="alert ${w[0]==='bad'?'bad':'warn'}">${ic('warn')}<span>${esc(w[1])}</span></p>`).join('')}${it.info.map(t=>`<p class="sub">${esc(t)}</p>`).join('')}
    ${(V==='B'&&s.dB)?`<div class="ds">${esc(s.dB)}</div>`:s.d&&!(s.t==='alojamiento'&&V==='B')?`<div class="ds">${esc(s.d.replace(/\s*Trayecto:.*$/,'').replace(/^(\d{1,2}:\d{2}(–\d{1,2}:\d{2})?\s*[·,.]\s*)+/,''))}</div>`:''}
-   <div class="acts"><label class="chk"><input type="checkbox" data-done="${s.id}" ${done?'checked':''}> Visto</label>${s.opt?`<button class="btn ghost sm" data-skip="${s.id}">${ic('skip')} Saltar</button>`:''}<a href="${gmS(s)}" target="_blank" rel="noopener">Google Maps</a>${me?`<a href="https://www.google.com/maps/dir/?api=1&origin=${me.la},${me.lo}&destination=${s.la},${s.lo}&travelmode=transit" target="_blank" rel="noopener">Cómo llegar</a>`:''}${s.g&&GUIA[s.g]&&guideSecs(s.g,s).length?`<button class="btn ghost sm" data-gtoggle="${s.id}" aria-expanded="${openGuide===s.id}">${ic('book')} Guía</button>`:''}</div>
+   </div><div class="stside">${doneBtn(s,done)}${s.opt?tglBtn(s,true):''}</div></div>
    ${openGuide===s.id?guideHTML(s,'st-'+s.id):''}</div></li>`;
   // comidas
   S.meals.filter(m=>(m.fix?(S.items.filter(x=>(x.dp??x.a)!=null&&(x.dp??x.a)<=toMin(m.fix)).at(-1)||S.items.at(-1)).s:m.after)===s).forEach(m=>{const t=m.fix?m.fix:(m.inA&&m.m.h&&!ST.delay[d.date]?m.m.h:fmt(m.t0)+(m.t1?'–'+fmt(m.t1):''));
    h+=`<li class="meal"><div class="tm"><b>${esc(t)}</b></div><div class="rail"><span class="dot"></span></div><div class="bd"><b>${m.kind==='comida'?'Comida':'Cena'} ${esc(t)}</b>${m.m.txt?`<p class="sub">${esc(m.m.txt)}</p>`:''}${m.warn?`<p class="alert warn">${ic('warn')}<span>${esc(m.warn)}</span></p>`:''}<button class="btn ghost sm" data-meal="${m.kind}">${ic('food')} Ver sitios en «Comer»</button></div></li>`});
-  // opcionales saltados justo después de esta parada
-  const nextIt=S.items[i+1];{const order=S.var.order;const a=order.indexOf(s.id),b=nextIt?order.indexOf(nextIt.s.id):(i===S.items.length-1?order.length:-1);optSkipped.filter(x=>{const k=order.indexOf(x.id);return k>a&&k<b}).forEach(x=>{h+=`<li class="skipped"><div class="tm"></div><div class="rail"></div><div class="bd"><span class="sub">Opcional saltado:</span> ${esc(x.n)} <button class="btn ghost sm" data-unskip="${x.id}">${ic('plus')} Incluir</button></div></li>`})}
   const lg=S.legs[i];if(lg){const tms=segTimes(lg);const col=(lg.segs.find(x=>x.m!=='pie')||{}).col||'var(--walk)';
-   h+=`<li class="leg${step===i?' hl':''}" id="lg-${i}" data-leg="${i}"><div class="tm"><small>${fmt(lg.t0)}</small></div><div class="rail"><i style="background:${col}"></i></div><div class="bd"><div class="segs">${legSegs(lg).map((sg,k)=>`<div class="seg">${segLine(sg)}</div>`).join('')}</div>${lg.via.length?`<p class="sub">Pasando por ${lg.via.map(v=>esc(v.c||v.n)).join(', ')} sin parar.</p>`:''}<button class="btn ghost sm" data-leg="${i}">${ic('steps')} Paso a paso desde aquí</button></div></li>`}});
- return `<ol class="it">${h}</ol>`}
+   pend=`<li class="leg${step===i?' hl':''}" id="lg-${i}" data-leg="${i}"><div class="tm"><small>${fmt(lg.t0)}</small></div><div class="rail"><i style="background:${col}"></i></div><div class="bd"><div class="segs">${legSegs(lg).map((sg,k)=>`<div class="seg">${segLine(sg)}</div>`).join('')}</div>${lg.via.length?`<p class="sub">Pasando por ${lg.via.map(v=>esc(v.c||v.n)).join(', ')} sin parar.</p>`:''}<button class="btn ghost sm" data-leg="${i}">${ic('steps')} Paso a paso desde aquí</button></div></li>`}});
+ return `<ol class="it">${h}${pend}</ol>`}
 function renderRuta(){const d=D(),S=SCH;
  const ss=sunset(d.date,S.items[0].s.la,S.items[0].s.lo);
  $('#p-ruta').innerHTML=`${stepCard(d,S)}<div class="dayhead"><h2>${esc(d.id)} · ${esc(d.title)}</h2><p class="sub">${S.items.length} paradas · atardecer ~${fmt(ss)} (calculado) · <a href="https://www.google.com/maps/dir/${S.items.map(it=>it.s.la+','+it.s.lo).join('/')}" target="_blank" rel="noopener">Ruta en Google Maps</a></p>${d.ult?`<p class="alert info">${ic('clock')}<span>${esc(d.ult)}</span></p>`:''}${step===null&&S.legs.length?`<button class="btn primary" data-stepgo>${ic('steps')} Paso a paso</button>`:''}</div>${varSummary(d,S)}${hoyBox(d,S)}${scheduleHTML(d,S)}`;
@@ -1386,6 +1440,18 @@ function markStep(scroll){$$('#p-ruta .hl,#p-ruta .ends').forEach(e=>e.classList
  if(scroll){const sc=$('#pscroll'),card=$('#stepcard');const top=(card?card.offsetHeight:0)+8;const r=lg.getBoundingClientRect(),cr=sc.getBoundingClientRect();
   const st=MOB.matches?null:$('#st-'+S.items[step].s.id);const target=(st||lg).getBoundingClientRect().top-cr.top+sc.scrollTop-top;sc.scrollTo({top:target,behavior:RM.matches?'auto':'smooth'})}}
 function scrollToStop(id,hl){const e=$('#st-'+id);if(!e)return;if(MOB.matches&&sheetState==='closed')setSheet('half');const sc=$('#pscroll');const cr=sc.getBoundingClientRect();sc.scrollTo({top:e.getBoundingClientRect().top-cr.top+sc.scrollTop-8,behavior:RM.matches?'auto':'smooth'});if(hl){e.classList.add('flash');setTimeout(()=>e.classList.remove('flash'),1600)}}
+
+/* tocar una fila: el panel baja a la mitad y la parada queda centrada en el trozo de mapa visible (v10) */
+function flyToStop(id){const d=D(),S=SCH;const it=S.items.find(x=>x.s.id===id);const s=it?it.s:d.stops.find(x=>x.id===id);if(!s)return;
+ if(MOB.matches&&sheetState!=='half')setSheet('half');
+ const ll=L.latLng(s.la,s.lo);let z=Math.max(16,Math.round(map.getZoom()*4)/4);
+ const oth=S.items.filter(x=>x.s.id!==id&&dist(x.s.la,x.s.lo,s.la,s.lo)>=40);
+ while(z<19&&oth.some(x=>map.project([x.s.la,x.s.lo],z).distanceTo(map.project(ll,z))<40))z++;
+ const W=map.getSize();const top=MOB.matches?74:0,bot=MOB.matches?sheetVisible():0;const tp=L.point(W.x/2,top+(W.y-top-bot)/2);
+ if(Math.abs(map.getZoom()-z)<.01&&map.latLngToContainerPoint(ll).distanceTo(tp)<16){pulse(id);return}
+ const c=map.unproject(map.project(ll,z).subtract(tp.subtract(W.divideBy(2))),z);
+ map.once('moveend',()=>setTimeout(()=>pulse(id),80));map.setView(c,z,{animate:!RM.matches})}
+function pulse(id){const e=document.querySelector(`#map .pin[data-ids~="${id}"]`);if(!e)return;e.classList.remove('pulse');void e.offsetWidth;e.classList.add('pulse');setTimeout(()=>e.classList.remove('pulse'),1800)}
 
 /* ================= paso a paso ================= */
 function setStep(i,opts={}){const S=SCH;if(!S.legs.length)return;SPEECH.stop();step=Math.max(0,Math.min(S.legs.length-1,i));full=false;renderPanel();
@@ -1437,10 +1503,10 @@ function renderFoodMarkers(){const d=D();G.food.clearLayers();G.chain.clearLayer
  P.filter(x=>x.o.f.star).forEach(x=>foodPin(x.o.f,x.o.i).addTo(G.food));
  if(ST.f.chain)((COMER[d.date]||{}).chains||[]).forEach(c=>L.marker([c.la,c.lo],{icon:L.divIcon({className:'',html:'<div class="chain"></div>',iconSize:[14,14],iconAnchor:[7,7]})}).bindPopup(`<b>${esc(c.b)}</b> (cadena)<br>${esc(c.ds)}<br>a ${c.dm} m de la ruta · OpenStreetMap ⚠️<br><a href="${gmC(c)}" target="_blank" rel="noopener">Google Maps</a>`).addTo(G.chain))}
 function foodCard(f,i){const s=num(f.tb);return `<div class="card${sel===i?' sel':''}${f.clash?' off':''}" tabindex="0" data-i="${i}"><div class="sc" style="background:${tbCol(f.tb)}">${s?s:'—'}<small>Tabelog</small></div>
-  <h3>${f.star?'★ ':''}${esc(f.n)}</h3><div class="meta">${esc(f.c)} · ${esc(f.pr)} ¥ · ${f.dm} m de ${esc(f.near)}</div>
+  <div class="fhead"><h3>${f.star?'★ ':''}${esc(f.n)}</h3><span class="ibtns">${rbA(gmF(f),'pin','Abrir en Google Maps')}${f.tu?rbA(esc(f.tu),'T','Abrir en Tabelog'):''}</span></div><div class="meta">${esc(f.c)} · ${esc(f.pr)} ¥ · ${f.dm} m de ${esc(f.near)}</div>
   <div class="badges">${f.star?'<span class="badge">elegido en el plan</span>':''}${f.sp?`<span class="badge sp">${esc(f.sp)}</span>`:''}${f.h?`<span class="badge">${esc(f.h)}</span>`:''}${me?`<span class="badge">a ${fmtd(dist(me.la,me.lo,f.la,f.lo))}</span>`:''}${f.aw&&f.aw!==f.sp?`<span class="badge">${esc(f.aw)}</span>`:''}${f.cl?`<span class="badge${f.clash?' full':''}">${f.clash?'cierra ese día':'cierra '+esc(f.cl)}</span>`:''}${f.sh?`<span class="badge">${esc(f.sh)}</span>`:''}${f.rs?`<span class="badge">${esc(f.rs.split(' ')[0])} reserva</span>`:''}</div>
   ${f.nota?`<p class="note">${esc(f.nota)}</p>`:''}<p class="sub">${f.rs?'Reserva: '+esc(f.rs)+' · ':''}Origen: ${esc(f.src)} · ${esc(f.ok)}</p>
-  <div class="links"><a href="${gmF(f)}" target="_blank" rel="noopener">Google Maps</a>${me?`<a href="https://www.google.com/maps/dir/?api=1&origin=${me.la},${me.lo}&destination=${f.la},${f.lo}&travelmode=walking" target="_blank" rel="noopener">Cómo llegar</a>`:''}${f.tu?`<a href="${esc(f.tu)}" target="_blank" rel="noopener">Tabelog</a>`:''}${f.mu?`<a href="${esc(f.mu)}" target="_blank" rel="noopener">Michelin</a>`:''}</div></div>`}
+  <div class="links">${me?`<a href="https://www.google.com/maps/dir/?api=1&origin=${me.la},${me.lo}&destination=${f.la},${f.lo}&travelmode=walking" target="_blank" rel="noopener">Cómo llegar</a>`:''}${f.mu?`<a href="${esc(f.mu)}" target="_blank" rel="noopener">Michelin</a>`:''}</div></div>`}
 function renderComer(){const d=D(),F=ST.f,cm=COMER[d.date]||{food:[],chains:[]};const all=filteredFood();const Z=zones();const o=openZones();
  const cc={};cm.chains.forEach(c=>cc[c.b]=(cc[c.b]||0)+1);
  $('#p-comer').innerHTML=`<div class="dayhead"><h2>${esc(d.id)} · Dónde comer</h2><p class="sub">Cada restaurante sale una vez: en el hueco de comida o cena que tenga a ≤1 km, o si no en «Por la ruta del día». En el mapa solo se ven los de las secciones abiertas.</p></div>
@@ -1464,13 +1530,14 @@ const SPEECH=(()=>{const o={ok:false,ios:/iPad|iPhone|iPod/.test(navigator.userA
  pick();if(synth&&synth.addEventListener)synth.addEventListener('voiceschanged',()=>{const was=o.ok;pick();if(was!==o.ok)renderPanel()});
  const pron=s=>{(R.pron||[]).forEach(([a,b])=>{s=s.replace(new RegExp(a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g'),b)});return s.replace(/⚠️|✅|¥/g,m=>m==='¥'?' yenes':'')};
  const chunks=t=>{const out=[];(t.match(/[^.!?;:]+[.!?;:]*/g)||[t]).forEach(x=>{x=x.trim();if(!x)return;while(x.length>200){const k=x.lastIndexOf(',',200);const c=k>60?k+1:200;out.push(x.slice(0,c));x=x.slice(c).trim()}out.push(x)});return out};
- o.start=(uid)=>{o.stop();const box=document.querySelector(`.guide[data-uid="${uid}"]`);if(!box)return;const s=findStop(box.dataset.guide);const secs=guideSecs(box.dataset.guide,s);
-  o.q=[];o.q.push({sec:-1,t:pron(box.dataset.guide)});secs.forEach((x,i)=>{o.q.push({sec:i,t:x[0]+'.'});chunks(pron(x[2])).forEach(c=>o.q.push({sec:i,t:c}))});
+ o.start=(uid)=>{o.stop();o.N=0;const box=document.querySelector(`.guide[data-uid="${uid}"]`);if(!box)return;const s=findStop(box.dataset.guide);const secs=guideSecs(box.dataset.guide,s);
+  o.q=[];o.q.push({sec:-1,t:pron(box.dataset.guide)});o.names=secs.map(x=>x[0]);o.N=secs.length;secs.forEach((x,i)=>{o.q.push({sec:i,t:x[0]+'.'});chunks(pron(x[2])).forEach(c=>o.q.push({sec:i,t:c}))});
   o.uid=uid;o.paused=false;ui();next()};
  function next(){if(!o.q.length){o.stop();return}const it=o.q.shift();hl(it.sec);const u=new SpeechSynthesisUtterance(it.t);u.voice=o.voice;u.lang=o.voice.lang;u.rate=ST.rate;u.onend=()=>{if(o.uid)next()};u.onerror=()=>{if(o.uid)next()};synth.speak(u)}
- function hl(i){$$('.gsec.reading').forEach(e=>e.classList.remove('reading'));if(i<0)return;const e=document.querySelector(`.guide[data-uid="${o.uid}"] .gsec[data-sec="${i}"]`);if(e){e.classList.add('reading');e.open=true}}
- function ui(){$$('[data-listen]').forEach(b=>{const on=o.uid&&b.dataset.listen===o.uid;b.innerHTML=on?(o.paused?ic('play')+' Seguir':ic('pause')+' Pausa'):ic('play')+' Escuchar';b.classList.toggle('on',!!on);
-  let st=b.parentNode.querySelector('[data-sstop]');if(on&&!st){b.insertAdjacentHTML('afterend',`<button class="btn ghost" data-sstop>${ic('stop')} Parar</button>`)}else if(!on&&st)st.remove()})}
+ function hl(i){$$('.gsec.reading').forEach(e=>e.classList.remove('reading'));o.sec=i;now();if(i<0)return;const e=document.querySelector(`.guide[data-uid="${o.uid}"] .gsec[data-sec="${i}"]`);if(e){e.classList.add('reading');e.open=true;e.scrollIntoView({block:'nearest',behavior:RM.matches?'auto':'smooth'})}}
+ function now(){$$('.abar').forEach(b=>{const on=o.uid&&b.querySelector('[data-listen]').dataset.listen===o.uid;const a=b.querySelector('.anow');a.textContent=on&&o.sec>=0&&o.N?`Sección ${o.sec+1} de ${o.N} · ${o.names[o.sec]}`:''})}
+ function ui(){$$('[data-listen]').forEach(b=>{const on=o.uid&&b.dataset.listen===o.uid;const playing=on&&!o.paused;b.innerHTML=ic(playing?'pause':'play');const lab=playing?'Pausa':'Escuchar la guía';b.setAttribute('aria-label',lab);b.title=lab;b.classList.toggle('on',!!on);
+  const st=b.parentNode.querySelector('[data-sstop]');if(st)st.classList.toggle('idle',!on)});now()}
  o.toggle=uid=>{if(o.uid!==uid)return o.start(uid);if(o.paused){synth.resume();o.paused=false}else{synth.pause();o.paused=true}ui()};
  o.stop=()=>{if(!o.uid&&!(synth&&synth.speaking))return;o.uid=null;o.q=[];o.paused=false;try{synth.cancel()}catch(e){}hl(-1);ui()};
  return o})();
@@ -1541,7 +1608,8 @@ document.addEventListener('click',e=>{const t=e.target;let b;
  if(t.closest('#sheet')&&(t.id==='sheet'||t.closest('[data-close]'))){$('#sheet').classList.remove('on');return}
  if((b=t.closest('[data-rsv]'))){const k=b.dataset.rsv;ST.rsv[k]=((ST.rsv[k]??R.reservas.find(r=>r.id===k).s)+1)%4;save();openRsv();return}
  if((b=t.closest('[data-var]'))){ST.var[D().date]=b.dataset.var;step=null;full=false;save();SCH=sched(D());lower();render(true);toast(`Ruta ${b.dataset.var}: salir a las ${fmt(SCH.start)} y terminar a las ${fmt(SCH.end)}.`,4000);return}
- if((b=t.closest('[data-skip]'))||(b=t.closest('[data-unskip]'))){const d=D(),V=VAR(d),k=d.date+'|'+V;ST.skip[k]=ST.skip[k]||{};const id=b.dataset.skip||b.dataset.unskip;ST.skip[k][id]=!!b.dataset.skip;save();step=null;SCH=sched(d);render(false);toast(b.dataset.skip?'Parada quitada: horas recalculadas.':'Parada incluida: horas recalculadas.',3000);return}
+ if((b=t.closest('[data-incl]'))){const d=D(),V=VAR(d),k=d.date+'|'+V;ST.skip[k]=ST.skip[k]||{};const id=b.dataset.incl;const off=b.getAttribute('aria-checked')==='true';ST.skip[k][id]=off;save();step=null;SCH=sched(d);const sc=$('#pscroll').scrollTop;render(false);$('#pscroll').scrollTop=sc;toast(`${off?'Parada quitada':'Parada incluida'}: salir a las ${fmt(SCH.start)} y terminar a las ${fmt(SCH.end)}.`,3500);return}
+ if((b=t.closest('[data-done]'))){const d=D();const v=!isDone(d,b.dataset.done);(ST.done[d.date]=ST.done[d.date]||{})[b.dataset.done]=v;save();const sc=$('#pscroll').scrollTop;renderPanel();$('#pscroll').scrollTop=sc;G.stops.clearLayers();drawStops();if(step!==null&&!full)drawStations(SCH.legs[step]);requestAnimationFrame(labelCollide);return}
  if((b=t.closest('[data-delay]'))){const d=D(),v=+b.dataset.delay;if(!v)delete ST.delay[d.date];else{const n=nowFor(d);const nx=SCH.items.find(it=>(it.a??0)>n)||SCH.items.at(-1);const cur=ST.delay[d.date];ST.delay[d.date]={k:cur?cur.k:nx.s.id,m:(cur?cur.m:0)+v}}save();SCH=sched(d);render(false);return}
  if(t.closest('[data-stepgo]')){startStep();return}
  if(t.closest('[data-stepx]')){stopStep();return}
@@ -1550,18 +1618,17 @@ document.addEventListener('click',e=>{const t=e.target;let b;
  if((b=t.closest('[data-s]'))){setStep(step+ +b.dataset.s);return}
  if((b=t.closest('button[data-leg]'))){setStep(+b.dataset.leg);return}
  if((b=t.closest('li.leg'))&&!t.closest('a,button')){setStep(+b.dataset.leg);return}
- if((b=t.closest('[data-gtoggle]'))){SPEECH.stop();openGuide=openGuide===b.dataset.gtoggle?null:b.dataset.gtoggle;renderPanel();if(openGuide)requestAnimationFrame(()=>scrollToStop(openGuide));return}
+ if((b=t.closest('[data-gtoggle]'))){SPEECH.stop();openGuide=openGuide===b.dataset.gtoggle?null:b.dataset.gtoggle;const sc=$('#pscroll').scrollTop;renderPanel();$('#pscroll').scrollTop=sc;if(openGuide)requestAnimationFrame(()=>scrollToStop(openGuide));return}
  if((b=t.closest('[data-listen]'))){SPEECH.toggle(b.dataset.listen);return}
  if(t.closest('[data-sstop]')){SPEECH.stop();return}
- if(t.closest('[data-rate]')){ST.rate=ST.rate<1?1:.8;save();$$('[data-rate]').forEach(x=>x.textContent=ST.rate<1?'Más lenta':'Velocidad normal');if(SPEECH.uid){const u=SPEECH.uid;SPEECH.start(u)}return}
+ if(t.closest('[data-rate]')){ST.rate=ST.rate<1?1:.8;save();$$('[data-rate]').forEach(x=>x.textContent=ST.rate<1?'0,8×':'1×');return}  // la frase siguiente ya sale a la nueva velocidad, sin cortar la sección
  if((b=t.closest('[data-meal]'))){const k=b.dataset.meal;const z=zones().find(z=>z.kind===k);openZones();zOpen=new Set([z?z.key:'ruta']);ST.f.h='all';setTab('comer');return}
  if((b=t.closest('[data-z]'))){const k=b.dataset.z;openZones();if(zOpen.has(k))zOpen.delete(k);else{zOpen.add(k);sel=null}fan=null;renderComer();renderFoodMarkers();if(zOpen.has(k))fitZone(k);return}
  if((b=t.closest('.filters [data-k]'))){const k=b.dataset.k;if(k.startsWith('h:'))ST.f.h=k.slice(2);else ST.f[k]=!ST.f[k];sel=null;save();renderComer();renderFoodMarkers();return}
  if((b=t.closest('.card'))&&!t.closest('a')){sel=+b.dataset.i;const f=COMER[D().date].food[sel];renderComer();renderFoodMarkers();map.setView([f.la,f.lo],Math.max(map.getZoom(),16));return}
- if((b=t.closest('[data-fly]'))){const s=D().stops.find(x=>x.id===b.dataset.fly);const li=SCH.legs.findIndex(l=>l.to===s);if(step!==null){setStep(li>=0?li:0);return}map.setView([s.la,s.lo],Math.max(map.getZoom(),16));if(MOB.matches)setSheet('closed');return}
- if((b=t.closest('li.st'))&&!t.closest('a,button,input,label,details,.guide')&&step!==null){const s=D().stops.find(x=>x.id===b.dataset.stop);const li=SCH.legs.findIndex(l=>l.to===s);setStep(li>=0?li:0);return}
+ if((b=t.closest('li.st'))&&!t.closest('a,button,input,label,details,.guide')){const id=b.dataset.stop;if(step!==null){if(b.classList.contains('off'))return;const s=D().stops.find(x=>x.id===id);const li=SCH.legs.findIndex(l=>l.to===s);setStep(li>=0?li:0);return}
+  b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash');setTimeout(()=>b.classList.remove('flash'),1600);flyToStop(id);return}
 });
-document.addEventListener('change',e=>{const c=e.target.closest('[data-done]');if(!c)return;const d=D();(ST.done[d.date]=ST.done[d.date]||{})[c.dataset.done]=c.checked;save();renderPanel();drawRoute()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#sheet').classList.remove('on');$('#more').hidden=true;$('#daypop').hidden=true;return}
  if(e.target.closest('input,textarea,select')||$('#sheet').classList.contains('on'))return;
  if(step!==null&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){setStep(step+(e.key==='ArrowRight'?1:-1));return}
@@ -1580,7 +1647,7 @@ if(qs.get('tab'))ST.tab=qs.get('tab')==='comer'?'comer':'ruta';
 setSheet('half',false);DARK.addEventListener&&DARK.addEventListener('change',()=>render(false));
 if(qs.get('paso')!=null){render(false);setStep(+qs.get('paso'),{anim:false})}else render(true);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-if(/[?&]test\b/.test(location.search))window.__app={ST,sched:()=>SCH,setStep,setSheet,SPEECH};
+if(/[?&]test\b/.test(location.search))window.__app={ST,sched:()=>SCH,setStep,setSheet,SPEECH,mapZ:()=>map.getZoom(),mapC:()=>{const c=map.getCenter();return [+c.lat.toFixed(6),+c.lng.toFixed(6)]}};
 })();
 </script>
 </body></html>
