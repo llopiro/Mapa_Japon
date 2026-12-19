@@ -1,0 +1,188 @@
+{
+  "_leeme": "Datos del widget que NO están en ruta.json (vuelos, días en España, fiestas). El resto sale de ruta.json con herramientas/widget-datos.js. Horas locales de la zona indicada.",
+  "inicio": "2026-12-21",
+  "fin": "2027-01-08",
+  "ciudades": [
+    {
+      "n": "Kioto",
+      "lat": 35.0116,
+      "lon": 135.7681
+    },
+    {
+      "n": "Nara",
+      "lat": 34.6851,
+      "lon": 135.8048
+    },
+    {
+      "n": "Osaka",
+      "lat": 34.6937,
+      "lon": 135.5023
+    },
+    {
+      "n": "Hiroshima",
+      "lat": 34.3853,
+      "lon": 132.4553
+    },
+    {
+      "n": "Tokio",
+      "lat": 35.6812,
+      "lon": 139.7671
+    },
+    {
+      "n": "Kamakura",
+      "lat": 35.3192,
+      "lon": 139.5467
+    },
+    {
+      "n": "Kawaguchiko",
+      "lat": 35.4983,
+      "lon": 138.7689
+    }
+  ],
+  "fiestas": {
+    "2026-12-24": "Nochebuena",
+    "2026-12-25": "Navidad",
+    "2026-12-27": "Noche en el templo (shukubo)",
+    "2026-12-29": "Cumpleaños",
+    "2026-12-31": "Nochevieja",
+    "2027-01-01": "Año Nuevo",
+    "2027-01-04": "Noche en ryokan con onsen"
+  },
+  "dias": {
+    "2026-12-21": {
+      "ciudad": "Madrid",
+      "lat": 40.4168,
+      "lon": -3.7038,
+      "zona": "Europe/Madrid",
+      "nota": "Salida: tren a Madrid (hora aproximada, por confirmar)",
+      "hotel": {
+        "nombre": "Noche en Madrid (por confirmar)",
+        "maps": "https://www.google.com/maps/search/?api=1&query=Madrid"
+      },
+      "actividades": [
+        {
+          "hora": "15:00",
+          "fin": "18:00",
+          "titulo": "Tren Sevilla → Madrid",
+          "como_llegar": "Renfe desde Sevilla Santa Justa",
+          "maps": "https://www.google.com/maps/search/?api=1&query=Estaci%C3%B3n%20Madrid%20Puerta%20de%20Atocha"
+        }
+      ]
+    },
+    "2026-12-22": {
+      "ciudad": "Madrid → Abu Dabi",
+      "lat": 24.4539,
+      "lon": 54.3773,
+      "zona": "Europe/Madrid",
+      "nota": "Día de vuelo: noche en el avión",
+      "hotel": null,
+      "actividades": [
+        {
+          "hora": "07:15",
+          "zona": "Europe/Madrid",
+          "titulo": "Llegar a Barajas T4",
+          "como_llegar": "",
+          "maps": "https://www.google.com/maps/search/?api=1&query=Aeropuerto%20Madrid-Barajas%20T4"
+        },
+        {
+          "hora": "09:45",
+          "fin": "19:35",
+          "zona": "Europe/Madrid",
+          "titulo": "Vuelo EY102 a Abu Dabi",
+          "como_llegar": "Etihad EY102, Madrid T4 9:45",
+          "maps": "https://www.google.com/maps/search/?api=1&query=Aeropuerto%20Madrid-Barajas%20T4"
+        },
+        {
+          "hora": "19:35",
+          "zona": "Asia/Dubai",
+          "titulo": "Llegada a Abu Dabi (escala)",
+          "como_llegar": "",
+          "maps": "https://www.google.com/maps/search/?api=1&query=Zayed%20International%20Airport%20Abu%20Dhabi"
+        },
+        {
+          "hora": "22:20",
+          "fin": "22:20",
+          "zona": "Asia/Dubai",
+          "titulo": "Vuelo EY800 a Narita",
+          "como_llegar": "Etihad EY800, llega 23 dic 13:15",
+          "maps": "https://www.google.com/maps/search/?api=1&query=Zayed%20International%20Airport%20Abu%20Dhabi"
+        }
+      ]
+    },
+    "2027-01-08": {
+      "ciudad": "Abu Dabi → Sevilla",
+      "lat": 37.3891,
+      "lon": -5.9845,
+      "zona": "Europe/Madrid",
+      "nota": "Vuelta a casa (el tren a Sevilla está por confirmar)",
+      "hotel": {
+        "nombre": "Casa (Sevilla)",
+        "maps": "https://www.google.com/maps/search/?api=1&query=Sevilla"
+      },
+      "actividades": [
+        {
+          "hora": "00:40",
+          "zona": "Asia/Dubai",
+          "titulo": "Llegada a Abu Dabi (escala)",
+          "como_llegar": "",
+          "maps": "https://www.google.com/maps/search/?api=1&query=Zayed%20International%20Airport%20Abu%20Dhabi"
+        },
+        {
+          "hora": "02:35",
+          "fin": "07:25",
+          "zona": "Asia/Dubai",
+          "titulo": "Vuelo EY101 a Madrid",
+          "como_llegar": "Etihad EY101, llega 7:25 a T4",
+          "maps": "https://www.google.com/maps/search/?api=1&query=Zayed%20International%20Airport%20Abu%20Dhabi"
+        },
+        {
+          "hora": "07:25",
+          "zona": "Europe/Madrid",
+          "titulo": "Llegada a Madrid T4",
+          "como_llegar": "",
+          "maps": "https://www.google.com/maps/search/?api=1&query=Aeropuerto%20Madrid-Barajas%20T4"
+        },
+        {
+          "hora": "10:00",
+          "fin": "13:00",
+          "zona": "Europe/Madrid",
+          "titulo": "Tren Madrid → Sevilla",
+          "como_llegar": "Renfe a Sevilla (por confirmar)",
+          "maps": "https://www.google.com/maps/search/?api=1&query=Estaci%C3%B3n%20Sevilla%20Santa%20Justa"
+        }
+      ]
+    }
+  },
+  "antes": {
+    "2026-12-23": [
+      {
+        "hora": "13:15",
+        "titulo": "Aterrizaje en Narita T1",
+        "como_llegar": "Vuelo EY800 desde Abu Dabi",
+        "maps": "https://www.google.com/maps/search/?api=1&query=Narita%20International%20Airport%20Terminal%201"
+      }
+    ]
+  },
+  "despues": {
+    "2027-01-07": [
+      {
+        "hora": "17:20",
+        "fin": "17:20",
+        "zona": "Asia/Tokyo",
+        "titulo": "Vuelo EY801 a Abu Dabi",
+        "como_llegar": "Etihad EY801, llega 0:40 (+1)",
+        "maps": "https://www.google.com/maps/search/?api=1&query=Narita%20International%20Airport%20Terminal%201"
+      }
+    ]
+  },
+  "sin_hotel": [
+    "2027-01-07"
+  ],
+  "titulos": {
+    "mirador-del-gobierno-met": "Mirador del Tocho",
+    "tokyo-night-light": "Tokyo Night & Light",
+    "cross-shinjuku-vision": "Cross Shinjuku Vision",
+    "museo-conmemorativo-de-l": "Museo de la Paz",
+    "parque-de-ueno-y-ueno-to": "Parque de Ueno y Toshogu"
+  }
+}

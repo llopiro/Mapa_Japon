@@ -1,0 +1,1422 @@
+{
+ "actualizado": "2026-12-20T08:22:25+09:00",
+ "zona": "Asia/Tokyo",
+ "dias": [
+  {
+   "fecha": "2026-12-21",
+   "ciudad": "Madrid",
+   "lat": 40.4168,
+   "lon": -3.7038,
+   "zona": "Europe/Madrid",
+   "nota": "Salida: tren a Madrid (hora aproximada, por confirmar)",
+   "hotel": {
+    "nombre": "Noche en Madrid (por confirmar)",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Madrid"
+   },
+   "actividades": [
+    {
+     "hora": "15:00",
+     "fin": "18:00",
+     "titulo": "Tren Sevilla → Madrid",
+     "como_llegar": "Renfe desde Sevilla Santa Justa",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Estaci%C3%B3n%20Madrid%20Puerta%20de%20Atocha"
+    }
+   ]
+  },
+  {
+   "fecha": "2026-12-22",
+   "ciudad": "Madrid → Abu Dabi",
+   "lat": 24.4539,
+   "lon": 54.3773,
+   "zona": "Europe/Madrid",
+   "nota": "Día de vuelo: noche en el avión",
+   "hotel": null,
+   "actividades": [
+    {
+     "hora": "07:15",
+     "zona": "Europe/Madrid",
+     "titulo": "Llegar a Barajas T4",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Aeropuerto%20Madrid-Barajas%20T4"
+    },
+    {
+     "hora": "09:45",
+     "fin": "19:35",
+     "zona": "Europe/Madrid",
+     "titulo": "Vuelo EY102 a Abu Dabi",
+     "como_llegar": "Etihad EY102, Madrid T4 9:45",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Aeropuerto%20Madrid-Barajas%20T4"
+    },
+    {
+     "hora": "19:35",
+     "zona": "Asia/Dubai",
+     "titulo": "Llegada a Abu Dabi (escala)",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Zayed%20International%20Airport%20Abu%20Dhabi"
+    },
+    {
+     "hora": "22:20",
+     "fin": "22:20",
+     "zona": "Asia/Dubai",
+     "titulo": "Vuelo EY800 a Narita",
+     "como_llegar": "Etihad EY800, llega 23 dic 13:15",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Zayed%20International%20Airport%20Abu%20Dhabi"
+    }
+   ]
+  },
+  {
+   "fecha": "2026-12-23",
+   "ciudad": "Kioto",
+   "lat": 35.0116,
+   "lon": 135.7681,
+   "zona": "Asia/Tokyo",
+   "nota": "Narita → Tokio → Kioto (llegada 13:15)",
+   "hotel": {
+    "nombre": "Airbnb Kioto",
+    "maps": "https://www.google.com/maps/search/?api=1&query=34.9782167,135.7649365"
+   },
+   "actividades": [
+    {
+     "hora": "13:15",
+     "titulo": "Aterrizaje en Narita T1",
+     "como_llegar": "Vuelo EY800 desde Abu Dabi",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Narita%20International%20Airport%20Terminal%201"
+    },
+    {
+     "hora": "14:45",
+     "titulo": "Narita Express a Tokio",
+     "como_llegar": "Narita Express 14:45 hasta Tokio",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Narita%20International%20Airport%20Terminal%201%20Tokyo"
+    },
+    {
+     "hora": "15:45",
+     "fin": "17:30",
+     "titulo": "Estación de Tokio",
+     "como_llegar": "Narita Express 14:45 hasta Tokio",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Tokyo%20Station"
+    },
+    {
+     "hora": "17:30",
+     "titulo": "Nozomi a Kioto",
+     "como_llegar": "Nozomi 17:30 hasta Kioto",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Tokyo%20Station"
+    },
+    {
+     "hora": "19:45",
+     "fin": "19:50",
+     "titulo": "Estación de Kioto",
+     "como_llegar": "Nozomi 17:30 hasta Kioto",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Kyoto%20Station"
+    },
+    {
+     "hora": "19:50",
+     "fin": "21:00",
+     "titulo": "Cena: Honke Daiichi Asahi",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Honke%20Daiichi%20Asahi%20Kyoto"
+    },
+    {
+     "hora": "21:20",
+     "fin": "21:20",
+     "titulo": "Llegada: Airbnb",
+     "como_llegar": "Metro Karasuma hasta Kujo",
+     "maps": "https://www.google.com/maps/search/?api=1&query=34.9782167,135.7649365"
+    }
+   ]
+  },
+  {
+   "fecha": "2026-12-24",
+   "ciudad": "Kioto",
+   "lat": 35.0116,
+   "lon": 135.7681,
+   "zona": "Asia/Tokyo",
+   "nota": "Nochebuena · Centro, Gion, Tofuku-ji y Fushimi",
+   "hotel": {
+    "nombre": "Airbnb Kioto",
+    "maps": "https://www.google.com/maps/search/?api=1&query=34.9782167,135.7649365"
+   },
+   "actividades": [
+    {
+     "hora": "08:05",
+     "titulo": "Salida → Castillo Nijo",
+     "como_llegar": "Metro Karasuma + Tozai hasta Nijojo-mae",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Nijo%20Castle%20Higashi%20Otemon%20Gate%20Kyoto"
+    },
+    {
+     "hora": "08:45",
+     "fin": "10:30",
+     "titulo": "Castillo Nijo",
+     "como_llegar": "Metro Karasuma + Tozai hasta Nijojo-mae",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Nijo%20Castle%20Higashi%20Otemon%20Gate%20Kyoto"
+    },
+    {
+     "hora": "11:00",
+     "fin": "12:00",
+     "titulo": "Mercado Nishiki",
+     "como_llegar": "Metro Tozai hasta Shijo",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Nishiki%20Market%20Kyoto"
+    },
+    {
+     "hora": "12:00",
+     "fin": "13:00",
+     "titulo": "Comida · Nishiki",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Nishiki%20Market%20Kyoto"
+    },
+    {
+     "hora": "13:00",
+     "fin": "13:45",
+     "titulo": "Teramachi y Shinkyogoku",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Shinkyogoku%20Shopping%20Street%20Kyoto"
+    },
+    {
+     "hora": "14:00",
+     "fin": "14:35",
+     "titulo": "Gion (Shirakawa y Hanamikoji)",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Tatsumi%20Bridge%20Gion%20Kyoto"
+    },
+    {
+     "hora": "15:01",
+     "fin": "15:35",
+     "titulo": "Tofuku-ji",
+     "como_llegar": "Keihan hasta Tofukuji",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Tofuku-ji%20Temple%20Kyoto"
+    },
+    {
+     "hora": "15:52",
+     "fin": "15:55",
+     "titulo": "Fushimi Inari (entrada)",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Fushimi%20Inari%20Taisha%20Kyoto"
+    },
+    {
+     "hora": "16:20",
+     "fin": "16:50",
+     "titulo": "Yotsutsuji (mirador)",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=%E5%9B%9B%E3%83%84%E8%BE%BB%20%E4%BC%8F%E8%A6%8B%E7%A8%B2%E8%8D%B7"
+    },
+    {
+     "hora": "17:15",
+     "fin": "17:20",
+     "titulo": "Fushimi Inari (entrada)",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Fushimi%20Inari%20Taisha%20Kyoto"
+    },
+    {
+     "hora": "17:40",
+     "fin": "17:40",
+     "titulo": "Llegada: Airbnb",
+     "como_llegar": "JR Nara hasta Tofukuji",
+     "maps": "https://www.google.com/maps/search/?api=1&query=34.9782167,135.7649365"
+    },
+    {
+     "hora": "19:00",
+     "fin": "20:00",
+     "titulo": "Cena de Nochebuena",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Tatsumi%20Bridge%20Gion%20Kyoto"
+    }
+   ]
+  },
+  {
+   "fecha": "2026-12-25",
+   "ciudad": "Kioto",
+   "lat": 35.0116,
+   "lon": 135.7681,
+   "zona": "Asia/Tokyo",
+   "nota": "Navidad · Higashiyama norte → sur y Gion",
+   "hotel": {
+    "nombre": "Airbnb Kioto",
+    "maps": "https://www.google.com/maps/search/?api=1&query=34.9782167,135.7649365"
+   },
+   "actividades": [
+    {
+     "hora": "08:20",
+     "titulo": "Salida → Ginkaku-ji",
+     "como_llegar": "Keihan + Bus 7 hasta Ginkakuji-michi",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Ginkaku-ji%20Kyoto"
+    },
+    {
+     "hora": "09:15",
+     "fin": "10:00",
+     "titulo": "Ginkaku-ji",
+     "como_llegar": "Keihan + Bus 7 hasta Ginkakuji-michi",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Ginkaku-ji%20Kyoto"
+    },
+    {
+     "hora": "10:10",
+     "fin": "10:30",
+     "titulo": "Honen-in (opcional)",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Honen-in%20Temple%20Kyoto"
+    },
+    {
+     "hora": "10:36",
+     "fin": "10:56",
+     "titulo": "Camino del Filósofo",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Philosopher's%20Path%20Kyoto"
+    },
+    {
+     "hora": "11:00",
+     "fin": "12:00",
+     "titulo": "Comida · C. del Filósofo",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Philosopher's%20Path%20Kyoto"
+    },
+    {
+     "hora": "12:06",
+     "fin": "12:46",
+     "titulo": "Eikan-do (Zenrin-ji)",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Eikando%20Zenrinji%20Kyoto"
+    },
+    {
+     "hora": "12:52",
+     "fin": "13:47",
+     "titulo": "Nanzen-ji",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Nanzen-ji%20Kyoto"
+    },
+    {
+     "hora": "14:17",
+     "fin": "14:37",
+     "titulo": "Chion-in (opcional)",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Chion-in%20Kyoto"
+    },
+    {
+     "hora": "14:47",
+     "fin": "15:22",
+     "titulo": "Kodai-ji",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Kodai-ji%20Kyoto"
+    },
+    {
+     "hora": "15:27",
+     "fin": "15:57",
+     "titulo": "Ninenzaka y Sannenzaka",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=%E4%B8%89%E5%B9%B4%E5%9D%82%20%E4%BA%AC%E9%83%BD"
+    },
+    {
+     "hora": "16:05",
+     "fin": "17:00",
+     "titulo": "Kiyomizu-dera",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Kiyomizu-dera%20Kyoto"
+    },
+    {
+     "hora": "17:15",
+     "fin": "17:20",
+     "titulo": "Pagoda Yasaka",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Hokan-ji%20Yasaka%20Pagoda%20Kyoto"
+    },
+    {
+     "hora": "17:28",
+     "fin": "17:58",
+     "titulo": "Yasaka (opcional)",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Yasaka%20Shrine%20Kyoto"
+    },
+    {
+     "hora": "17:30",
+     "fin": "19:00",
+     "titulo": "Cena · Yasaka",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Yasaka%20Shrine%20Kyoto"
+    },
+    {
+     "hora": "18:41",
+     "fin": "18:41",
+     "titulo": "Llegada: Airbnb",
+     "como_llegar": "Bus 207",
+     "maps": "https://www.google.com/maps/search/?api=1&query=34.9782167,135.7649365"
+    }
+   ]
+  },
+  {
+   "fecha": "2026-12-26",
+   "ciudad": "Kioto",
+   "lat": 35.0116,
+   "lon": 135.7681,
+   "zona": "Asia/Tokyo",
+   "nota": "Arashiyama, Kinkaku-ji y Ryoan-ji",
+   "hotel": {
+    "nombre": "Airbnb Kioto",
+    "maps": "https://www.google.com/maps/search/?api=1&query=34.9782167,135.7649365"
+   },
+   "actividades": [
+    {
+     "hora": "06:41",
+     "titulo": "Salida → Bosque de bambú",
+     "como_llegar": "JR San-in hasta Saga-Arashiyama",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Arashiyama%20Bamboo%20Grove%20Kyoto"
+    },
+    {
+     "hora": "07:33",
+     "fin": "08:25",
+     "titulo": "Bosque de bambú",
+     "como_llegar": "JR San-in hasta Saga-Arashiyama",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Arashiyama%20Bamboo%20Grove%20Kyoto"
+    },
+    {
+     "hora": "08:30",
+     "fin": "09:30",
+     "titulo": "Tenryu-ji",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Tenryu-ji%20Kyoto"
+    },
+    {
+     "hora": "10:00",
+     "fin": "10:50",
+     "titulo": "Adashino Nenbutsu-ji",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Adashino%20Nenbutsu-ji%20Kyoto"
+    },
+    {
+     "hora": "11:00",
+     "fin": "12:10",
+     "titulo": "Comida · Adashino",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Adashino%20Nenbutsu-ji%20Kyoto"
+    },
+    {
+     "hora": "13:13",
+     "fin": "14:00",
+     "titulo": "Kinkaku-ji",
+     "como_llegar": "JR San-in + Bus 205",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Kinkaku-ji%20Kyoto"
+    },
+    {
+     "hora": "14:20",
+     "fin": "15:00",
+     "titulo": "Ryoan-ji",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Ryoan-ji%20Kyoto"
+    },
+    {
+     "hora": "15:17",
+     "fin": "16:00",
+     "titulo": "Ninna-ji (opcional)",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Ninna-ji%20Kyoto"
+    },
+    {
+     "hora": "16:54",
+     "fin": "18:30",
+     "titulo": "Estación de Kioto",
+     "como_llegar": "Bus 26 hasta Estación de Kioto",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Kyoto%20Station"
+    },
+    {
+     "hora": "17:00",
+     "fin": "18:30",
+     "titulo": "Cena · Est. Kioto",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Kyoto%20Station"
+    },
+    {
+     "hora": "19:00",
+     "fin": "19:00",
+     "titulo": "Llegada: Airbnb",
+     "como_llegar": "Metro Karasuma hasta Kujo",
+     "maps": "https://www.google.com/maps/search/?api=1&query=34.9782167,135.7649365"
+    }
+   ]
+  },
+  {
+   "fecha": "2026-12-27",
+   "ciudad": "Nara",
+   "lat": 34.6851,
+   "lon": 135.8048,
+   "zona": "Asia/Tokyo",
+   "nota": "Noche en el templo (shukubo) · Nara y templo Gyokuzoin",
+   "hotel": {
+    "nombre": "Templo Gyokuzoin (shukubo)",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Gyokuzoin%20Shigisan"
+   },
+   "actividades": [
+    {
+     "hora": "08:15",
+     "titulo": "Salida → Estación de Kioto",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Kyoto%20Station"
+    },
+    {
+     "hora": "08:40",
+     "titulo": "Tren a Nara",
+     "como_llegar": "JR Nara hasta Nara",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Kyoto%20Station"
+    },
+    {
+     "hora": "09:25",
+     "titulo": "Estación JR Nara",
+     "como_llegar": "JR Nara hasta Nara",
+     "maps": "https://www.google.com/maps/search/?api=1&query=JR%20Nara%20Station"
+    },
+    {
+     "hora": "09:40",
+     "fin": "10:25",
+     "titulo": "Kofuku-ji (opcional)",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Kofuku-ji%20Nara"
+    },
+    {
+     "hora": "10:40",
+     "fin": "11:55",
+     "titulo": "Todai-ji (Gran Buda)",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Todai-ji%20Nara"
+    },
+    {
+     "hora": "11:55",
+     "fin": "12:55",
+     "titulo": "Comida · Todai-ji",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Todai-ji%20Nara"
+    },
+    {
+     "hora": "13:05",
+     "fin": "13:30",
+     "titulo": "Nigatsu-dō",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Nigatsu-do%20Todai-ji%20Nara"
+    },
+    {
+     "hora": "13:45",
+     "fin": "14:40",
+     "titulo": "Kasuga Taisha",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Kasuga%20Taisha%20Nara"
+    },
+    {
+     "hora": "16:30",
+     "titulo": "Taxi a Monte Shigi",
+     "como_llegar": "Taxi hasta Monte Shigi",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Oji%20Station%20Nara"
+    },
+    {
+     "hora": "16:50",
+     "fin": "17:30",
+     "titulo": "Chogosonshi-ji",
+     "como_llegar": "Taxi hasta Monte Shigi",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Chogosonshi-ji%20Nara"
+    },
+    {
+     "hora": "17:40",
+     "fin": "17:40",
+     "titulo": "Llegada: Gyokuzoin",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Gyokuzoin%20Shigisan"
+    },
+    {
+     "hora": "18:00",
+     "fin": "19:00",
+     "titulo": "Cena",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Gyokuzoin%20Shigisan"
+    }
+   ]
+  },
+  {
+   "fecha": "2026-12-28",
+   "ciudad": "Osaka",
+   "lat": 34.6937,
+   "lon": 135.5023,
+   "zona": "Asia/Tokyo",
+   "nota": "Universal Studios Japan",
+   "hotel": {
+    "nombre": "Via Inn Shin-Osaka West",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Via%20Inn%20Shin-Osaka%20West"
+   },
+   "actividades": [
+    {
+     "hora": "08:15",
+     "titulo": "Salida → Estación de Oji",
+     "como_llegar": "Taxi hasta Estación de Oji",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Oji%20Station%20Nara"
+    },
+    {
+     "hora": "08:45",
+     "titulo": "Tren a Universal City",
+     "como_llegar": "JR Yamatoji + Yumesaki",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Oji%20Station%20Nara"
+    },
+    {
+     "hora": "09:40",
+     "fin": "09:45",
+     "titulo": "Estación Universal City",
+     "como_llegar": "JR Yamatoji + Yumesaki",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Universal%20City%20Station%20Osaka"
+    },
+    {
+     "hora": "09:56",
+     "fin": "21:00",
+     "titulo": "Universal Studios Japan",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Universal%20Studios%20Japan%20Osaka"
+    },
+    {
+     "hora": "12:45",
+     "fin": "13:40",
+     "titulo": "Comida",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Universal%20Studios%20Japan%20Osaka"
+    },
+    {
+     "hora": "21:30",
+     "fin": "22:30",
+     "titulo": "Cena",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Universal%20Studios%20Japan%20Osaka"
+    },
+    {
+     "hora": "21:51",
+     "fin": "21:51",
+     "titulo": "Llegada al hotel",
+     "como_llegar": "JR Yumesaki + circular de Osaka + Kioto",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Via%20Inn%20Shin-Osaka%20West"
+    }
+   ]
+  },
+  {
+   "fecha": "2026-12-29",
+   "ciudad": "Hiroshima",
+   "lat": 34.3853,
+   "lon": 132.4553,
+   "zona": "Asia/Tokyo",
+   "nota": "Cumpleaños · Hiroshima y Miyajima",
+   "hotel": {
+    "nombre": "Via Inn Shin-Osaka West",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Via%20Inn%20Shin-Osaka%20West"
+   },
+   "actividades": [
+    {
+     "hora": "06:45",
+     "titulo": "Salida → Estación Shin-Osaka",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Shin-Osaka%20Station"
+    },
+    {
+     "hora": "07:15",
+     "titulo": "Nozomi a Hiroshima",
+     "como_llegar": "Nozomi 7:15 hasta Hiroshima",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Shin-Osaka%20Station"
+    },
+    {
+     "hora": "08:55",
+     "titulo": "Tranvía a Genbaku Dome-mae",
+     "como_llegar": "Tranvía Hiroden hasta Genbaku Dome-mae",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Hiroshima%20Station"
+    },
+    {
+     "hora": "09:15",
+     "fin": "09:55",
+     "titulo": "Cúpula de la Bomba Atómica",
+     "como_llegar": "Tranvía Hiroden hasta Genbaku Dome-mae",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Atomic%20Bomb%20Dome%20Hiroshima"
+    },
+    {
+     "hora": "10:00",
+     "fin": "11:45",
+     "titulo": "Museo de la Paz",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Hiroshima%20Peace%20Memorial%20Museum"
+    },
+    {
+     "hora": "12:35",
+     "fin": "12:40",
+     "titulo": "Miyajimaguchi (ferry JR)",
+     "como_llegar": "Tranvía Hiroden + JR Sanyo",
+     "maps": "https://www.google.com/maps/search/?api=1&query=JR%20West%20Miyajima%20Ferry%20Miyajimaguchi%20Pier"
+    },
+    {
+     "hora": "12:55",
+     "fin": "13:50",
+     "titulo": "Comida · Miyajimaguchi",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=JR%20West%20Miyajima%20Ferry%20Miyajimaguchi%20Pier"
+    },
+    {
+     "hora": "13:55",
+     "fin": "14:27",
+     "titulo": "Santuario de Itsukushima",
+     "como_llegar": "Ferry JR hasta Miyajima",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Itsukushima%20Shrine%20Hiroshima"
+    },
+    {
+     "hora": "14:30",
+     "fin": "15:05",
+     "titulo": "Gran torii de Miyajima",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Great%20Torii%20of%20Itsukushima%20Shrine%20Hiroshima"
+    },
+    {
+     "hora": "17:34",
+     "fin": "17:45",
+     "titulo": "Estación Shin-Osaka",
+     "como_llegar": "Ferry JR + JR Sanyo + Shinkansen",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Shin-Osaka%20Station"
+    },
+    {
+     "hora": "18:00",
+     "fin": "20:00",
+     "titulo": "Cena de Cumpleaños",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Shin-Osaka%20Station"
+    },
+    {
+     "hora": "20:00",
+     "fin": "20:00",
+     "titulo": "Llegada al hotel",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Via%20Inn%20Shin-Osaka%20West"
+    }
+   ]
+  },
+  {
+   "fecha": "2026-12-30",
+   "ciudad": "Osaka",
+   "lat": 34.6937,
+   "lon": 135.5023,
+   "zona": "Asia/Tokyo",
+   "nota": "Osaka: Kuromon, Dotonbori, Shinsekai",
+   "hotel": {
+    "nombre": "Via Inn Shin-Osaka West",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Via%20Inn%20Shin-Osaka%20West"
+   },
+   "actividades": [
+    {
+     "hora": "08:15",
+     "titulo": "Salida → Estación Shin-Osaka",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Shin-Osaka%20Station"
+    },
+    {
+     "hora": "08:30",
+     "titulo": "Metro a Namba",
+     "como_llegar": "Metro Midosuji hasta Namba",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Shin-Osaka%20Station"
+    },
+    {
+     "hora": "09:00",
+     "fin": "10:30",
+     "titulo": "Mercado Kuromon",
+     "como_llegar": "Metro Midosuji hasta Namba",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Kuromon%20Ichiba%20Market%20Osaka"
+    },
+    {
+     "hora": "10:45",
+     "fin": "11:15",
+     "titulo": "Namba Yasaka",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Namba%20Yasaka%20Shrine%20Osaka"
+    },
+    {
+     "hora": "11:30",
+     "fin": "11:45",
+     "titulo": "Hozenji Yokocho",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Hozenji%20Yokocho%20Osaka"
+    },
+    {
+     "hora": "11:45",
+     "fin": "12:40",
+     "titulo": "Comida · Hozenji Yokocho",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Hozenji%20Yokocho%20Osaka"
+    },
+    {
+     "hora": "13:00",
+     "fin": "17:30",
+     "titulo": "Dotonbori (Glico)",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Glico%20Sign%20Dotonbori%20Osaka"
+    },
+    {
+     "hora": "18:00",
+     "fin": "19:30",
+     "titulo": "Shinsekai y Tsutenkaku",
+     "como_llegar": "Metro Midosuji hasta Dobutsuen-mae",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Tsutenkaku%20Osaka"
+    },
+    {
+     "hora": "18:00",
+     "fin": "19:30",
+     "titulo": "Cena · Shinsekai",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Tsutenkaku%20Osaka"
+    },
+    {
+     "hora": "20:10",
+     "fin": "20:10",
+     "titulo": "Llegada al hotel",
+     "como_llegar": "Metro Midosuji hasta Shin-Osaka",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Via%20Inn%20Shin-Osaka%20West"
+    }
+   ]
+  },
+  {
+   "fecha": "2026-12-31",
+   "ciudad": "Tokio",
+   "lat": 35.6812,
+   "lon": 139.7671,
+   "zona": "Asia/Tokyo",
+   "nota": "Nochevieja · Osaka → Tokio, teamLab y Nochevieja",
+   "hotel": {
+    "nombre": "APA Hotel Ueno Ekikita",
+    "maps": "https://www.google.com/maps/search/?api=1&query=APA%20Hotel%20Ueno%20Ekikita"
+   },
+   "actividades": [
+    {
+     "hora": "08:21",
+     "titulo": "Salida del hotel",
+     "como_llegar": "Nozomi + JR Ueno-Tokyo Line hasta Ueno",
+     "maps": "https://www.google.com/maps/search/?api=1&query=APA%20Hotel%20Ueno%20Ekikita%20Tokyo"
+    },
+    {
+     "hora": "08:30",
+     "titulo": "Nozomi a Tokio",
+     "como_llegar": "Nozomi + JR Ueno-Tokyo Line hasta Ueno",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Via%20Inn%20Shin-Osaka%20West"
+    },
+    {
+     "hora": "11:23",
+     "fin": "14:04",
+     "titulo": "Llegada: APA Ueno Ekikita",
+     "como_llegar": "Nozomi + JR Ueno-Tokyo Line hasta Ueno",
+     "maps": "https://www.google.com/maps/search/?api=1&query=APA%20Hotel%20Ueno%20Ekikita%20Tokyo"
+    },
+    {
+     "hora": "11:45",
+     "fin": "13:15",
+     "titulo": "Comida",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=APA%20Hotel%20Ueno%20Ekikita%20Tokyo"
+    },
+    {
+     "hora": "14:49",
+     "fin": "18:30",
+     "titulo": "teamLab Planets",
+     "como_llegar": "Metro Hibiya + Bus Toei 都05-2",
+     "maps": "https://www.google.com/maps/search/?api=1&query=teamLab%20Planets%20TOKYO"
+    },
+    {
+     "hora": "19:15",
+     "fin": "20:45",
+     "titulo": "Cena de Nochevieja",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Meiji%20Jingu%20Tokyo"
+    },
+    {
+     "hora": "21:00",
+     "fin": "23:02",
+     "titulo": "Zojoji",
+     "como_llegar": "Yurikamome hasta Takeshiba",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Zojoji%20Temple%20Tokyo"
+    },
+    {
+     "hora": "23:51",
+     "fin": "01:06",
+     "titulo": "Meiji Jingu",
+     "como_llegar": "Toei Oedo hasta Yoyogi",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Meiji%20Jingu%20Tokyo"
+    },
+    {
+     "hora": "02:36",
+     "fin": "02:36",
+     "titulo": "Llegada: APA Ueno Ekikita",
+     "como_llegar": "JR Yamanote hasta Ueno",
+     "maps": "https://www.google.com/maps/search/?api=1&query=APA%20Hotel%20Ueno%20Ekikita%20Tokyo"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-01",
+   "ciudad": "Tokio",
+   "lat": 35.6812,
+   "lon": 139.7671,
+   "zona": "Asia/Tokyo",
+   "nota": "Año Nuevo · Ueno, Asakusa y Skytree",
+   "hotel": {
+    "nombre": "APA Hotel Ueno Ekikita",
+    "maps": "https://www.google.com/maps/search/?api=1&query=APA%20Hotel%20Ueno%20Ekikita"
+   },
+   "actividades": [
+    {
+     "hora": "09:30",
+     "titulo": "Salida → Kan'ei-ji",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Kan'ei-ji%20Konpon-chudo%20Tokyo"
+    },
+    {
+     "hora": "09:50",
+     "fin": "10:30",
+     "titulo": "Kan'ei-ji (Konpon-chudo)",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Kan'ei-ji%20Konpon-chudo%20Tokyo"
+    },
+    {
+     "hora": "10:40",
+     "fin": "12:00",
+     "titulo": "Parque de Ueno y Toshogu",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Ueno%20Toshogu%20Tokyo"
+    },
+    {
+     "hora": "12:00",
+     "fin": "13:00",
+     "titulo": "Comida",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Ueno%20Toshogu%20Tokyo"
+    },
+    {
+     "hora": "13:00",
+     "fin": "14:30",
+     "titulo": "Museo Nacional de Tokio",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Tokyo%20National%20Museum"
+    },
+    {
+     "hora": "14:58",
+     "fin": "17:05",
+     "titulo": "Senso-ji, Hozomon y Nakamise",
+     "como_llegar": "Metro Ginza hasta Asakusa",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Senso-ji%20Hozomon%20Tokyo"
+    },
+    {
+     "hora": "17:20",
+     "fin": "19:04",
+     "titulo": "Tokyo Solamachi y Skytree",
+     "como_llegar": "Bus Toei 都08 hasta Tokyo Skytree",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Tokyo%20Skytree"
+    },
+    {
+     "hora": "18:00",
+     "fin": "19:00",
+     "titulo": "Cena · Tokyo Solamachi",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Tokyo%20Skytree"
+    },
+    {
+     "hora": "19:34",
+     "fin": "19:34",
+     "titulo": "Llegada: APA Ueno Ekikita",
+     "como_llegar": "Toei Asakusa + Metro Ginza hasta Ueno",
+     "maps": "https://www.google.com/maps/search/?api=1&query=APA%20Hotel%20Ueno%20Ekikita%20Tokyo"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-02",
+   "ciudad": "Kamakura",
+   "lat": 35.3192,
+   "lon": 139.5467,
+   "zona": "Asia/Tokyo",
+   "nota": "Kamakura",
+   "hotel": {
+    "nombre": "APA Hotel Ueno Ekikita",
+    "maps": "https://www.google.com/maps/search/?api=1&query=APA%20Hotel%20Ueno%20Ekikita"
+   },
+   "actividades": [
+    {
+     "hora": "07:30",
+     "titulo": "Salida → Estación de Kamakura",
+     "como_llegar": "JR Ueno-Tokyo Line + Yokosuka",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Kamakura%20Station"
+    },
+    {
+     "hora": "08:49",
+     "fin": "08:50",
+     "titulo": "Estación de Kamakura",
+     "como_llegar": "JR Ueno-Tokyo Line + Yokosuka",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Kamakura%20Station"
+    },
+    {
+     "hora": "09:08",
+     "fin": "10:25",
+     "titulo": "Tsurugaoka Hachimangu",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Tsurugaoka%20Hachimangu%20Kamakura"
+    },
+    {
+     "hora": "10:30",
+     "fin": "13:05",
+     "titulo": "Komachi-dori",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Komachi-dori%20Kamakura"
+    },
+    {
+     "hora": "12:00",
+     "fin": "13:00",
+     "titulo": "Comida · Komachi-dori",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Komachi-dori%20Kamakura"
+    },
+    {
+     "hora": "13:22",
+     "fin": "14:10",
+     "titulo": "Gran Buda (Kotoku-in)",
+     "como_llegar": "Bus Enoden F11 o K1 hasta Daibutsu-mae",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Kotoku-in%20Great%20Buddha%20of%20Kamakura"
+    },
+    {
+     "hora": "14:20",
+     "fin": "16:20",
+     "titulo": "Hase-dera",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Hasedera%20Kamakura"
+    },
+    {
+     "hora": "17:57",
+     "fin": "17:57",
+     "titulo": "Llegada: APA Ueno Ekikita",
+     "como_llegar": "Enoden + JR Yokosuka + Tokaido",
+     "maps": "https://www.google.com/maps/search/?api=1&query=APA%20Hotel%20Ueno%20Ekikita%20Tokyo"
+    },
+    {
+     "hora": "18:15",
+     "fin": "19:15",
+     "titulo": "Cena · Hase-dera",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Hasedera%20Kamakura"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-03",
+   "ciudad": "Tokio",
+   "lat": 35.6812,
+   "lon": 139.7671,
+   "zona": "Asia/Tokyo",
+   "nota": "Harajuku y Shibuya",
+   "hotel": {
+    "nombre": "APA Hotel Ueno Ekikita",
+    "maps": "https://www.google.com/maps/search/?api=1&query=APA%20Hotel%20Ueno%20Ekikita"
+   },
+   "actividades": [
+    {
+     "hora": "08:32",
+     "titulo": "Salida → Meiji Jingu",
+     "como_llegar": "JR Yamanote hasta Harajuku",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Meiji%20Jingu%20Tokyo"
+    },
+    {
+     "hora": "09:24",
+     "fin": "10:30",
+     "titulo": "Meiji Jingu y parque Yoyogi",
+     "como_llegar": "JR Yamanote hasta Harajuku",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Meiji%20Jingu%20Tokyo"
+    },
+    {
+     "hora": "10:45",
+     "fin": "12:00",
+     "titulo": "Harajuku y Takeshita-dori",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Takeshita%20Street%20Tokyo"
+    },
+    {
+     "hora": "12:00",
+     "fin": "13:00",
+     "titulo": "Comida · Harajuku",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Takeshita%20Street%20Tokyo"
+    },
+    {
+     "hora": "13:00",
+     "fin": "14:00",
+     "titulo": "Omotesando y Aoyama",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Omotesando%20Hills%20Tokyo"
+    },
+    {
+     "hora": "14:16",
+     "fin": "14:35",
+     "titulo": "Kabe Uranai",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Kabe%20Uranai%20Shibuya%20Tokyo"
+    },
+    {
+     "hora": "14:40",
+     "fin": "15:25",
+     "titulo": "Shibuya PARCO y Center-gai",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Shibuya%20PARCO%20Tokyo"
+    },
+    {
+     "hora": "15:30",
+     "fin": "16:00",
+     "titulo": "Estatua de Hachiko",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Hachiko%20Memorial%20Statue%20Tokyo"
+    },
+    {
+     "hora": "18:00",
+     "fin": "20:00",
+     "titulo": "Sushi Tokyo Ten Shibuya",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Sushi%20Tokyo%20Ten%20Shibuya"
+    },
+    {
+     "hora": "20:47",
+     "fin": "20:47",
+     "titulo": "Llegada: APA Ueno Ekikita",
+     "como_llegar": "JR Yamanote hasta Ueno",
+     "maps": "https://www.google.com/maps/search/?api=1&query=APA%20Hotel%20Ueno%20Ekikita%20Tokyo"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-04",
+   "ciudad": "Kawaguchiko",
+   "lat": 35.4983,
+   "lon": 138.7689,
+   "zona": "Asia/Tokyo",
+   "nota": "Noche en ryokan con onsen · Monte Fuji y onsen (por detallar)",
+   "hotel": {
+    "nombre": "Ryokan Maruei",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Ryokan%20Maruei%20Kawaguchiko"
+   },
+   "actividades": [
+    {
+     "hora": "08:00",
+     "titulo": "Salida → Estación de Shinjuku",
+     "como_llegar": "JR Yamanote hasta Shinjuku",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Shinjuku%20Station%20Tokyo"
+    },
+    {
+     "hora": "08:35",
+     "fin": "09:05",
+     "titulo": "Estación de Shinjuku",
+     "como_llegar": "JR Yamanote hasta Shinjuku",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Shinjuku%20Station%20Tokyo"
+    },
+    {
+     "hora": "09:05",
+     "titulo": "Fuji Excursion a Shimoyoshida",
+     "como_llegar": "Fuji Excursion hasta Shimoyoshida",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Shinjuku%20Station%20Tokyo"
+    },
+    {
+     "hora": "10:59",
+     "fin": "11:29",
+     "titulo": "Estación Shimoyoshida",
+     "como_llegar": "Fuji Excursion hasta Shimoyoshida",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Shimoyoshida%20Station%20Fujikawaguchiko"
+    },
+    {
+     "hora": "11:41",
+     "fin": "12:11",
+     "titulo": "Pagoda Chureito",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Chureito%20Pagoda%20Fujikawaguchiko"
+    },
+    {
+     "hora": "12:36",
+     "fin": "13:06",
+     "titulo": "Calle Honcho de Fujiyoshida",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=%E5%AF%8C%E5%A3%AB%E5%90%89%E7%94%B0%E6%9C%AC%E7%94%BA%E9%80%9A%E3%82%8A%E5%95%86%E5%BA%97%E8%A1%97"
+    },
+    {
+     "hora": "13:42",
+     "fin": "14:12",
+     "titulo": "Estación de Kawaguchiko",
+     "como_llegar": "Fujikyu hasta Kawaguchiko",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Kawaguchiko%20Station"
+    },
+    {
+     "hora": "14:12",
+     "titulo": "Taxi a Ryokan Maruei",
+     "como_llegar": "Taxi hasta Ryokan Maruei",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Kawaguchiko%20Station"
+    },
+    {
+     "hora": "14:26",
+     "fin": "14:26",
+     "titulo": "Llegada: Ryokan Maruei",
+     "como_llegar": "Taxi hasta Ryokan Maruei",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Ryokan%20Maruei%20Kawaguchiko"
+    },
+    {
+     "hora": "20:00",
+     "fin": "21:00",
+     "titulo": "Cena",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Ryokan%20Maruei%20Kawaguchiko"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-05",
+   "ciudad": "Tokio",
+   "lat": 35.6812,
+   "lon": 139.7671,
+   "zona": "Asia/Tokyo",
+   "nota": "Kawaguchiko → Shinjuku",
+   "hotel": {
+    "nombre": "APA Hotel Ueno Ekikita",
+    "maps": "https://www.google.com/maps/search/?api=1&query=APA%20Hotel%20Ueno%20Ekikita"
+   },
+   "actividades": [
+    {
+     "hora": "09:00",
+     "titulo": "Salida → Busta Shinjuku",
+     "como_llegar": "Bus turístico hasta Busta Shinjuku",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Busta%20Shinjuku%20Tokyo"
+    },
+    {
+     "hora": "09:19",
+     "titulo": "Bus a Busta Shinjuku",
+     "como_llegar": "Bus turístico hasta Busta Shinjuku",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Ryokan%20Maruei%20Kawaguchiko"
+    },
+    {
+     "hora": "11:26",
+     "fin": "12:00",
+     "titulo": "Busta Shinjuku",
+     "como_llegar": "Bus turístico hasta Busta Shinjuku",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Busta%20Shinjuku%20Tokyo"
+    },
+    {
+     "hora": "12:00",
+     "fin": "13:00",
+     "titulo": "Comida · Busta Shinjuku",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Busta%20Shinjuku%20Tokyo"
+    },
+    {
+     "hora": "13:00",
+     "fin": "14:15",
+     "titulo": "Cross Shinjuku Vision",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Cross%20Shinjuku%20Vision%20Tokyo"
+    },
+    {
+     "hora": "14:30",
+     "fin": "15:45",
+     "titulo": "Mirador del Tocho",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Tokyo%20Metropolitan%20Government%20Building%20Observatory"
+    },
+    {
+     "hora": "16:00",
+     "fin": "17:25",
+     "titulo": "Calles comerciales de Shinjuku",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Shinjuku%20Sanchome%20Tokyo"
+    },
+    {
+     "hora": "17:30",
+     "fin": "18:45",
+     "titulo": "Omoide Yokocho",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Omoide%20Yokocho%20Tokyo"
+    },
+    {
+     "hora": "17:30",
+     "fin": "19:00",
+     "titulo": "Cena",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Tokyo%20Metropolitan%20Government%20Building"
+    },
+    {
+     "hora": "19:00",
+     "fin": "19:30",
+     "titulo": "Tokyo Night & Light",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Tokyo%20Metropolitan%20Government%20Building"
+    },
+    {
+     "hora": "20:12",
+     "fin": "20:12",
+     "titulo": "Llegada: APA Ueno Ekikita",
+     "como_llegar": "Toei Oedo + Metro Ginza hasta Ueno",
+     "maps": "https://www.google.com/maps/search/?api=1&query=APA%20Hotel%20Ueno%20Ekikita%20Tokyo"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-06",
+   "ciudad": "Tokio",
+   "lat": 35.6812,
+   "lon": 139.7671,
+   "zona": "Asia/Tokyo",
+   "nota": "Ginza, Ueno y Akihabara",
+   "hotel": {
+    "nombre": "APA Hotel Ueno Ekikita",
+    "maps": "https://www.google.com/maps/search/?api=1&query=APA%20Hotel%20Ueno%20Ekikita"
+   },
+   "actividades": [
+    {
+     "hora": "09:31",
+     "titulo": "Salida → Ginza",
+     "como_llegar": "Metro Ginza hasta Ginza",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Ginza%20Wako%20Tokyo"
+    },
+    {
+     "hora": "09:56",
+     "fin": "10:25",
+     "titulo": "Ginza: Wako (torre del reloj)",
+     "como_llegar": "Metro Ginza hasta Ginza",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Ginza%20Wako%20Tokyo"
+    },
+    {
+     "hora": "10:30",
+     "fin": "11:09",
+     "titulo": "GINZA SIX",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=GINZA%20SIX%20Tokyo"
+    },
+    {
+     "hora": "11:15",
+     "fin": "11:57",
+     "titulo": "Ginza Itoya",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Ginza%20Itoya%20Tokyo"
+    },
+    {
+     "hora": "12:00",
+     "fin": "13:00",
+     "titulo": "Comida · Ginza Itoya",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Ginza%20Itoya%20Tokyo"
+    },
+    {
+     "hora": "13:24",
+     "fin": "15:00",
+     "titulo": "Mercado Ameyoko",
+     "como_llegar": "Metro Ginza hasta Ueno",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Ameyoko%20Shopping%20Street%20Tokyo"
+    },
+    {
+     "hora": "15:19",
+     "fin": "15:50",
+     "titulo": "Santuario Kanda Myojin",
+     "como_llegar": "Metro Ginza hasta Suehirocho",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Kanda%20Myojin%20Tokyo"
+    },
+    {
+     "hora": "16:03",
+     "fin": "19:00",
+     "titulo": "Akihabara",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Akihabara%20Electric%20Town%20Tokyo"
+    },
+    {
+     "hora": "19:00",
+     "fin": "21:00",
+     "titulo": "Cena · Akihabara",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Akihabara%20Electric%20Town%20Tokyo"
+    },
+    {
+     "hora": "21:15",
+     "fin": "21:15",
+     "titulo": "Llegada: APA Ueno Ekikita",
+     "como_llegar": "JR Yamanote o Keihin-Tohoku hasta Ueno",
+     "maps": "https://www.google.com/maps/search/?api=1&query=APA%20Hotel%20Ueno%20Ekikita%20Tokyo"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-07",
+   "ciudad": "Tokio",
+   "lat": 35.6812,
+   "lon": 139.7671,
+   "zona": "Asia/Tokyo",
+   "nota": "Último día y vuelo",
+   "hotel": null,
+   "actividades": [
+    {
+     "hora": "11:45",
+     "fin": "12:45",
+     "zona": "Asia/Tokyo",
+     "titulo": "Comida",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=APA%20Hotel%20Ueno%20Ekikita%20Tokyo"
+    },
+    {
+     "hora": "12:45",
+     "fin": "12:50",
+     "zona": "Asia/Tokyo",
+     "titulo": "Recoger maletas en el hotel",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=APA%20Hotel%20Ueno%20Ekikita%20Tokyo"
+    },
+    {
+     "hora": "13:20",
+     "zona": "Asia/Tokyo",
+     "titulo": "Skyliner a Narita T1",
+     "como_llegar": "Skyliner hasta Aeropuerto de Narita T1",
+     "maps": "https://www.google.com/maps/search/?api=1&query=APA%20Hotel%20Ueno%20Ekikita%20Tokyo"
+    },
+    {
+     "hora": "14:01",
+     "fin": "14:31",
+     "zona": "Asia/Tokyo",
+     "titulo": "Aeropuerto de Narita T1",
+     "como_llegar": "Skyliner hasta Aeropuerto de Narita T1",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Narita%20International%20Airport%20Terminal%201%20Tokyo"
+    },
+    {
+     "hora": "17:20",
+     "fin": "17:20",
+     "zona": "Asia/Tokyo",
+     "titulo": "Vuelo EY801 a Abu Dabi",
+     "como_llegar": "Etihad EY801, llega 0:40 (+1)",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Narita%20International%20Airport%20Terminal%201"
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-08",
+   "ciudad": "Abu Dabi → Sevilla",
+   "lat": 37.3891,
+   "lon": -5.9845,
+   "zona": "Europe/Madrid",
+   "nota": "Vuelta a casa (el tren a Sevilla está por confirmar)",
+   "hotel": {
+    "nombre": "Casa (Sevilla)",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Sevilla"
+   },
+   "actividades": [
+    {
+     "hora": "00:40",
+     "zona": "Asia/Dubai",
+     "titulo": "Llegada a Abu Dabi (escala)",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Zayed%20International%20Airport%20Abu%20Dhabi"
+    },
+    {
+     "hora": "02:35",
+     "fin": "07:25",
+     "zona": "Asia/Dubai",
+     "titulo": "Vuelo EY101 a Madrid",
+     "como_llegar": "Etihad EY101, llega 7:25 a T4",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Zayed%20International%20Airport%20Abu%20Dhabi"
+    },
+    {
+     "hora": "07:25",
+     "zona": "Europe/Madrid",
+     "titulo": "Llegada a Madrid T4",
+     "como_llegar": "",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Aeropuerto%20Madrid-Barajas%20T4"
+    },
+    {
+     "hora": "10:00",
+     "fin": "13:00",
+     "zona": "Europe/Madrid",
+     "titulo": "Tren Madrid → Sevilla",
+     "como_llegar": "Renfe a Sevilla (por confirmar)",
+     "maps": "https://www.google.com/maps/search/?api=1&query=Estaci%C3%B3n%20Sevilla%20Santa%20Justa"
+    }
+   ]
+  }
+ ]
+}
