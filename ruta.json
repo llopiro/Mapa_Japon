@@ -7193,7 +7193,7 @@
      "cena": {
       "after": "akihabara",
       "h": "19:00–21:00",
-      "txt": "En Akihabara/Kanda o, de vuelta, en Ueno junto al hotel.",
+      "txt": "En Akihabara/Kanda o, de vuelta, en Ueno junto al hotel. También Ebimaru Ramen (ramen de bogavante), a 2 paradas en JR Sobu desde Akihabara.",
       "dur": 120,
       "e": 1,
       "o": [
@@ -7208,6 +7208,10 @@
        {
         "n": "Tori Tsune Shizen Do",
         "m": 10
+       },
+       {
+        "n": "Ebimaru Ramen",
+        "m": 15
        }
       ]
      }
